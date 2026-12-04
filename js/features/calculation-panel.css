@@ -1,0 +1,30 @@
+/* Calculation panel. Uses the shared tokens from /styles.css (--ink, --line, --accent ...). */
+.calc select { font: inherit; padding: .45rem; border: 2px solid #6b7280; border-radius: 6px; background: #fff; max-width: 100%; min-height: 2.75rem; }
+.calc input[type=text] { min-height: 2.75rem; width: 100%; }
+.calc .tablewrap input[type=text], .calc .tablewrap select { min-width: 8rem; }
+.calc-facts { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin: .5rem 0; }
+.calc-facts > .calc-list { flex: 1 1 100%; margin: 0; }
+.calc-fact { flex: 1 1 16rem; }
+.calc-row { margin-bottom: 1rem; }
+.calc-out { margin-top: .5rem; padding-top: .5rem; }
+.calc-result { margin: .25rem 0; }
+.calc-value { font-size: 1.35rem; overflow-wrap: anywhere; }
+.calc-sub { margin: .75rem 0 .25rem; font-size: .95rem; }
+.calc-sources { margin: .25rem 0; padding-left: 1.25rem; }
+.calc-id { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
+.calc-json { max-height: 20rem; overflow: auto; background: #f1f5f9; padding: .5rem; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.calc-saved { padding-left: 1.1rem; }
+.calc-saved li { margin: .4rem 0; }
+.calc-saved button { margin-left: .4rem; }
+.calc [hidden] { display: none !important; }
+@media (max-width: 40rem) { .calc button { width: 100%; } }
+.calc textarea.calc-json { width: 100%; min-height: 10rem; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; box-sizing: border-box; }
+.calc input.calc-link { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.calc-linkbox { margin: .35rem 0; }
+.calc-caseform { border: 0; border-radius: 8px; padding: .75rem 1rem; margin: .75rem 0; background: var(--paper); }
+.calc-caseform fieldset { margin: .5rem 0; }
+.calc-caseform .choice { display: flex; gap: .5rem; align-items: center; margin: .35rem 0; flex-wrap: wrap; }
+.calc table.calc-compare { table-layout: fixed; width: 100%; }
+.calc table.calc-compare th, .calc table.calc-compare td { vertical-align: top; overflow-wrap: anywhere; }
+.calc table.calc-compare tbody th { width: 9rem; text-align: left; }
+.calc [data-status=broken], .calc [data-status=still-failing] { background: var(--bad-tint); }

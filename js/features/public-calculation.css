@@ -1,0 +1,87 @@
+/* Public calculator (/calculations#consultation/...). Uses the shell's variables; loaded by public-calculation.mjs on mount.
+   Every rule is scoped under .pcalc so nothing leaks to other routes. No inline styles (CSP). */
+.pcalc :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pcalc h1:focus, .pcalc h2:focus, .pcalc h3:focus, .pcalc [tabindex="-1"]:focus { outline: none; }
+.pcalc [tabindex="-1"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pcalc-subnav { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.pcalc-subnav a { display: inline-block; padding: .5rem .9rem; min-height: 1.75rem; border: 2px solid var(--accent); border-radius: 6px; background: #fff; color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+.pcalc-subnav a[aria-current="page"] { background: var(--accent); color: #fff; }
+.pcalc-subnav a:hover { background: var(--accent-tint); }
+.pcalc-subnav a[aria-current="page"]:hover { background: var(--accent-dark); }
+.pcalc-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); align-items: start; }
+.pcalc-col { min-width: 0; }
+.pcalc-col > section:first-child > h2:first-child, .pcalc section > h2:first-child { margin-top: 0; }
+.pcalc .pc-field { min-width: 0; flex: 0 1 auto; }
+.pcalc .pc-name { font-weight: 400; color: var(--muted); }
+.pcalc .pc-error { color: var(--bad); font-weight: 600; }
+.pcalc .pc-error:empty { display: none; }
+.pcalc input[type="text"], .pcalc select, .pcalc textarea { font: inherit; padding: .45rem; border: 2px solid #56676e; border-radius: 6px; background: #fff; max-width: 100%; min-height: 2.75rem; box-sizing: border-box; }
+.pcalc textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+.pcalc .pc-suggested { background: var(--accent-tint); }
+.pcalc .pc-status { font-weight: 700; padding: .5rem .75rem; background: var(--warn-tint); border-radius: 4px; overflow-wrap: anywhere; }
+.pcalc .pc-status.settled { background: var(--good-tint); color: var(--good); }
+.pcalc .pc-status.refused { background: var(--bad-tint); color: var(--bad); }
+.pcalc .pc-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; align-items: center; }
+.pcalc .pc-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.pcalc .pc-answers li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; background: #fff; border-radius: 6px; padding: .4rem .6rem; }
+.pcalc .pc-k { font-weight: 700; overflow-wrap: anywhere; }
+.pcalc .pc-cite { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.pcalc .pc-outputs { display: grid; gap: .6rem; list-style: none; padding: 0; margin: .5rem 0; }
+.pcalc .pc-outputs li { border-radius: 6px; background: #fff; padding: .5rem .75rem; }
+
+.pcalc .pc-value { font-size: 1.25rem; font-weight: 700; }
+.pcalc .pc-trace { padding-left: 1.4rem; display: grid; gap: .5rem; }
+.pcalc .pc-trace li { border-radius: 6px; padding: .35rem .6rem; background: #fff; overflow-wrap: anywhere; }
+.pcalc .pc-link { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-top: .6rem; min-width: 0; }
+.pcalc .pc-link input { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.pcalc .pc-checks { list-style: none; padding: 0; display: grid; gap: .3rem; }
+.pcalc .pc-checks li { padding: .3rem .6rem; border-radius: 4px; background: var(--good-tint); overflow-wrap: anywhere; }
+.pcalc .pc-checks li.bad { background: var(--bad-tint); }
+.pcalc .pc-cards { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pcalc .pc-card { border-radius: 8px; padding: .6rem .8rem; background: var(--paper); }
+.pcalc .pc-card h3 { margin-top: 0; }
+.pcalc .pc-stats { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .5rem 0; }
+.pcalc .pc-stats li { background: #fff; border-radius: 1rem; padding: .1rem .7rem; font-weight: 600; }
+.pcalc .pc-stats li.bad { color: var(--bad); }
+.pcalc .tablewrap { overflow-x: auto; max-width: 100%; }
+.pcalc table { border-collapse: collapse; min-width: 100%; }
+.pcalc th, .pcalc td { border: 1px solid var(--line); padding: .3rem .5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.pcalc td.num { white-space: nowrap; }
+.pcalc .pc-diff-before { color: var(--bad); }
+.pcalc .pc-diff-after { color: var(--good); }
+.pcalc .pc-two { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.pcalc fieldset { min-width: 0; border: 0; border-radius: 6px; margin: .75rem 0; }
+/* Long values (case codes, fingerprints, receipts) wrap inside their box instead of widening the page; nothing is cut, so the full text can still be selected and copied. */
+.pcalc p, .pcalc li, .pcalc dd, .pcalc dt, .pcalc label, .pcalc summary, .pcalc h2, .pcalc h3, .pcalc h4, .pcalc code, .pcalc .meta, .pcalc .help { overflow-wrap: anywhere; min-width: 0; }
+.pcalc code { white-space: pre-wrap; word-break: break-all; }
+.pcalc pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pcalc .pc-link input, .pcalc .pc-link textarea, .pcalc .pc-link button { min-width: 0; max-width: 100%; }
+.pcalc .pc-answers li > *, .pcalc .pc-outputs li > *, .pcalc .row > * { min-width: 0; }
+.pcalc details { max-width: 100%; }
+.pcalc button, .pcalc a.button, .pcalc .pc-actions a { min-height: 2.75rem; max-width: 100%; box-sizing: border-box; }
+.pcalc .pc-choice { display: flex; gap: .5rem; align-items: flex-start; min-height: 2.75rem; }
+.pcalc input[type="checkbox"], .pcalc input[type="radio"] { width: 1.5rem; height: 1.5rem; flex: none; }
+@media (max-width: 52rem) { .pcalc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) {
+  .pcalc .pc-actions button { width: 100%; }
+  .pcalc-subnav a { padding: .6rem .7rem; min-height: 2.75rem; box-sizing: border-box; }
+  .pcalc-subnav { gap: .5rem; }
+  .pcalc table { font-size: .9rem; }
+  .pcalc .pc-answers li { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 24rem) {
+  .pcalc .panel { padding: .6rem; }
+  .pcalc .pc-outputs li, .pcalc .pc-trace li { padding: .4rem .5rem; }
+  .pcalc .pc-trace { padding-left: 1.1rem; }
+  .pcalc-subnav a { display: block; }
+  .pcalc .pc-field { flex-basis: 100%; min-width: 0; }
+}
+/* Rates tables: short columns stay on one line; the wide text columns keep a readable width. The box scrolls sideways. */
+.pcalc .pc-rt table th, .pcalc .pc-rt table td { white-space: nowrap; overflow-wrap: normal; }
+.pcalc .pc-rt table td.wide { white-space: normal; overflow-wrap: anywhere; min-width: 14rem; }
+/* Owner form: the before-and-after table keeps short columns on one line, gives the wide text columns a readable width and scrolls inside its box. */
+.pcalc .pc-ow table th, .pcalc .pc-ow table td { white-space: nowrap; overflow-wrap: normal; }
+.pcalc .pc-ow table td.wide { white-space: normal; overflow-wrap: anywhere; min-width: 13rem; }
+.pcalc .pc-ow .pc-cite { white-space: normal; overflow-wrap: anywhere; min-width: 14rem; font-weight: 400; }
+.pcalc .pc-ow .row { align-items: start; }
+.pcalc .pc-ow .pc-approval { margin: .5rem 0 1rem; }

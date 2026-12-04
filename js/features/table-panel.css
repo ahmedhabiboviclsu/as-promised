@@ -1,0 +1,38 @@
+/* Table panel additions. Uses the shell's variables; loaded by table-panel.mjs. */
+.tp h1:focus, .tp h2:focus { outline: none; }
+.tp-tabs { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.tp-tabs button { background: #fff; color: var(--ink); border-color: var(--line); }
+.tp-tabs button[aria-current="step"] { border-color: var(--accent); background: #eff6ff; font-weight: 700; }
+.tp-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+.tp-bar .field { flex: 1 1 14rem; }
+.tp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.tp-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.tp select { font: inherit; padding: .45rem; border: 2px solid #6b7280; border-radius: 6px; background: #fff; max-width: 100%; min-height: 2.75rem; }
+.tp .field { min-width: 0; }
+.tp-msg { background: #eff6ff; border-radius: 6px; padding: .6rem .8rem; margin: .75rem 0; }
+.tp-msg.err { background: #fef2f2; color: var(--bad); font-weight: 600; }
+.tp-msg.ok { background: #f0fdf4; color: var(--good); }
+.tp-card { border-radius: 6px; padding: .75rem; margin: 0 0 .75rem; background: var(--paper); }
+
+.tp-card h3 { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; overflow-wrap: anywhere; }
+.tp-chip { display: inline-block; border-radius: 1rem; padding: 0 .6rem; font-size: .85rem; font-weight: 600; }
+.tp-ok { color: var(--good); }
+.tp-bad { color: var(--bad); }
+.tp-warn { color: var(--warn); }
+.tp-draft { color: var(--muted); }
+.tp pre { background: #f1f5f9; border-radius: 6px; padding: .5rem; overflow-x: auto; max-width: 100%; font-size: .85rem; }
+.tp ul.plain { padding-left: 1.1rem; margin: .3rem 0; }
+.tp input[type=text] { min-height: 2.75rem; }
+.tp .inline { display: inline-flex; gap: .5rem; align-items: center; min-height: 2.75rem; }
+.tp .inline input[type=checkbox], .tp .inline input[type=radio] { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 40rem) {
+  .tp-actions button, .tp-bar button { flex: 1 1 100%; }
+  .tp-tabs button { flex: 1 1 auto; }
+  .tp-grid { grid-template-columns: 1fr; }
+  .tp table { font-size: .9rem; }
+}
+
+.tp fieldset, .tp .col, .tp .tp-card, .tp details { min-width: 0; }
+.tp .columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.tp code { overflow-wrap: anywhere; }
+.tp input[type=file] { width: 100%; }

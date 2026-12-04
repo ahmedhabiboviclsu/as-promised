@@ -1,0 +1,6 @@
+color_type\bit_depth,1,2,4,8,16,source
+0,allowed,allowed,allowed,allowed,allowed,"0 1,2,4,8,16 Each pixel is a grayscale sample."
+2,rejected,rejected,rejected,allowed,allowed,"2 8,16 Each pixel is an R,G,B triple."
+3,allowed,allowed,allowed,allowed,rejected,"3 1,2,4,8 Each pixel is a palette index; a PLTE chunk must appear."
+4,rejected,rejected,rejected,allowed,allowed,"4 8,16 Each pixel is a grayscale sample, followed by an alpha sample."
+6,rejected,rejected,rejected,allowed,allowed,"6 8,16 Each pixel is an R,G,B triple, followed by an alpha sample."

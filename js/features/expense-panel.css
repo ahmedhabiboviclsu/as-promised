@@ -1,0 +1,26 @@
+/* Expense desk. Uses the shared tokens from /styles.css (--ink, --line, --muted ...). */
+.ex input[type=text], .ex select { font: inherit; min-height: 2.75rem; padding: .45rem; border: 2px solid #6b7280; border-radius: 6px; background: #fff; max-width: 100%; box-sizing: border-box; }
+.ex .ex-field input[type=text], .ex .ex-field select { width: 100%; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem 1rem; }
+.ex-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+.ex-terms { border: 0; border-radius: 8px; padding: .5rem .75rem; background: var(--paper); }
+.ex-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.ex-big { font-size: 1.35rem; overflow-wrap: anywhere; }
+.ex-ledger { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.ex-ledger th, .ex-ledger td { border-bottom: 1px solid var(--line); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+.ex-ledger .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ex-ledger caption { text-align: left; font-weight: 600; padding: .5rem 0; }
+.ex-ledger tr.ex-changed { background: #fff7d6; }
+.ex-flag { font-weight: 700; }
+.ex-source { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: .8rem; overflow-wrap: anywhere; }
+.ex-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+.ex-stats dt { color: var(--muted); font-size: .85rem; }
+.ex-stats dd { margin: 0; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.ex-link, .ex-json { width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.ex-ok { font-weight: 600; overflow-wrap: anywhere; }
+.ex [hidden] { display: none !important; }
+@media (max-width: 40rem) { .ex button { width: 100%; } }
+
+.ex-native h2, .ex-native h3 { margin-top: .5rem; }
+.ex-ledger.ex-public caption { color: var(--ink); }
+.ex-ledger.ex-native-table { font-size: .85rem; }

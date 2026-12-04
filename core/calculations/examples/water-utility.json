@@ -1,0 +1,35 @@
+{
+  "schema": "calc-policy/1",
+  "name": "water-utility-bill",
+  "units": { "kl": { "dim": "volume", "factor": "1000" } },
+  "facts": {
+    "usage": { "type": "qty", "unit": "l", "min": 0, "label": "water used this period" },
+    "season": { "type": "enum", "values": ["wet", "dry"] },
+    "hardship": { "type": "bool" },
+    "billDate": { "type": "date" }
+  },
+  "questions": {
+    "season": { "prompt": "Which season does the billing period fall in?", "reason": "Dry season adds a 10% surcharge to volume charges.", "source": "Tariff §6 seasonal surcharge" },
+    "hardship": { "prompt": "Does the account hold an approved hardship status?", "reason": "Hardship accounts pay no service charge.", "source": "Tariff §8" }
+  },
+  "clauses": {
+    "dry-surcharge": { "source": "Tariff §6", "text": "Dry-season volume charges carry a 10% surcharge." },
+    "hardship-waiver": { "source": "Tariff §8", "text": "The fixed service charge is waived for hardship accounts." },
+    "rounding": { "source": "Tariff §2", "text": "Bills round to the cent, ties to the even cent." }
+  },
+  "schedules": {
+    "service-charge": { "entries": [ { "from": "2024-01-01", "to": "2024-12-31", "value": "12.00 EUR", "source": "Tariff 2024 Table A" } ] }
+  },
+  "tiers": {
+    "volume": { "source": "Tariff §3 block rates", "tiers": [
+      { "upTo": "15 kl", "rate": "1.20 EUR/kl" }, { "upTo": "40 kl", "rate": "2.10 EUR/kl" }, { "upTo": null, "rate": "4.00 EUR/kl" } ] }
+  },
+  "defs": {
+    "volumeCharge": { "op": "tiered", "tiers": "volume", "of": { "fact": "usage" } },
+    "surcharge": { "op": "if", "cond": { "op": "eq", "args": [ { "fact": "season" }, "dry" ] },
+      "then": { "cite": "dry-surcharge", "op": "mul", "args": [ { "ref": "volumeCharge" }, 0.1 ] }, "else": { "money": "0 EUR" } },
+    "service": { "op": "cases", "cases": [ { "cite": "hardship-waiver", "when": { "fact": "hardship" }, "then": { "money": "0 EUR" } } ],
+      "else": { "op": "lookup", "schedule": "service-charge", "at": { "fact": "billDate" } } }
+  },
+  "result": { "cite": "rounding", "op": "round", "mode": "half_even", "of": { "op": "add", "args": [ { "ref": "volumeCharge" }, { "ref": "surcharge" }, { "ref": "service" } ] } }
+}

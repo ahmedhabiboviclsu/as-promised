@@ -1,0 +1,73 @@
+{
+  "book": {
+    "name": "handling",
+    "inputs": {
+      "member": [
+        "yes",
+        "no"
+      ],
+      "spend": [
+        "high",
+        "low"
+      ]
+    },
+    "derived": {
+      "tier": [
+        "gold",
+        "silver"
+      ]
+    },
+    "rules": [
+      {
+        "id": "B1",
+        "source": "Orders get standard handling unless a listed exception applies.",
+        "when": {},
+        "then": {
+          "decide": "standard"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "T1",
+        "source": "A member with high spend is silver tier.",
+        "when": {
+          "member": "yes",
+          "spend": "high"
+        },
+        "then": {
+          "set": {
+            "tier": "silver"
+          }
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "G1",
+        "source": "Gold tier orders get priority handling.",
+        "when": {
+          "tier": "gold"
+        },
+        "then": {
+          "decide": "priority"
+        },
+        "overrides": [
+          "B1"
+        ],
+        "status": "approved"
+      }
+    ],
+    "precedents": [
+      {
+        "id": "plain-member",
+        "facts": {
+          "member": "yes",
+          "spend": "low"
+        },
+        "expected": "standard"
+      }
+    ]
+  },
+  "source": "# handling\n\nB1. Orders get standard handling unless a listed exception applies.\n\nT1. A member with high spend is silver tier.\n\nG1. Gold tier orders get priority handling.\n"
+}

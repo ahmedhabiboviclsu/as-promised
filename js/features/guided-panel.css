@@ -1,0 +1,85 @@
+/* Guided refund desk and command finder. Uses the shell's colour variables. */
+.guided { display: block; }
+.guided-top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-start; justify-content: space-between; }
+.guided-top > div { flex: 1 1 18rem; min-width: 0; }
+.guided .datasource { font-size: .9rem; color: var(--muted); margin: .25rem 0; overflow-wrap: anywhere; }
+.guided .datasource.fallback { color: var(--warn); }
+.guided section { background: var(--panel); border-radius: 8px; padding: .75rem 1rem 1rem; margin: 1rem 0; scroll-margin-top: 1rem; }
+.guided section:focus { outline: none; }
+.guided section > h2 { margin-top: .25rem; }
+.guided .bookings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem; }
+.guided .booking-choice { display: flex; gap: .6rem; align-items: flex-start; border: 2px solid var(--line); border-radius: 8px; padding: .6rem .7rem; min-height: 3.5rem; cursor: pointer; background: #fff; height: 100%; }
+.guided .booking-choice:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+.guided .booking-choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.guided .booking-choice input { margin-top: .25rem; width: 1.2rem; height: 1.2rem; flex: none; }
+.guided .booking-id { font-weight: 700; display: block; }
+.guided .booking-label { color: var(--muted); font-size: .9rem; display: block; }
+.guided .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.guided .card { border-radius: 8px; padding: .75rem; min-width: 0; background: var(--paper); }
+.guided .card h3 { margin: 0 0 .25rem; }
+.guided .outcome { font-size: 1.3rem; font-weight: 700; margin: .1rem 0 .4rem; overflow-wrap: anywhere; }
+.guided dl { margin: .4rem 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem .75rem; }
+.guided dt { color: var(--muted); }
+.guided dd { margin: 0; overflow-wrap: anywhere; }
+.guided .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.guided .badge.good { color: var(--good); background: var(--good-tint); }
+.guided .badge.bad { color: var(--bad); background: var(--bad-tint); }
+.guided .badge.warn { color: var(--warn); background: var(--warn-tint); }
+.guided blockquote { margin: .4rem 0; padding: .5rem .75rem; background: var(--paper); overflow-wrap: anywhere; }
+
+.guided .tablewrap { overflow-x: auto; }
+.guided .trace { padding-left: 1.2rem; margin: .4rem 0; }
+.guided .trace li { margin: .35rem 0; overflow-wrap: anywhere; }
+.guided .trace .applies { font-weight: 700; }
+.guided .downloads { display: flex; flex-wrap: wrap; gap: .5rem; }
+.guided .download-row { flex: 1 1 14rem; min-width: 0; }
+.guided .source-details { margin-top: .4rem; }
+.guided .source-text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border-radius: 6px; padding: .5rem .6rem; font-size: .88rem; max-height: 22rem; overflow: auto; }
+.guided .shortcuts { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .4rem 0; }
+.guided .outcome-line { margin: .4rem 0; }
+.guided .clauses { padding-left: 1.4rem; margin: .4rem 0; }
+.guided .clauses li { margin: .45rem 0; overflow-wrap: anywhere; }
+.guided .clause-text { display: inline; }
+.guided .chat-form { display: grid; gap: .5rem; }
+.guided .chat-answer { border-radius: 8px; padding: .6rem .75rem; background: var(--accent-tint); margin-top: .75rem; overflow-wrap: anywhere; }
+.guided .counter { font-size: .9rem; color: var(--muted); }
+.guided .counter.over { color: var(--bad); font-weight: 700; }
+.guided .field-error { color: var(--bad); font-weight: 600; margin: .25rem 0 0; }
+.finder-trigger { display: inline-flex; gap: .6rem; align-items: center; background: #fff; color: var(--accent-dark); border-color: var(--accent); }
+.finder-trigger:hover { background: var(--accent-tint); }
+.finder-trigger kbd, .finder-hint kbd { font: inherit; font-size: .8rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .35rem; background: var(--paper); color: var(--ink); }
+
+.finder-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(18, 38, 46, .6); display: flex; align-items: flex-start; justify-content: center; padding: 8vh .75rem .75rem; }
+.finder-overlay[hidden] { display: none; }
+.finder-dialog { background: #fff; color: var(--ink); width: min(36rem, 100%); max-height: 84vh; display: flex; flex-direction: column; gap: .4rem; padding: .75rem; border-radius: 10px; }
+.finder-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.finder-head h2 { margin: 0; }
+.finder-dialog input[type=text] { width: 100%; min-height: 2.75rem; }
+.finder-hint { margin: 0; color: var(--muted); font-size: .9rem; }
+.finder-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; border-radius: 6px; }
+.finder-option { display: flex; justify-content: space-between; gap: .75rem; padding: .6rem .75rem; min-height: 2.75rem; align-items: center; cursor: pointer; }
+
+.finder-option[aria-selected="true"] { background: var(--accent); color: #fff; }
+.finder-group { font-size: .85rem; opacity: .85; flex: none; }
+.finder-empty { padding: .75rem; color: var(--muted); }
+body.finder-open { overflow: hidden; }
+
+@media (max-width: 40rem) {
+  .guided .pair { grid-template-columns: minmax(0, 1fr); }
+  .finder-trigger kbd { display: none; }
+  .finder-overlay { padding: 0; }
+.finder-dialog { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  .guided .downloads button, .guided .chat-form button { width: 100%; }
+}
+
+/* Policy changes over time (guided-timeline.mjs) and the home repair desk */
+.guided .stage-picker { padding: 0; margin: .5rem 0; }
+.guided .stage-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .5rem; }
+.guided .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.guided .actions button { min-height: 2.75rem; }
+.guided .actions button[aria-pressed="true"] { outline: 3px solid var(--focus); outline-offset: 2px; }
+.guided .summary { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; margin: .4rem 0; }
+.guided .changes > li { margin: .75rem 0; padding: .5rem .75rem; border-radius: 8px; background: var(--paper); }
+.guided .citations { padding-left: 1.2rem; margin: .3rem 0; }
+.repair-desk ul { padding-left: 1.2rem; }
+.repair-desk li { margin: .35rem 0; }

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping credit review · As Promised</title><style>
+:root{color-scheme:light;--fg:#172823;--bg:#f5f6f0;--mut:#506158;--line:#c8d0c4;--acc:#285b42;--paper:#fffefa;--serif:Georgia,"Times New Roman",serif;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:100%/1.5 "Inter","Segoe UI",Arial,sans-serif;color:var(--fg);background:var(--bg)}
+main,.sitebar-inner,.review-footer{max-width:76rem;margin:auto;padding-inline:clamp(1rem,4vw,4rem)}
+main{padding-block:clamp(1.1rem,2.4vw,2.5rem)}
+h1{font:500 clamp(2.7rem,5vw,5.1rem)/1.04 var(--serif);letter-spacing:-.065em;margin:0 0 .55rem}
+h1:focus{outline:none}h2{font:500 clamp(1.45rem,2.5vw,2.15rem)/1.15 var(--serif);letter-spacing:-.04em;margin:1.2rem 0 .65rem}
+h3{font-weight:650;font-size:1rem;margin:.8rem 0 .15rem}.lede{font-size:clamp(1.05rem,1.3vw,1.24rem);color:var(--mut);max-width:64ch;margin:.35rem 0 1.15rem}
+a{color:var(--acc);text-underline-offset:.2em}:focus-visible{outline:3px solid #ad4d12;outline-offset:3px}
+.sitebar{background:#192b25;color:#f5f7ec}.sitebar-inner{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:4.3rem}
+.sitebrand{display:inline-flex;align-items:center;white-space:nowrap;flex:none;gap:.75rem;font:1.5rem/1 var(--serif);letter-spacing:-.055em;color:#f5f7ec;text-decoration:none}
+.brand-mark{position:relative;width:1.6rem;height:1.8rem;flex:none}.brand-mark::before,.brand-mark::after{content:"";position:absolute;width:1.08rem;height:1.35rem;border:2px solid #d0e886;transform:skewY(-10deg)}
+.brand-mark::before{top:.06rem;left:0}.brand-mark::after{top:.4rem;left:.39rem;background:#d0e886}
+.back-app{color:#e6efdb;border:1px solid #82947e;border-radius:.3rem;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem .8rem}
+.back-app:hover{background:#32493b}.review-footer{padding-block:1.1rem 2rem;font-size:.9rem}.review-footer nav{display:flex;gap:.4rem 1.4rem;flex-wrap:wrap}
+.facts{display:grid;gap:.75rem 1rem;grid-template-columns:repeat(3,minmax(0,1fr));padding:1rem 1.15rem;background:var(--paper);border-radius:.35rem}
+.facts h2{grid-column:1/-1;margin:0;font-size:1.4rem}.field{display:grid;gap:.25rem}.field label{text-transform:capitalize;font-size:.9rem;font-weight:650}
+select{font:inherit;color:var(--fg);padding:.4rem 2.3rem .4rem .65rem;width:100%;border:1px solid #85958a;border-radius:.25rem;background-color:#fffefa;min-height:2.75rem;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#345744 50%),linear-gradient(135deg,#345744 50%,transparent 50%);background-position:calc(100% - 1rem) 52%,calc(100% - .72rem) 52%;background-size:.28rem .28rem;background-repeat:no-repeat}
+.verdict{font-weight:650;padding:.65rem .95rem;margin:.8rem 0;background:#e7eedb;border-radius:.2rem}
+.verdict[data-changed=true]{background:#fbecdc}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.card{min-width:0;overflow-wrap:anywhere;background:var(--paper);border-radius:.3rem;padding:1rem 1.2rem}
+
+.card h2{font:650 .78rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;margin:0;color:var(--mut)}
+.result{font:500 clamp(1.9rem,3.6vw,3.45rem)/1.08 var(--serif);letter-spacing:-.055em;margin:.4rem 0 .9rem;color:#234e35}
+.grid[data-changed=true] [data-testid=after] .result{color:#8b401e}
+.plain{padding:0;margin:.2rem 0;list-style:none}.plain li+li{margin-top:.3rem}
+[data-testid$="-cited"]{padding:.4rem .7rem;background:#eff3e9;font-family:var(--serif)}
+.rule-trace{margin-top:.85rem}summary{cursor:pointer;color:var(--acc);font-weight:650;padding:.55rem 0;min-height:2.75rem}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--paper)}th,td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}thead th{background:#e6ecdf;font-size:.87rem}
+td[data-status=reversed],td[data-status=conflict]{color:#953f25;font-weight:650}td[data-status=upheld]{color:#285b42}
+.meta{color:var(--mut)}[data-testid=integrity]{font: .85rem/1.5 var(--mono);padding:.8rem 0;margin:1.35rem 0 0}[data-testid=integrity][data-ok=false],.error{color:#8f2b18;font-weight:bold}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.demo-guide { margin: 0 0 1.4rem; padding: clamp(.85rem, 2vw, 1.35rem); background: #e6eddc; color: #203728; border-radius: .5rem; overflow-wrap: anywhere; }
+.demo-guide .demo-progress { margin: 0 0 .35rem; font: 650 .78rem/1.4 var(--mono); color: #415a40; }
+.demo-guide .demo-title { margin: 0 0 .35rem; font: 500 clamp(1.45rem, 2.35vw, 2.2rem)/1.13 var(--serif); letter-spacing: -.035em; }
+.demo-guide p { margin: .25rem 0; max-width: 80ch; }
+.demo-guide .demo-result { color: #354f3b; }
+.demo-guide .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .55rem; margin-top: .75rem; }
+.demo-guide .demo-actions :is(a,button), .demo-return { display: inline-flex; justify-content: center; align-items: center; min-height: 2.75rem; max-width: 100%; padding: .42rem .85rem; font: 650 .9rem/1.25 "Segoe UI", Arial, sans-serif; text-align: center; text-decoration: none; color: #23432f; background: #fffefa; border: 0; border-radius: .32rem; cursor: pointer; }
+.demo-guide .demo-actions :is(a,button):hover { background: #d1dfc7; }
+.demo-return { position: fixed; z-index: 4; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); color: #fff; background: #294a35; }
+.demo-guide .demo-actions .demo-next { color: #fff; background: #294a35; }
+.demo-guide .demo-actions .demo-next:hover, .demo-return:hover { color: #fff; background: #193424; }
+body:has(.demo-return:not([hidden])) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+.demo-return[hidden] { display: none; }
+
+@media(max-width:40rem){.sitebar-inner{min-height:3.7rem}.sitebrand{font-size:1.25rem}.back-app{font-size:.84rem;line-height:1.25;text-align:center;justify-content:center;max-width:11rem}.facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:.85rem}.facts .field:last-child:nth-child(even){grid-column:1/-1}.card{padding:.85rem}.grid{gap:.7rem}th,td{padding:.45rem .35rem;font-size:.88rem}}
+
+</style></head>
+<body><header class="sitebar"><div class="sitebar-inner">
+    <a class="sitebrand" href="../"><span class="brand-mark" aria-hidden="true"></span>As Promised</a>
+    <a class="back-app" href="../">Open the full As Promised app</a>
+  </div></header><section class="demo-guide" id="shipping-demo" tabindex="-1" aria-label="Guided demo" hidden>
+    <p class="demo-progress">Guided demo · Step 2 of 4</p><p class="demo-title"><strong>Change the shipping zone</strong></p>
+    <p>Under <strong>Choose the facts</strong>, change <strong>zone</strong> from <strong>remote</strong> to <strong>local</strong>. Leave service and arrival as they are.</p>
+    <p class="demo-result">The proposal changes from no credit under S1 to service credit under RegionalCredit. The baseline still grants credit.</p>
+    <nav class="demo-actions" aria-label="Demo steps"><a href="../#/promises?demo=1">Previous: Promise check</a><a href="#f-zone">Go to zone</a><a class="demo-next" href="../#/tables?demo=3">Next: Repair a case</a><a href="../">End demo</a></nav></section><main id="app"><h1>Loading…</h1><noscript><p>This page needs JavaScript to recompute results. Nothing is sent anywhere.</p></noscript></main>
+<script type="application/json" id="loom-data">{"format":"loom-review-offline/1","title":"Shipping credit review","note":"A late standard shipment lost its promised credit when the policy changed. Switch the zone from remote to local to see which clause restores it.","baseline":{"sha256":"ea5fbf180c290a77137c55bad9348a6de8bbf3cb4ff11fe0e61f88af36cb2ed5","book":{"name":"shipping-credit","inputs":{"service":["standard","priority"],"arrival":["on_time","late"],"zone":["local","remote"]},"derived":{},"rules":[{"id":"S1","source":"A shipment earns no service credit unless a listed exception applies.","when":{},"then":{"decide":"no_credit"},"overrides":[],"status":"approved"},{"id":"S2","source":"A late priority shipment earns a service credit in either zone.","when":{"service":"priority","arrival":"late"},"then":{"decide":"service_credit"},"overrides":["S1"],"status":"approved"},{"id":"Exception","source":"Late shipments earn a service credit in both delivery zones.","when":{"arrival":"late"},"then":{"decide":"service_credit"},"status":"approved","overrides":["S1"]}],"precedents":[{"id":"late-priority-remote","facts":{"service":"priority","arrival":"late","zone":"remote"},"expected":"service_credit"},{"id":"on-time-standard-local","facts":{"service":"standard","arrival":"on_time","zone":"local"},"expected":"no_credit"},{"id":"repair","facts":{"service":"standard","arrival":"late","zone":"local"},"expected":"service_credit"},{"id":"scope-1","facts":{"service":"standard","arrival":"late","zone":"remote"},"expected":"service_credit"}]},"source":"# shipping-credit\n\nS1. A shipment earns no service credit unless a listed exception applies.\n\nS2. A late priority shipment earns a service credit in either zone.\n\nException. Late shipments earn a service credit in both delivery zones.\n","sourceSha256":"c5d91716242d9b560be4412db39e1733120634588a340965415fcd61b3a81245"},"proposal":{"sha256":"432671bcda2195fd61f38009459e60a7790043ad4d7627a4fa07a8e394a87ca8","book":{"name":"shipping-credit","inputs":{"service":["standard","priority"],"arrival":["on_time","late"],"zone":["local","remote"]},"derived":{},"rules":[{"id":"S1","source":"A shipment earns no service credit unless a listed exception applies.","when":{},"then":{"decide":"no_credit"},"overrides":[],"status":"approved"},{"id":"S2","source":"A late priority shipment earns a service credit in either zone.","when":{"service":"priority","arrival":"late"},"then":{"decide":"service_credit"},"overrides":["S1"],"status":"approved"},{"id":"RegionalCredit","source":"Late local shipments earn a credit. The existing priority exception still applies in both zones.","when":{"arrival":"late","zone":"local"},"then":{"decide":"service_credit"},"status":"approved","overrides":["S1"]}],"precedents":[{"id":"on-time-standard-local","facts":{"service":"standard","arrival":"on_time","zone":"local"},"expected":"no_credit"},{"id":"repair","facts":{"service":"standard","arrival":"late","zone":"local"},"expected":"service_credit"}]},"source":"# shipping-credit\n\nS1. A shipment earns no service credit unless a listed exception applies.\n\nS2. A late priority shipment earns a service credit in either zone.\n\nRegionalCredit. Late local shipments earn a credit. The existing priority exception still applies in both zones.\n","sourceSha256":"f29e6a6dcf82717eb79495493816363decb75f77b873d5b71599bce9c4e77220"},"cases":[{"id":"late-priority-remote","facts":{"service":"priority","arrival":"late","zone":"remote"},"expected":"service_credit"},{"id":"on-time-standard-local","facts":{"service":"standard","arrival":"on_time","zone":"local"},"expected":"no_credit"},{"id":"repair","facts":{"service":"standard","arrival":"late","zone":"local"},"expected":"service_credit"},{"id":"scope-1","facts":{"service":"standard","arrival":"late","zone":"remote"},"expected":"service_credit"}],"receipt":null,"facts":{"service":"standard","arrival":"late","zone":"remote"}}</script>
+<script>
+// Portable finite rule-book engine for replay-compat. No imports, no Node built-ins, no I/O.
+// It has the semantics of workspace/src/engine.mjs and src/audit.mjs (approved rules only, a matching rule
+// suppresses the rules it overrides, `set` rules derive facts until stable, disagreeing survivors are a
+// conflict, no surviving decision is a gap). The Node CLI runs this engine and workspace/src side by side and
+// refuses on any difference; the browser and the standalone HTML use this one alone.
+//
+// Embedding note: replay-compat/src/html.mjs inlines this file into a standalone page by removing `export `.
+// Keep single-line, top-level `export function|const` declarations and no imports.
+
+const rcIsObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const rcHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const rcIsDomainValue = (v) => typeof v === 'string' || typeof v === 'boolean';
+const rcById = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const rcByStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+const RC_ENGINE_LIMIT = 50000;
+
+class ReplayError extends Error {
+  constructor(code, message, details = {}) {
+    super(message);
+    this.name = 'ReplayError';
+    this.code = code;
+    this.details = details;
+  }
+}
+
+function rcEffectOf(rule) {
+  const t = rcIsObj(rule) ? rule.then : undefined;
+  if (!rcIsObj(t)) return null;
+  const keys = ['decide', 'set', 'derive'].filter((k) => rcHas(t, k));
+  if (keys.length !== 1) return null;
+  if (keys[0] === 'decide') return { decide: t.decide };
+  return { set: t[keys[0]] };
+}
+
+function rcDerivedDomains(book) {
+  const out = new Map();
+  const d = book.derived;
+  if (Array.isArray(d)) for (const n of d) out.set(String(n), null);
+  else if (rcIsObj(d)) {
+    for (const [n, decl] of Object.entries(d)) {
+      let vals = null;
+      if (Array.isArray(decl)) vals = decl;
+      else if (decl === 'boolean' || (rcIsObj(decl) && decl.type === 'boolean')) vals = [true, false];
+      else if (rcIsObj(decl)) vals = [decl.values, decl.enum, decl.domain].find(Array.isArray) ?? null;
+      out.set(n, vals);
+    }
+  }
+  for (const r of Array.isArray(book.rules) ? book.rules : []) {
+    const m = rcIsObj(r) && rcIsObj(r.then) ? (rcIsObj(r.then.set) ? r.then.set : rcIsObj(r.then.derive) ? r.then.derive : null) : null;
+    if (m) for (const k of Object.keys(m)) if (!out.has(k)) out.set(k, null);
+  }
+  return out;
+}
+
+/** Structural validation. Returns [{severity, code, message, rule?}]. Only `error` makes a book unusable. */
+function rcValidateBook(book) {
+  const diags = [];
+  const err = (code, message, extra = {}) => diags.push({ severity: 'error', code, message, ...extra });
+  const warn = (code, message, extra = {}) => diags.push({ severity: 'warning', code, message, ...extra });
+  if (!rcIsObj(book)) { err('not-a-book', 'A book must be an object.'); return diags; }
+  if (typeof book.name !== 'string' || book.name.trim() === '') err('bad-name', '`name` must be a non-empty string.');
+  if (!rcIsObj(book.inputs)) { err('bad-inputs', '`inputs` must be an object of value lists.'); return diags; }
+  const checkDomain = (kind, name, vals) => {
+    if (!Array.isArray(vals) || vals.length === 0 || !vals.every(rcIsDomainValue)) {
+      err('bad-domain', `${kind} "${name}" needs a non-empty array of strings or booleans.`, { field: name });
+      return;
+    }
+    if (new Set(vals).size !== vals.length) err('duplicate-value', `${kind} "${name}" lists a value twice.`, { field: name });
+  };
+  for (const [n, v] of Object.entries(book.inputs)) checkDomain('input', n, v);
+  if (book.derived !== undefined && !Array.isArray(book.derived) && !rcIsObj(book.derived)) err('bad-derived', '`derived` must be an object or an array of names.');
+  const derived = rcDerivedDomains(book);
+  for (const [n, vals] of derived) {
+    if (rcHas(book.inputs, n)) err('name-clash', `"${n}" is both an input and a derived fact.`, { field: n });
+    if (vals !== null) checkDomain('derived', n, vals);
+  }
+  if (book.fieldLabels !== undefined) {
+    if (!rcIsObj(book.fieldLabels)) err('bad-labels', '`fieldLabels` must be an object of strings.');
+    else {
+      for (const [k, v] of Object.entries(book.fieldLabels)) {
+        if (typeof v !== 'string' || v.trim() === '') err('bad-labels', `fieldLabels.${k} must be a non-empty string.`);
+        else if (!rcHas(book.inputs, k) && !derived.has(k)) err('bad-labels', `fieldLabels names unknown field "${k}".`, { field: k });
+      }
+    }
+  }
+  if (!Array.isArray(book.rules)) { err('bad-rules', '`rules` must be an array.'); return diags; }
+  const domainOf = (n) => (rcHas(book.inputs, n) ? book.inputs[n] : derived.get(n) ?? null);
+  const known = (n) => rcHas(book.inputs, n) || derived.has(n);
+  const ids = new Set();
+  for (const r of book.rules) if (rcIsObj(r) && typeof r.id === 'string') ids.add(r.id);
+  const seen = new Set();
+  const edges = new Map();
+  const setDeps = new Map([...derived.keys()].map((d) => [d, new Set()]));
+  book.rules.forEach((r, i) => {
+    if (!rcIsObj(r)) return err('bad-rule', `Rule #${i + 1} must be an object.`);
+    if (typeof r.id !== 'string' || r.id === '') return err('missing-id', `Rule #${i + 1} needs a string id.`);
+    if (/\s/.test(r.id)) err('bad-id', `Rule id "${r.id}" must not contain whitespace (source labels end at the first space).`, { rule: r.id });
+    if (seen.has(r.id)) err('duplicate-rule', `Rule id "${r.id}" is used more than once.`, { rule: r.id });
+    seen.add(r.id);
+    const ctx = { rule: r.id };
+    if (r.status !== 'approved' && r.status !== 'draft') err('bad-status', `Rule "${r.id}" status must be "approved" or "draft".`, ctx);
+    if (typeof r.source !== 'string' || (r.status === 'approved' && r.source.trim() === '')) err('missing-source', `Rule "${r.id}" needs a source sentence.`, ctx);
+    const when = r.when === undefined ? {} : r.when;
+    if (!rcIsObj(when)) err('bad-when', `Rule "${r.id}" has a \`when\` that is not an object.`, ctx);
+    else {
+      for (const [k, v] of Object.entries(when)) {
+        if (!known(k)) err('unknown-field', `Rule "${r.id}" tests unknown field "${k}".`, { ...ctx, field: k });
+        else if (!rcIsDomainValue(v)) err('bad-condition', `Rule "${r.id}" condition "${k}" must be a string or boolean.`, { ...ctx, field: k });
+        else {
+          const dom = domainOf(k);
+          if (dom && !dom.includes(v)) err('value-out-of-domain', `Rule "${r.id}" tests ${k} = ${JSON.stringify(v)}, outside ${JSON.stringify(dom)}.`, { ...ctx, field: k });
+        }
+      }
+    }
+    const eff = rcEffectOf(r);
+    if (!eff) err('bad-effect', `Rule "${r.id}" \`then\` needs exactly one of decide or set.`, ctx);
+    else if ('decide' in eff) {
+      if (typeof eff.decide !== 'string' || eff.decide === '') err('bad-effect', `Rule "${r.id}" decide must be a non-empty string.`, ctx);
+    } else if (!rcIsObj(eff.set) || Object.keys(eff.set).length === 0) err('bad-effect', `Rule "${r.id}" set must be a non-empty object.`, ctx);
+    else {
+      for (const [k, v] of Object.entries(eff.set)) {
+        if (rcHas(book.inputs, k)) err('set-input-field', `Rule "${r.id}" sets input "${k}". Only derived facts can be set.`, { ...ctx, field: k });
+        else if (!rcIsDomainValue(v)) err('bad-effect', `Rule "${r.id}" sets "${k}" to a value that is not a string or boolean.`, { ...ctx, field: k });
+        else {
+          const dom = derived.get(k);
+          if (dom && !dom.includes(v)) err('value-out-of-domain', `Rule "${r.id}" sets ${k} = ${JSON.stringify(v)}, outside ${JSON.stringify(dom)}.`, { ...ctx, field: k });
+        }
+        if (derived.has(k) && rcIsObj(when)) for (const w of Object.keys(when)) if (derived.has(w)) setDeps.get(k)?.add(w);
+      }
+    }
+    const ov = r.overrides === undefined ? [] : r.overrides;
+    if (!Array.isArray(ov) || ov.some((o) => typeof o !== 'string')) err('bad-overrides', `Rule "${r.id}" overrides must be an array of rule ids.`, ctx);
+    else {
+      for (const t of ov) {
+        if (t === r.id) err('self-override', `Rule "${r.id}" overrides itself.`, ctx);
+        else if (!ids.has(t)) err('unknown-override', `Rule "${r.id}" overrides unknown rule "${t}".`, { ...ctx, value: t });
+      }
+      edges.set(r.id, ov.filter((t) => ids.has(t) && t !== r.id));
+    }
+  });
+  const cycle = (graph, label, code) => {
+    const state = new Map();
+    const visit = (n, trail) => {
+      if (state.get(n) === 2) return;
+      if (state.get(n) === 1) { err(code, `${label} cycle: ${[...trail.slice(trail.indexOf(n)), n].join(' -> ')}.`); return; }
+      state.set(n, 1);
+      for (const t of graph.get(n) ?? []) visit(t, [...trail, n]);
+      state.set(n, 2);
+    };
+    for (const n of graph.keys()) visit(n, []);
+  };
+  cycle(edges, 'Priority', 'override-cycle');
+  cycle(setDeps, 'Derived fact', 'derived-cycle');
+  if (book.precedents !== undefined && !Array.isArray(book.precedents)) err('bad-precedents', '`precedents` must be an array.');
+  else {
+    const pids = new Set();
+    (book.precedents ?? []).forEach((p, i) => {
+      if (!rcIsObj(p) || typeof p.id !== 'string' || p.id === '' || !rcIsObj(p.facts) || !rcHas(p, 'expected') || typeof p.expected !== 'string') {
+        return err('bad-precedent', `Precedent #${i + 1} needs a string id, a facts object and a string expected outcome.`);
+      }
+      if (pids.has(p.id)) err('duplicate-precedent', `Precedent id "${p.id}" is used more than once.`);
+      pids.add(p.id);
+    });
+  }
+  const decided = new Set(book.rules.filter((r) => rcIsObj(r) && rcIsObj(r.then) && typeof r.then.decide === 'string').map((r) => r.then.decide));
+  for (const p of Array.isArray(book.precedents) ? book.precedents : []) {
+    if (rcIsObj(p) && typeof p.expected === 'string' && decided.size && !decided.has(p.expected)) {
+      warn('unproduced-expectation', `Precedent "${p.id}" expects "${p.expected}", which no rule decides.`);
+    }
+  }
+  return diags;
+}
+
+const rcErrorsOf = (diags) => diags.filter((d) => d.severity === 'error');
+
+function rcCompileBook(book) {
+  const errors = rcErrorsOf(rcValidateBook(book));
+  if (errors.length) throw new ReplayError('invalid-book', `The book has ${errors.length} error(s). First: ${errors[0].message}`, { diagnostics: errors });
+  const derived = rcDerivedDomains(book);
+  const rules = book.rules.map((r) => {
+    const eff = rcEffectOf(r);
+    return {
+      id: r.id,
+      source: r.source,
+      status: r.status,
+      when: Object.entries(r.when ?? {}),
+      isDecision: 'decide' in eff,
+      decide: eff.decide,
+      set: 'set' in eff ? Object.entries(eff.set) : [],
+      overrides: [...(r.overrides ?? [])],
+    };
+  });
+  const approved = rules.filter((r) => r.status === 'approved').sort(rcById);
+  for (const r of rules) r.setMap = new Map(r.set);
+  const inputNames = Object.keys(book.inputs);
+  return {
+    name: book.name,
+    inputNames,
+    domains: new Map(inputNames.map((n) => [n, book.inputs[n]])),
+    derivedNames: [...derived.keys()].sort(rcByStr),
+    rules,
+    approved,
+    ruleById: new Map(rules.map((r) => [r.id, r])),
+  };
+}
+
+function rcRun(c, facts) {
+  const known = {};
+  for (const n of c.inputNames) if (facts[n] !== undefined && facts[n] !== null) known[n] = facts[n];
+  const firstRound = new Map();
+  const maxRounds = c.derivedNames.length + 2;
+  for (let round = 0; round <= maxRounds; round++) {
+    const matching = c.approved.filter((r) => r.when.every(([k, v]) => rcHas(known, k) && known[k] === v));
+    for (const r of matching) if (!firstRound.has(r.id)) firstRound.set(r.id, round);
+    const suppressedBy = new Map();
+    for (const r of matching) for (const t of r.overrides) suppressedBy.set(t, [...(suppressedBy.get(t) ?? []), r.id]);
+    const survivors = matching.filter((r) => !suppressedBy.has(r.id));
+    const conflicts = [];
+    let changed = false;
+    for (const d of c.derivedNames) {
+      const producers = survivors.filter((r) => r.setMap.has(d));
+      const values = new Set(producers.map((r) => r.setMap.get(d)));
+      let value;
+      if (values.size === 1) value = [...values][0];
+      else if (values.size > 1) conflicts.push(...producers);
+      if (known[d] !== value) {
+        changed = true;
+        if (value === undefined) delete known[d];
+        else known[d] = value;
+      }
+    }
+    if (changed) continue;
+    const decisions = survivors.filter((r) => r.isDecision);
+    if (new Set(decisions.map((r) => r.decide)).size > 1) conflicts.push(...decisions);
+    const base = { known, matching, survivors, suppressedBy, firstRound };
+    if (conflicts.length) return { ...base, kind: 'conflict', deciding: [...new Set(conflicts.map((r) => r.id))].sort(rcByStr) };
+    if (!decisions.length) return { ...base, kind: 'gap', deciding: [] };
+    return { ...base, kind: 'decision', outcome: decisions[0].decide, deciding: decisions.map((r) => r.id).sort(rcByStr) };
+  }
+  return { known, matching: [], survivors: [], suppressedBy: new Map(), firstRound, kind: 'gap', deciding: [], unstable: true };
+}
+
+function rcRequireFacts(c, facts, partial = false) {
+  if (!rcIsObj(facts)) throw new ReplayError('bad-facts', 'Facts must be an object of field: value.');
+  for (const [k, v] of Object.entries(facts)) {
+    if (!c.domains.has(k)) throw new ReplayError('unknown-field', `Unknown input "${k}". Inputs: ${c.inputNames.join(', ')}.`, { field: k });
+    if (v === undefined || v === null) continue;
+    if (!c.domains.get(k).includes(v)) throw new ReplayError('value-out-of-domain', `${k} = ${JSON.stringify(v)} is not one of ${JSON.stringify(c.domains.get(k))}.`, { field: k });
+  }
+  if (!partial) {
+    const missing = c.inputNames.filter((n) => facts[n] === undefined || facts[n] === null);
+    if (missing.length) throw new ReplayError('missing-facts', `Missing facts: ${missing.join(', ')}.`, { missing });
+  }
+}
+
+/** Decide one complete set of facts: {kind:'decision'|'conflict'|'gap', outcome|null, deciding, facts, derived, trace}. */
+function rcDecide(c, facts) {
+  rcRequireFacts(c, facts);
+  const res = rcRun(c, facts);
+  const matching = res.matching.map((r) => r).sort((a, b) => res.firstRound.get(a.id) - res.firstRound.get(b.id) || rcById(a, b));
+  const survivors = new Set(res.survivors.map((r) => r.id));
+  const deciding = new Set(res.deciding);
+  const trace = matching.map((r) => ({
+    id: r.id,
+    source: r.source,
+    round: res.firstRound.get(r.id),
+    matchedFacts: Object.fromEntries(r.when.map(([k]) => [k, res.known[k]])),
+    effect: r.isDecision ? { decide: r.decide } : { set: Object.fromEntries(r.set) },
+    overriddenBy: [...(res.suppressedBy.get(r.id) ?? [])].sort(rcByStr),
+    survives: survivors.has(r.id),
+    deciding: deciding.has(r.id),
+  }));
+  const derived = {};
+  for (const d of c.derivedNames) if (rcHas(res.known, d)) derived[d] = res.known[d];
+  const out = { kind: res.kind, outcome: res.kind === 'decision' ? res.outcome : null, deciding: res.deciding, facts: { ...facts }, derived, trace };
+  if (res.unstable) out.unstable = true;
+  return out;
+}
+
+/** upheld | reversed | gap | conflict | missing-input for one precedent. */
+function rcEvalPrecedent(c, p) {
+  const row = { id: p.id, facts: structuredClone(p.facts), expected: p.expected, status: undefined, actual: null, deciding: [], missing: [] };
+  for (const n of c.inputNames) {
+    const v = p.facts[n];
+    if (v === undefined || v === null || !c.domains.get(n).includes(v)) row.missing.push(n);
+  }
+  if (row.missing.length) { row.status = 'missing-input'; return row; }
+  const res = rcRun(c, p.facts);
+  if (res.kind === 'decision') { row.actual = res.outcome; row.status = res.outcome === p.expected ? 'upheld' : 'reversed'; } else row.status = res.kind;
+  return row;
+}
+
+function rcCombinationCount(c) {
+  return c.inputNames.reduce((n, k) => n * c.domains.get(k).length, 1);
+}
+
+/** Facts for the combination at `index`; the last input varies fastest. */
+function rcFactsAt(c, index) {
+  const facts = {};
+  let rest = index;
+  for (let j = c.inputNames.length - 1; j >= 0; j--) {
+    const dom = c.domains.get(c.inputNames[j]);
+    facts[c.inputNames[j]] = dom[rest % dom.length];
+    rest = Math.floor(rest / dom.length);
+  }
+  return Object.fromEntries(c.inputNames.map((n) => [n, facts[n]]));
+}
+
+/** Rules that never survive any combination: [{rule, reason:'never-matches'|'always-overridden'}], sorted by rule id order of the book. */
+function rcUnreachable(c, limit = RC_ENGINE_LIMIT) {
+  const total = rcCombinationCount(c);
+  if (total > limit) throw new ReplayError('bound-exceeded', `${total} combinations exceed the limit of ${limit}.`, { count: total, limit });
+  const matchedN = new Map(c.approved.map((r) => [r.id, 0]));
+  const survivedN = new Map(c.approved.map((r) => [r.id, 0]));
+  for (let i = 0; i < total; i++) {
+    const res = rcRun(c, rcFactsAt(c, i));
+    for (const r of res.matching) matchedN.set(r.id, matchedN.get(r.id) + 1);
+    for (const r of res.survivors) survivedN.set(r.id, survivedN.get(r.id) + 1);
+  }
+  const out = [];
+  for (const r of c.approved) {
+    if (survivedN.get(r.id) > 0) continue;
+    out.push({ rule: r.id, reason: matchedN.get(r.id) === 0 ? 'never-matches' : 'always-overridden' });
+  }
+  return out;
+}
+
+function rcParseSource(text) {
+  const paras = String(text).replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/).map((p) => p.trim()).filter(Boolean);
+  const paragraphs = [];
+  for (const p of paras) {
+    if (p.startsWith('#') && !p.includes('\n')) continue;
+    const m = /^(\S+?)\.[ \t]+([\s\S]*)$/.exec(p);
+    paragraphs.push(m ? { label: m[1], text: m[2].trim() } : { label: null, text: p });
+  }
+  return paragraphs;
+}
+
+/** Compare every rule's source sentence with its labeled paragraph: [{code, severity, rule}]. */
+function rcCheckSource(book, sourceText) {
+  const findings = [];
+  const byLabel = new Map();
+  for (const p of rcParseSource(sourceText)) {
+    if (p.label === null) continue;
+    byLabel.set(p.label, [...(byLabel.get(p.label) ?? []), p.text]);
+  }
+  const ids = new Set(book.rules.map((r) => r.id));
+  for (const r of book.rules) {
+    const texts = byLabel.get(r.id);
+    if (!texts) findings.push({ code: 'source-missing', severity: 'error', rule: r.id });
+    else {
+      if (texts.length > 1) findings.push({ code: 'source-duplicate-label', severity: 'error', rule: r.id });
+      if (texts[0] !== r.source) findings.push({ code: 'source-drift', severity: 'error', rule: r.id });
+    }
+  }
+  for (const label of byLabel.keys()) if (!ids.has(label)) findings.push({ code: 'source-orphan', severity: 'warning', rule: label });
+  return findings;
+}
+
+/** Labeled Markdown that matches a book's rules exactly. */
+const rcRenderSource = (book) => `# ${book.name}\n\n${book.rules.map((r) => `${r.id}. ${r.source}`).join('\n\n')}\n`;
+
+/** Consult with partial facts (workspace consult semantics): decided/undecided when every completion agrees, else the next question. */
+function rcConsult(c, facts, limit = RC_ENGINE_LIMIT) {
+  rcRequireFacts(c, facts, true);
+  const fixed = Object.fromEntries(Object.entries(facts).filter(([, v]) => v !== undefined && v !== null));
+  const free = c.inputNames.filter((n) => fixed[n] === undefined);
+  const count = free.reduce((n, k) => n * c.domains.get(k).length, 1);
+  if (count > limit) throw new ReplayError('bound-exceeded', `${count} completions exceed the limit of ${limit}. Supply more facts.`, { count, limit });
+  const completions = [];
+  const idx = free.map(() => 0);
+  for (let i = 0; i < count; i++) {
+    const f = { ...fixed };
+    free.forEach((n, j) => { f[n] = c.domains.get(n)[idx[j]]; });
+    const res = rcRun(c, f);
+    completions.push({ facts: f, kind: res.kind, outcome: res.outcome ?? null, deciding: res.deciding, key: res.kind === 'decision' ? `decision:${res.outcome}` : res.kind });
+    for (let j = free.length - 1; j >= 0; j--) { if (++idx[j] < c.domains.get(free[j]).length) break; idx[j] = 0; }
+  }
+  const keys = [...new Set(completions.map((e) => e.key))].sort(rcByStr);
+  const tally = Object.fromEntries(keys.map((k) => [k, completions.filter((e) => e.key === k).length]));
+  const known = Object.keys(fixed);
+  if (keys.length === 1) {
+    const only = completions[0];
+    return { status: only.kind === 'decision' ? 'decided' : 'undecided', kind: only.kind, outcome: only.outcome, deciding: [...new Set(completions.flatMap((e) => e.deciding))].sort(rcByStr), completions: count, known };
+  }
+  for (const f of free) {
+    const groups = new Map();
+    for (const e of completions) {
+      const k = free.filter((n) => n !== f).map((n) => JSON.stringify(e.facts[n])).join('|');
+      const s = groups.get(k) ?? new Set();
+      s.add(e.key);
+      groups.set(k, s);
+    }
+    if ([...groups.values()].some((s) => s.size > 1)) return { status: 'needs-fact', question: { field: f, values: [...c.domains.get(f)] }, possibleOutcomes: tally, completions: count, known };
+  }
+  return { status: 'needs-fact', question: { field: free[0], values: [...c.domains.get(free[0])] }, possibleOutcomes: tally, completions: count, known };
+}
+/** The engine object the verifier expects. */
+const portableEngine = Object.freeze({
+  id: 'replay-compat/portable',
+  validate: rcValidateBook,
+  compile: rcCompileBook,
+  decide: rcDecide,
+  evalPrecedent: rcEvalPrecedent,
+  unreachable: rcUnreachable,
+  checkSource: rcCheckSource,
+  combinations: rcCombinationCount,
+  factsAt: rcFactsAt,
+  consult: rcConsult,
+});
+
+function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(String(text));
+  const frac = (x) => Math.floor((x - Math.floor(x)) * 4294967296);
+  const K = [];
+  const H = [];
+  for (let n = 2, c = 0; c < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) {
+      if (n % d === 0) { prime = false; break; }
+    }
+    if (!prime) continue;
+    if (c < 8) H[c] = frac(Math.sqrt(n));
+    K[c] = frac(Math.cbrt(n));
+    c++;
+  }
+  const len = bytes.length;
+  const total = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total);
+  buf.set(bytes);
+  buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor((len * 8) / 4294967296));
+  dv.setUint32(total - 4, (len * 8) >>> 0);
+  const w = new Uint32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  const st = H.slice();
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = st;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0;
+      d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    const v = [a, b, c, d, e, f, g, h];
+    for (let i = 0; i < 8; i++) st[i] = (st[i] + v[i]) | 0;
+  }
+  return st.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+function offlineMain() {
+  const root = document.getElementById('app');
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') n.className = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else if (v === true) n.setAttribute(k, '');
+      else if (v !== false && v != null) n.setAttribute(k, String(v));
+    }
+    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) n.append(kid);
+    return n;
+  };
+  const human = (s) => String(s).replace(/[_-]+/g, ' ');
+  const canon = (v) => (Array.isArray(v) ? `[${v.map(canon).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v === undefined ? null : v));
+  const data = JSON.parse(document.getElementById('loom-data').textContent);
+  const fail = (msg) => root.replaceChildren(el('p', { class: 'error', role: 'alert' }, msg));
+  const prep = (book) => {
+    const errors = rcValidateBook(book).filter((d) => d.severity === 'error');
+    if (errors.length) return { errors };
+    return { c: rcCompileBook(book), errors: [] };
+  };
+  const base = prep(data.baseline.book);
+  const prop = data.proposal ? prep(data.proposal.book) : null;
+  if (base.errors.length) return fail(`The baseline book has errors: ${base.errors[0].message}`);
+  if (prop && prop.errors.length) return fail(`The proposal book has errors: ${prop.errors[0].message}`);
+
+  const facts = {};
+  const initial = data.facts || (data.cases && data.cases[0] && data.cases[0].facts) || {};
+  for (const n of base.c.inputNames) facts[n] = Object.prototype.hasOwnProperty.call(initial, n) ? initial[n] : base.c.domains.get(n)[0];
+
+  const label = (d) => (d.kind === 'decision' ? human(d.outcome) : d.kind === 'conflict' ? 'conflict (rules disagree)' : 'no decision');
+  // The sentence a rule cites, read from the labeled Markdown that travelled in this file, not from the book alone.
+  const cited = (md, id) => {
+    const p = typeof md === 'string' ? rcParseSource(md).find((x) => x.label === id) : null;
+    return p ? `${id}. ${p.text}` : `${id}: no paragraph for this rule in the Markdown`;
+  };
+  const sideCard = (title, prepared, testid, md) => {
+    const d = rcDecide(prepared.c, facts);
+    const win = d.trace.filter((t) => t.deciding);
+    const matching = d.trace;
+    const over = d.trace.filter((t) => !t.survives);
+    const list = (items, empty, fn) => (items.length ? el('ul', { class: 'plain' }, items.map((t) => el('li', {}, fn(t)))) : el('p', { class: 'meta' }, empty));
+    return el('section', { class: 'card', 'data-testid': testid, 'aria-labelledby': `${testid}-h` },
+      el('h2', { id: `${testid}-h` }, title),
+      el('p', { class: 'result', 'data-testid': `${testid}-result` }, label(d)),
+      el('h3', {}, 'Winning rules'), list(win, 'No rule wins.', (t) => `${t.id}: ${t.source}`),
+      el('h3', {}, 'Cited source'), el('div', { 'data-testid': `${testid}-cited` }, list(win, 'No rule wins, so no source is cited.', (t) => cited(md, t.id))),
+      el('details', { class: 'rule-trace' }, el('summary', {}, 'See full rule trace'),
+        el('h3', {}, 'Matching rules'), list(matching, 'No rule matches.', (t) => `${t.id}: ${t.source}${t.survives ? '' : ' (overridden)'}`),
+        el('h3', {}, 'Overridden rules'), list(over, 'None overridden.', (t) => `${t.id} was overridden by ${t.overriddenBy.join(', ')}`)));
+  };
+  const status = { upheld: 'kept', reversed: 'reversed', gap: 'no decision', conflict: 'conflict', 'missing-input': 'missing input' };
+  const casesTable = () => {
+    const cases = data.cases || [];
+    if (!cases.length) return null;
+    return el('section', { 'aria-labelledby': 'cases-h' }, el('h2', { id: 'cases-h' }, 'Expectations, recalculated'),
+      el('div', { class: 'tablewrap' }, el('table', {},
+        el('caption', { class: 'sr-only' }, 'Each saved expectation under the baseline and the proposal'),
+        el('thead', {}, el('tr', {}, ['Case', 'Expected', 'Baseline', 'Proposal'].map((x) => el('th', { scope: 'col' }, x)))),
+        el('tbody', {}, cases.map((c) => {
+          const a = rcEvalPrecedent(base.c, c);
+          const b = prop ? rcEvalPrecedent(prop.c, c) : null;
+          const txt = (r) => (r ? `${status[r.status] || r.status}${r.actual ? ` (${human(r.actual)})` : ''}` : 'not proposed');
+          return el('tr', { 'data-case': c.id }, el('th', { scope: 'row' }, c.id), el('td', {}, human(c.expected)), el('td', {}, txt(a)), el('td', { 'data-status': b?.status }, txt(b)));
+        })))));
+  };
+  const integrity = el('p', { class: 'meta', 'data-testid': 'integrity' }, 'Checking fingerprints…');
+  const verify = () => {
+    const out = [];
+    const sealed = (name, book, want) => out.push(`${name}: ${sha256Hex(JSON.stringify(book)) === want ? 'matches its fingerprint' : 'DOES NOT match its fingerprint'}`);
+    const text = (name, md, want) => { if (typeof md === 'string' && want) out.push(`${name}: ${sha256Hex(md) === want ? 'matches its fingerprint' : 'DOES NOT match its fingerprint'}`); };
+    const rec = data.receipt || {};
+    sealed('Baseline book', data.baseline.book, data.baseline.sha256);
+    text('Baseline Markdown', data.baseline.source, (rec.baseline && rec.baseline.sourceSha256) || data.baseline.sourceSha256);
+    if (data.proposal) { sealed('Proposal book', data.proposal.book, data.proposal.sha256); text('Proposal Markdown', data.proposal.source, (rec.proposal && rec.proposal.sourceSha256) || data.proposal.sourceSha256); }
+    if (rec.baseline && rec.baseline.sha256 && rec.baseline.sha256 !== data.baseline.sha256) out.push('Baseline book: DOES NOT match the receipt');
+    if (rec.proposal && rec.proposal.sha256 && data.proposal && rec.proposal.sha256 !== data.proposal.sha256) out.push('Proposal book: DOES NOT match the receipt');
+    if (data.receipt && data.receipt.sha256) {
+      const { sha256, ...rest } = data.receipt;
+      out.push(`Receipt seal: ${sha256Hex(canon(rest)) === sha256 ? 'matches' : 'DOES NOT match'}`);
+    }
+    integrity.textContent = out.join('. ') + '.';
+    integrity.setAttribute('data-ok', String(!out.some((x) => /DOES NOT/.test(x))));
+  };
+
+  const results = el('div', { class: 'grid', 'data-testid': 'results' });
+  const paint = () => {
+    const cards = [sideCard('Baseline (before)', base, 'before', data.baseline.source)];
+    if (prop) cards.push(sideCard('Proposal (after)', prop, 'after', data.proposal.source));
+    results.replaceChildren(...cards);
+    const cur = rcDecide(base.c, facts);
+    const aft = prop ? rcDecide(prop.c, facts) : null;
+    const verdict = document.getElementById('verdict');
+    const changed = Boolean(aft && (cur.kind !== aft.kind || cur.outcome !== aft.outcome));
+    results.dataset.changed = String(changed);
+    verdict.dataset.changed = String(changed);
+    verdict.textContent = aft
+      ? `For these facts the baseline gives ${label(cur)} and the proposal gives ${label(aft)}${cur.kind === aft.kind && cur.outcome === aft.outcome ? ' (no change).' : ' (changed).'}`
+      : `For these facts the baseline gives ${label(cur)}.`;
+  };
+  const form = el('form', { class: 'facts', 'aria-labelledby': 'facts-h', onsubmit: (e) => e.preventDefault() },
+    el('h2', { id: 'facts-h' }, 'Choose the facts'),
+    base.c.inputNames.map((n) => {
+      const id = `f-${n.replace(/[^A-Za-z0-9_-]/g, '_')}`;
+      const sel = el('select', { id, 'data-fact': n, onchange: () => { facts[n] = base.c.domains.get(n).find((v) => String(v) === sel.value); paint(); } },
+        base.c.domains.get(n).map((v) => el('option', { value: String(v), selected: v === facts[n] }, human(v))));
+      return el('div', { class: 'field' }, el('label', { for: id }, human(n)), sel);
+    }));
+  root.replaceChildren(
+    el('h1', { tabindex: '-1', id: 'title' }, data.title || 'Policy amendment review'),
+    el('p', { class: 'lede' }, data.note || 'This page recomputes the result for any facts you choose, using the engine inside this file. It does not contact anything.'),
+    form,
+    el('p', { id: 'verdict', role: 'status', 'aria-live': 'polite', class: 'verdict', 'data-testid': 'verdict' }),
+    results, casesTable(), integrity);
+  verify();
+  paint();
+  document.getElementById('title').focus();
+}
+try { offlineMain(); } catch (e) { document.getElementById('app').textContent = 'This page could not start: ' + (e && e.message ? e.message : e); }
+</script><footer class="review-footer"><nav aria-label="Continue walkthrough"><a href="../#/promises?demo=1">Previous: Promise check</a><a class="demo-next" href="../#/tables?demo=3">Next: Repair a case</a></nav></footer><footer class="review-footer"><nav aria-label="Full application"><a href="https://github.com/ahmedhabiboviclsu/as-promised/releases/latest/download/as-promised-src.zip">Download the full app (ZIP)</a><a href="https://github.com/ahmedhabiboviclsu/as-promised">Source and setup instructions</a></nav></footer><script>if(new URLSearchParams(location.search).get('demo') === '2'){const guide=document.getElementById('shipping-demo');guide.hidden=false;guide.focus({preventScroll:true});window.scrollTo(0,0);}</script></body></html>

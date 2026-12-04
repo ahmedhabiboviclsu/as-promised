@@ -1,0 +1,21 @@
+{
+  "schema": "calc-policy/1",
+  "name": "usage-ceiling-then-voucher",
+  "facts": {
+    "hours": { "type": "qty", "unit": "h", "min": 0 },
+    "voucher": { "type": "money", "cur": "USD", "min": 0 }
+  },
+  "clauses": {
+    "ceiling": { "source": "Pricing §4: no invoice exceeds 60.00 USD before credits" },
+    "voucher": { "source": "Pricing §5: vouchers apply after the ceiling and never go below zero" }
+  },
+  "tiers": {
+    "usage": { "source": "Pricing §3 graduated usage", "tiers": [
+      { "upTo": "10 h", "rate": "5.00 USD/h" }, { "upTo": "30 h", "rate": "4.00 USD/h" }, { "upTo": null, "rate": "3.00 USD/h" } ] }
+  },
+  "defs": {
+    "charge": { "op": "tiered", "tiers": "usage", "of": { "fact": "hours" } },
+    "capped": { "cite": "ceiling", "op": "min", "args": [ { "ref": "charge" }, { "money": "60.00 USD" } ] }
+  },
+  "result": { "cite": "voucher", "op": "max", "args": [ { "money": "0 USD" }, { "op": "sub", "args": [ { "ref": "capped" }, { "fact": "voucher" } ] } ] }
+}

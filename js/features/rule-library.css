@@ -1,0 +1,16 @@
+/* Rule library (rule-library.mjs). Uses the shell's colour variables and the guided desk's base classes. */
+.library .library-pick { margin: .75rem 0; }
+.library .library-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem 1rem; }
+.library .library-field { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.library .library-field label { font-weight: 700; }
+.library .library-field select { width: 100%; min-height: 2.75rem; font: inherit; }
+.library fieldset.library-facts { border: 0; border-radius: 8px; padding: .5rem 1rem 1rem; margin: 1rem 0; background: var(--panel); }
+.library fieldset.library-facts > legend { font-weight: 700; padding: 0 .35rem; }
+.library .library-outcome { font-size: 1.4rem; overflow-wrap: anywhere; }
+.library .library-trace > li { margin: .6rem 0; }
+.library .library-note { overflow-wrap: anywhere; }
+.library .library-note a { text-decoration: underline; }
+
+@media (max-width: 40rem) {
+  .library .library-fields { grid-template-columns: minmax(0, 1fr); }
+}

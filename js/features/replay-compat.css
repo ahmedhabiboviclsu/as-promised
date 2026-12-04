@@ -1,0 +1,15 @@
+/* Panel for public case links (replay-compat). System fonts, contrast of at least 4.5:1. */
+.rc-panel { max-width: 48rem; }
+.rc-panel textarea { width: 100%; font: inherit; }
+.rc-panel select, .rc-panel input[type="text"] { font: inherit; max-width: 100%; }
+.rc-panel input[type="text"] { width: 100%; }
+.rc-panel button { font: inherit; padding: .45rem .9rem; border: 2px solid #084d47; background: #0b6b63; color: #fff; border-radius: 6px; cursor: pointer; }
+.rc-status { padding: .5rem .75rem; background: #fff; }
+.rc-verified { color: #14532d; }
+.rc-refused, .rc-cli-required, .rc-unreadable { color: #9b1c0c; font-weight: 600; }
+.rc-checks { padding-left: 1.1rem; }
+.rc-checks .ok { color: #14532d; }
+.rc-checks .fail { color: #9b1c0c; }
+.rc-note { color: #44545c; }
+.rc-decision { border-radius: 6px; padding: .5rem .75rem; background: var(--paper); }
+.rc-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: .5rem; }
