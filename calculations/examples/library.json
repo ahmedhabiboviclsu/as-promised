@@ -1,0 +1,32 @@
+{
+  "schema": "calc-policy/1",
+  "name": "library-overdue",
+  "facts": {
+    "asOf": { "type": "date" },
+    "graceDays": { "type": "int", "min": 0, "domain": [0, 2] },
+    "lines": { "type": "list", "max": 20, "item": { "category": { "type": "enum", "values": ["book", "equipment"] }, "daysLate": { "type": "int", "min": 0 } } }
+  },
+  "clauses": {
+    "grant-grace": { "source": "Grant Agreement §5", "text": "Grant-funded patrons receive free overdue days on books." },
+    "equipment-protected": { "source": "Equipment Policy §1", "text": "Equipment charges are never reduced by grace days." }
+  },
+  "schedules": {
+    "book-fine": { "entries": [ { "from": "2024-01-01", "value": "0.50 USD/day", "source": "Fee Schedule 2024 book rate" } ] },
+    "equipment-fine": { "entries": [ { "from": "2024-01-01", "value": "5.00 USD/day", "source": "Fee Schedule 2024 equipment rate" } ] }
+  },
+  "result": {
+    "op": "sum", "list": { "fact": "lines" }, "as": "line", "max": 20, "empty": { "money": "0 USD" },
+    "body": {
+      "op": "cases",
+      "cases": [
+        { "when": { "op": "eq", "args": [ { "op": "get", "from": { "var": "line" }, "field": "category" }, "book" ] },
+          "then": { "cite": "grant-grace", "op": "mul", "args": [
+            { "op": "lookup", "schedule": "book-fine", "at": { "fact": "asOf" } },
+            { "op": "qty", "unit": "day", "of": { "op": "max", "args": [ 0, { "op": "sub", "args": [ { "op": "get", "from": { "var": "line" }, "field": "daysLate" }, { "fact": "graceDays" } ] } ] } } ] } }
+      ],
+      "else": { "cite": "equipment-protected", "op": "mul", "args": [
+        { "op": "lookup", "schedule": "equipment-fine", "at": { "fact": "asOf" } },
+        { "op": "qty", "unit": "day", "of": { "op": "get", "from": { "var": "line" }, "field": "daysLate" } } ] }
+    }
+  }
+}

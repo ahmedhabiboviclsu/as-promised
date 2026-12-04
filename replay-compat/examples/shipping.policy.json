@@ -1,0 +1,100 @@
+{
+  "book": {
+    "name": "shipping-credit",
+    "inputs": {
+      "service": [
+        "standard",
+        "priority"
+      ],
+      "arrival": [
+        "on_time",
+        "late"
+      ],
+      "zone": [
+        "local",
+        "remote"
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "S1",
+        "source": "A shipment earns no service credit unless a listed exception applies.",
+        "when": {},
+        "then": {
+          "decide": "no_credit"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "S2",
+        "source": "A late priority shipment earns a service credit in either zone.",
+        "when": {
+          "service": "priority",
+          "arrival": "late"
+        },
+        "then": {
+          "decide": "service_credit"
+        },
+        "overrides": [
+          "S1"
+        ],
+        "status": "approved"
+      },
+      {
+        "id": "Exception",
+        "source": "Late shipments earn a service credit in both delivery zones.",
+        "when": {
+          "arrival": "late"
+        },
+        "then": {
+          "decide": "service_credit"
+        },
+        "status": "approved",
+        "overrides": [
+          "S1"
+        ]
+      }
+    ],
+    "precedents": [
+      {
+        "id": "late-priority-remote",
+        "facts": {
+          "service": "priority",
+          "arrival": "late",
+          "zone": "remote"
+        },
+        "expected": "service_credit"
+      },
+      {
+        "id": "on-time-standard-local",
+        "facts": {
+          "service": "standard",
+          "arrival": "on_time",
+          "zone": "local"
+        },
+        "expected": "no_credit"
+      },
+      {
+        "id": "repair",
+        "facts": {
+          "service": "standard",
+          "arrival": "late",
+          "zone": "local"
+        },
+        "expected": "service_credit"
+      },
+      {
+        "id": "scope-1",
+        "facts": {
+          "service": "standard",
+          "arrival": "late",
+          "zone": "remote"
+        },
+        "expected": "service_credit"
+      }
+    ]
+  },
+  "source": "# shipping-credit\n\nS1. A shipment earns no service credit unless a listed exception applies.\n\nS2. A late priority shipment earns a service credit in either zone.\n\nException. Late shipments earn a service credit in both delivery zones.\n"
+}

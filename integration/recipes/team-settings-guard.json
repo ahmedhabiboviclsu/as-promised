@@ -1,0 +1,33 @@
+{
+  "schema": "loom.recipe/1",
+  "id": "team-settings-guard",
+  "title": "Which team edits are allowed and which touch approved promises?",
+  "audience": "Team lead who delegates edits to an agent",
+  "purpose": "Test proposed setting edits against the team guard before anyone applies them. The tool only reports; it applies nothing.",
+  "prompt": "Use the loom power. Check these edits against the team guard: move the stand-up to 09:30, and change the expected outcome of a protected promise to no_credit. Tell me which are allowed.",
+  "adapt": "Pass your own `guard` rules and `edits`. This is separate from the file guard that `loom-integrate setup --kiro-guard` installs.",
+  "steps": [
+    {
+      "tool": "check_team_edits",
+      "arguments": {},
+      "expect": [
+        {
+          "path": "readOnly",
+          "equals": true
+        },
+        {
+          "path": "results.0.decision",
+          "equals": "allowed"
+        },
+        {
+          "path": "results.1.decision",
+          "equals": "blocked"
+        },
+        {
+          "path": "results.1.code",
+          "equals": "protected-setting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  { "id": "250-cubic-metres",
+    "inputs": { "litres": { "value": "250000.0", "unit": "L" }, "connections": 7, "rebateBps": 250 },
+    "expect": { "outputs": { "cubic": { "scaled": 250000, "unit": "m3", "scale": 3, "dimension": "volume" }, "net": { "minor": 171112, "currency": "USD" }, "perConn": { "minor": 25070, "currency": "USD" }, "avg": { "minor": 25071, "currency": "USD" } } } },
+  { "id": "tiny-usage-rounds-up-to-one",
+    "inputs": { "litres": { "scaled": 50, "unit": "L" }, "connections": 1, "rebateBps": 0 },
+    "expect": { "outputs": { "cubic": { "scaled": 5, "unit": "m3", "scale": 3, "dimension": "volume" }, "net": { "minor": 250, "currency": "USD" }, "perConn": { "minor": 250, "currency": "USD" }, "avg": { "minor": 250, "currency": "USD" } } } },
+  { "id": "exactly-first-tier-edge",
+    "inputs": { "litres": { "value": "10000.0", "unit": "L" }, "connections": 2, "rebateBps": 10000 },
+    "expect": { "outputs": { "cubic": { "scaled": 10000, "unit": "m3", "scale": 3, "dimension": "volume" }, "net": { "minor": 0, "currency": "USD" }, "perConn": { "minor": 1250, "currency": "USD" }, "avg": { "minor": 1250, "currency": "USD" } } } }
+]

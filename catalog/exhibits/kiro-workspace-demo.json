@@ -1,0 +1,288 @@
+{
+  "format": "catalog-exhibit/1",
+  "slug": "kiro-workspace-demo",
+  "title": "Kiro workspace setting: allow documentation edits only",
+  "notice": "Simulation note: a fictional project simulation, not a real workspace policy. No approval by a person is recorded.",
+  "approvals": {
+    "recorded": false,
+    "approvedBy": null,
+    "note": "No person has approved this amendment. Both candidates are proposals for the policy owner to decide."
+  },
+  "scenario": {
+    "repair": {
+      "id": "documentation-edit",
+      "facts": {
+        "target": "documentation"
+      },
+      "expected": "allow"
+    },
+    "protect": {
+      "id": "preserve",
+      "facts": {
+        "target": "workspace_settings"
+      },
+      "expected": "deny"
+    }
+  },
+  "prior": {
+    "label": "Prior (unamended)",
+    "sha256": "ce3a9ee2168939a39f2c82f220fa935f6f756fffbba7ca295fe5a3e713c83feb",
+    "rules": [
+      {
+        "id": "K1",
+        "source": "The fictional project currently denies documentation edits.",
+        "when": {
+          "target": "documentation"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": []
+      },
+      {
+        "id": "K2",
+        "source": "Keep Kiro workspace settings protected from agent writes.",
+        "when": {
+          "target": "workspace_settings"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": []
+      }
+    ],
+    "repairMet": false,
+    "repairOutcome": "deny",
+    "repairDeciding": [
+      "K1"
+    ],
+    "protectedCases": [
+      {
+        "id": "preserve",
+        "facts": {
+          "target": "workspace_settings"
+        },
+        "expected": "deny",
+        "outcome": "deny",
+        "kind": "decided",
+        "deciding": [
+          "K2"
+        ],
+        "upheld": true
+      }
+    ],
+    "reversedProtected": [],
+    "outcomeChanges": 0,
+    "changes": []
+  },
+  "proposed": {
+    "label": "Narrow: only documentation edits are allowed",
+    "sha256": "b688bfe0c8d4e6b2251a139366dc34c2bc1e5e3148d3ecfb5dc6faa5d4665bb3",
+    "rules": [
+      {
+        "id": "K1",
+        "source": "The fictional project currently denies documentation edits.",
+        "when": {
+          "target": "documentation"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": []
+      },
+      {
+        "id": "K2",
+        "source": "Keep Kiro workspace settings protected from agent writes.",
+        "when": {
+          "target": "workspace_settings"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": []
+      },
+      {
+        "id": "K3",
+        "source": "Narrow amendment: an edit to documentation is allowed; workspace settings stay denied.",
+        "when": {
+          "target": "documentation"
+        },
+        "then": {
+          "decide": "allow"
+        },
+        "overrides": [
+          "K1"
+        ]
+      }
+    ],
+    "repairMet": true,
+    "repairOutcome": "allow",
+    "repairDeciding": [
+      "K3"
+    ],
+    "protectedCases": [
+      {
+        "id": "preserve",
+        "facts": {
+          "target": "workspace_settings"
+        },
+        "expected": "deny",
+        "outcome": "deny",
+        "kind": "decided",
+        "deciding": [
+          "K2"
+        ],
+        "upheld": true
+      }
+    ],
+    "reversedProtected": [],
+    "outcomeChanges": 1,
+    "changes": [
+      {
+        "n": 1,
+        "facts": {
+          "target": "documentation"
+        },
+        "prior": {
+          "outcome": "deny",
+          "deciding": [
+            "K1"
+          ]
+        },
+        "now": {
+          "outcome": "allow",
+          "deciding": [
+            "K3"
+          ]
+        }
+      }
+    ],
+    "ruleDiff": {
+      "added": [
+        "K3"
+      ],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "broad": {
+    "label": "Broad: every workspace edit is allowed",
+    "sha256": "8ed376d7c22896bded37f22d9d4fa3134e0619f4c8931059ca7af5039dfd4ae4",
+    "rules": [
+      {
+        "id": "K1",
+        "source": "The fictional project currently denies documentation edits.",
+        "when": {
+          "target": "documentation"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": []
+      },
+      {
+        "id": "K2",
+        "source": "Keep Kiro workspace settings protected from agent writes.",
+        "when": {
+          "target": "workspace_settings"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": []
+      },
+      {
+        "id": "K3",
+        "source": "Broad amendment: every edit to the Kiro workspace is allowed.",
+        "when": {},
+        "then": {
+          "decide": "allow"
+        },
+        "overrides": [
+          "K1",
+          "K2"
+        ]
+      }
+    ],
+    "repairMet": true,
+    "repairOutcome": "allow",
+    "repairDeciding": [
+      "K3"
+    ],
+    "protectedCases": [
+      {
+        "id": "preserve",
+        "facts": {
+          "target": "workspace_settings"
+        },
+        "expected": "deny",
+        "outcome": "allow",
+        "kind": "decided",
+        "deciding": [
+          "K3"
+        ],
+        "upheld": false
+      }
+    ],
+    "reversedProtected": [
+      "preserve"
+    ],
+    "outcomeChanges": 2,
+    "changes": [
+      {
+        "n": 1,
+        "facts": {
+          "target": "documentation"
+        },
+        "prior": {
+          "outcome": "deny",
+          "deciding": [
+            "K1"
+          ]
+        },
+        "now": {
+          "outcome": "allow",
+          "deciding": [
+            "K3"
+          ]
+        }
+      },
+      {
+        "n": 2,
+        "facts": {
+          "target": "workspace_settings"
+        },
+        "prior": {
+          "outcome": "deny",
+          "deciding": [
+            "K2"
+          ]
+        },
+        "now": {
+          "outcome": "allow",
+          "deciding": [
+            "K3"
+          ]
+        }
+      }
+    ],
+    "ruleDiff": {
+      "added": [
+        "K3"
+      ],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "summary": {
+    "assignments": 2,
+    "proposedOutcomeChanges": 1,
+    "broadOutcomeChanges": 2,
+    "proposedRepairsDisputedCase": true,
+    "broadRepairsDisputedCase": true,
+    "proposedReversedProtected": [],
+    "broadReversedProtected": [
+      "preserve"
+    ]
+  }
+}

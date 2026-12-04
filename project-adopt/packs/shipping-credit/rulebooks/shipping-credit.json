@@ -1,0 +1,73 @@
+{
+  "sha256": "174317795df622ee4a0b2294c47f8f6dea78bbf5ea5a580aa8d7495e25b18d71",
+  "book": {
+    "name": "shipping-credit",
+    "inputs": {
+      "service": [
+        "standard",
+        "priority"
+      ],
+      "arrival": [
+        "on_time",
+        "late"
+      ],
+      "zone": [
+        "local",
+        "remote"
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "S1",
+        "source": "A shipment earns no service credit unless a listed exception applies.",
+        "when": {},
+        "then": {
+          "decide": "no_credit"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "S2",
+        "source": "A late priority shipment earns a service credit in either zone.",
+        "when": {
+          "service": "priority",
+          "arrival": "late"
+        },
+        "then": {
+          "decide": "service_credit"
+        },
+        "overrides": [
+          "S1"
+        ],
+        "status": "approved"
+      }
+    ],
+    "precedents": [
+      {
+        "id": "late-priority-remote",
+        "facts": {
+          "service": "priority",
+          "arrival": "late",
+          "zone": "remote"
+        },
+        "expected": "service_credit"
+      },
+      {
+        "id": "on-time-standard-local",
+        "facts": {
+          "service": "standard",
+          "arrival": "on_time",
+          "zone": "local"
+        },
+        "expected": "no_credit"
+      }
+    ],
+    "questions": {
+      "service": "Which service was used?",
+      "arrival": "Did the shipment arrive on time?",
+      "zone": "Was the destination local or remote?"
+    }
+  }
+}

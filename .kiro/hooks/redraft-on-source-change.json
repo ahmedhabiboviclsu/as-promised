@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "loom-redraft-on-source-change",
+      "description": "OFF BY DEFAULT. When a labeled policy source is saved (a policies/<name>.md beside a rule book, or a *.source.md), rebuild its draft rule book into the drafts directory (.runtime/drafts). Draft only: changed rules become status draft, no book or expected outcome is edited, nothing is approved. Set enabled to true to use it.",
+      "trigger": "PostFileSave",
+      "matcher": "(\\.source\\.md$)|((^|[\\\\/])policies[\\\\/][^\\\\/]+\\.md$)",
+      "action": {
+        "type": "command",
+        "command": "node -e \"const p=require('path'),f=require('fs'),c=require('child_process'),r=process.argv[1],e=process.env.LOOM_POWER_DIR,s=[];if(e)s.push(p.resolve(e));for(let d=process.cwd();;d=p.dirname(d)){s.push(p.join(d,'power'),p.join(d,'node_modules','as-promised','power'),p.join(d,'node_modules','precedent-loom','power'));if(p.dirname(d)===d)break}const ok=x=>{try{return JSON.parse(f.readFileSync(p.join(x,'plugin.json'),'utf8')).name==='loom-rebuild-review'&&f.existsSync(p.join(x,r))}catch{return false}};const h=s.find(ok);if(!h){console.error('loom: the loom-rebuild-review Power was not found from '+process.cwd()+'. Set LOOM_POWER_DIR to its folder, or run node <power>/scripts/install-kiro.mjs --target <project> --apply.');process.exit(1)}process.exit(c.spawnSync(process.execPath,[p.join(h,r),...process.argv.slice(2)],{stdio:'inherit'}).status??1)\" scripts/redraft.mjs"
+      },
+      "timeout": 30,
+      "enabled": false
+    }
+  ]
+}

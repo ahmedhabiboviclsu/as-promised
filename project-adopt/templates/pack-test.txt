@@ -1,0 +1,32 @@
+// The starter's own checks: the eight decisions of its policy, evaluated by the bundled runtime in app.mjs. No network.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { queryPack } from '../app.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const name = __SLUG__;
+
+function query(facts) {
+  const cli = process.env.AS_PROMISED_CLI || process.env.PRECEDENT_LOOM_CLI;
+  if (!cli) return queryPack(root, name, facts);
+  const result = spawnSync(process.execPath, [cli, 'query', name, JSON.stringify(facts)], {
+    cwd: root, encoding: 'utf8',
+    env: { ...process.env, AS_PROMISED_RULEBOOKS: join(root, 'rulebooks') },
+  });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  return JSON.parse(result.stdout);
+}
+
+for (const service of ['standard', 'priority'])
+  for (const arrival of ['on_time', 'late'])
+    for (const zone of ['local', 'remote']) {
+      test([service, arrival, zone].join(' / '), () => {
+        const result = query({ service, arrival, zone });
+        const earnsCredit = service === 'priority' && arrival === 'late';
+        assert.equal(result.outcome, earnsCredit ? 'service_credit' : 'no_credit');
+        assert.deepEqual(result.deciding, [earnsCredit ? 'S2' : 'S1']);
+      });
+    }

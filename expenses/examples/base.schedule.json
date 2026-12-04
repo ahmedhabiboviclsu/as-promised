@@ -1,0 +1,13 @@
+{
+  "version": "WL-2026.1",
+  "terms": {
+    "meals": {
+      "rateBps": 10000,
+      "capCents": 7500
+    },
+    "lodging": {
+      "rateBps": 8000,
+      "capCents": 18000
+    }
+  }
+}

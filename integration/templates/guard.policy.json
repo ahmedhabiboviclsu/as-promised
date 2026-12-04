@@ -1,0 +1,59 @@
+{
+  "book": {
+    "name": "workflow-guard",
+    "inputs": {
+      "target": ["team_setting", "protected_expectation", "control_file", "draft", "other"]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "G0",
+        "source": "An edit to a file no guard class covers is left to the host permission controls.",
+        "when": {},
+        "then": { "decide": "defer" },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "G1",
+        "source": "An edit to a team setting file is authorized.",
+        "when": { "target": "team_setting" },
+        "then": { "decide": "authorize" },
+        "overrides": ["G0"],
+        "status": "approved"
+      },
+      {
+        "id": "G2",
+        "source": "A file that holds approved expected outcomes is protected; only the policy owner changes it.",
+        "when": { "target": "protected_expectation" },
+        "then": { "decide": "block" },
+        "overrides": ["G0"],
+        "status": "approved"
+      },
+      {
+        "id": "G3",
+        "source": "Administrative files are protected: the guard policy, configuration, runtime and manifest, the Kiro hook definitions and MCP settings, and the review workflow.",
+        "when": { "target": "control_file" },
+        "then": { "decide": "block" },
+        "overrides": ["G0"],
+        "status": "approved"
+      },
+      {
+        "id": "G4",
+        "source": "A draft area holds proposed changes that have no authority. An edit there is left to the host permission controls.",
+        "when": { "target": "draft" },
+        "then": { "decide": "defer" },
+        "overrides": ["G0"],
+        "status": "approved"
+      }
+    ],
+    "precedents": [
+      { "id": "team-setting-edit", "facts": { "target": "team_setting" }, "expected": "authorize" },
+      { "id": "expectation-edit", "facts": { "target": "protected_expectation" }, "expected": "block" },
+      { "id": "control-file-edit", "facts": { "target": "control_file" }, "expected": "block" },
+      { "id": "unclassified-edit", "facts": { "target": "other" }, "expected": "defer" },
+      { "id": "draft-edit", "facts": { "target": "draft" }, "expected": "defer" }
+    ]
+  },
+  "source": "# workflow-guard\n\nG0. An edit to a file no guard class covers is left to the host permission controls.\n\nG1. An edit to a team setting file is authorized.\n\nG2. A file that holds approved expected outcomes is protected; only the policy owner changes it.\n\nG3. Administrative files are protected: the guard policy, configuration, runtime and manifest, the Kiro hook definitions and MCP settings, and the review workflow.\n\nG4. A draft area holds proposed changes that have no authority. An edit there is left to the host permission controls.\n"
+}

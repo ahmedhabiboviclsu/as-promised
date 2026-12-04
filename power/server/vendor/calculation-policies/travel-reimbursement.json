@@ -1,0 +1,51 @@
+{
+  "format": "loom-typed-1",
+  "name": "travel-reimbursement",
+  "primaryGoal": "payableCents",
+  "inputs": {
+    "disruption": { "type": "enum", "values": ["delay", "cancelled", "on_time"] },
+    "expenseType": { "type": "enum", "values": ["meals", "lodging"] },
+    "claimedCents": { "type": "money", "currency": "USD", "min": 0, "max": 1000000 },
+    "voucherCents": { "type": "money", "currency": "USD", "min": 0, "max": 1000000 }
+  },
+  "steps": [
+    { "id": "W1", "source": "A carrier delay qualifies the expense for review.",
+      "expr": "eligible" },
+    { "id": "W2", "source": "A carrier cancellation qualifies the expense for review.",
+      "expr": "eligible" },
+    { "id": "W3", "source": "An on-time journey receives no disruption reimbursement.",
+      "expr": "ineligible" },
+    { "id": "Gate", "source": "Eligibility follows the first matching disruption clause.",
+      "expr": { "op": "choose", "branches": [
+        { "when": { "op": "eq", "args": [{ "ref": "disruption" }, "delay"] }, "clause": "W1" },
+        { "when": { "op": "eq", "args": [{ "ref": "disruption" }, "cancelled"] }, "clause": "W2" }
+      ], "fallback": "W3" } },
+    { "id": "Basis", "source": "An eligible expense is assessed on the claimed amount; an ineligible expense on zero.",
+      "expr": { "op": "if", "args": [{ "op": "eq", "args": [{ "ref": "Gate" }, "eligible"] }, { "ref": "claimedCents" }, { "money": 0, "currency": "USD" }] } },
+    { "id": "W4", "source": "Cover 100% of eligible meals expenses. Round half cents up to a whole cent.",
+      "expr": { "op": "rateBps", "args": [{ "ref": "Basis" }, 10000] } },
+    { "id": "W5", "source": "Cover 80% of eligible lodging expenses. Round half cents up to a whole cent.",
+      "expr": { "op": "rateBps", "args": [{ "ref": "Basis" }, 8000] } },
+    { "id": "Covered", "source": "Meals use the meals coverage; lodging uses the lodging coverage.",
+      "expr": { "op": "choose", "branches": [{ "when": { "op": "eq", "args": [{ "ref": "expenseType" }, "meals"] }, "clause": "W4" }], "fallback": "W5" } },
+    { "id": "W6", "source": "Cap the meals reimbursement at $75.00 per receipt.",
+      "expr": { "op": "min", "args": [{ "ref": "Covered" }, { "money": 7500, "currency": "USD" }] } },
+    { "id": "W7", "source": "Cap the lodging reimbursement at $180.00 per receipt.",
+      "expr": { "op": "min", "args": [{ "ref": "Covered" }, { "money": 18000, "currency": "USD" }] } },
+    { "id": "Capped", "source": "Meals use the meals cap; lodging uses the lodging cap.",
+      "expr": { "op": "choose", "branches": [{ "when": { "op": "eq", "args": [{ "ref": "expenseType" }, "meals"] }, "clause": "W6" }], "fallback": "W7" } },
+    { "id": "W8", "source": "Subtract previously issued vouchers after the cap, down to a minimum payout of $0.00.",
+      "expr": { "op": "max", "args": [{ "op": "sub", "args": [{ "ref": "Capped" }, { "ref": "voucherCents" }] }, { "money": 0, "currency": "USD" }] } }
+  ],
+  "outputs": { "eligibility": "Gate", "payableCents": "W8" },
+  "precedents": [
+    { "id": "on_time-meals-10000-v0",
+      "facts": { "disruption": "on_time", "expenseType": "meals", "claimedCents": 10000, "voucherCents": 0 },
+      "expected": { "eligibility": "ineligible", "payableCents": 0 },
+      "deciding": { "eligibility": "W3", "payableCents": "W8" } },
+    { "id": "cancelled-lodging-22501-v2500",
+      "facts": { "disruption": "cancelled", "expenseType": "lodging", "claimedCents": 22501, "voucherCents": 2500 },
+      "expected": { "eligibility": "eligible", "payableCents": 15500 },
+      "deciding": { "eligibility": "W2", "payableCents": "W8" } }
+  ]
+}

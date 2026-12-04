@@ -1,0 +1,10 @@
+{
+  "name": "finite-loom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finite decision tables: author, analyze, consult, teach an exception, and hand off verifiable files. Local and offline.",
+  "engines": { "node": ">=22.12" },
+  "bin": { "finite": "cli.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

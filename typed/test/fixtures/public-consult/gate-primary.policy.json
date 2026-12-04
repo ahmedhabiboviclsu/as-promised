@@ -1,0 +1,14 @@
+{
+  "format": "loom-typed-1",
+  "name": "gate-primary",
+  "primaryGoal": "eligible",
+  "inputs": {
+    "visiting": { "type": "boolean" },
+    "sponsored": { "type": "boolean" }
+  },
+  "steps": [
+    { "id": "Entry", "source": "The entry desk opens only for a person who is visiting.", "expr": { "ref": "visiting" } },
+    { "id": "Qualifies", "source": "A person qualifies for the member rate when a member sponsors them.", "expr": { "ref": "sponsored" } }
+  ],
+  "outputs": { "canEnter": "Entry", "eligible": "Qualifies" }
+}

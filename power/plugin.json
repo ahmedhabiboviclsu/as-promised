@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loom-rebuild-review",
+  "version": "0.2.0",
+  "description": "Read-only As Promised tools: does a later policy still honor earlier approved promises, which source clause decides a case, consult a finite policy, teach and preview a fix that protects approved cases, replay a receipt, evaluate or compare an exact calculation, and test a team edit against a protected setting.",
+  "author": {
+    "name": "Ahmed"
+  },
+  "keywords": [
+    "as promised",
+    "policy",
+    "promise",
+    "precedent",
+    "policy review",
+    "regression",
+    "protected setting",
+    "workflow guard",
+    "decision table",
+    "finite policy",
+    "teach exception",
+    "receipt replay",
+    "exact calculation",
+    "protected case"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "typed-workflows",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "bin": { "typed-workflows": "bin/typed-workflows.mjs" },
+  "scripts": { "test": "node --test" }
+}

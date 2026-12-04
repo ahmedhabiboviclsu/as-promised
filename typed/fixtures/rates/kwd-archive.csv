@@ -1,0 +1,6 @@
+type,name,category,from,through,current,proposed,date,expected,currency,categoryField,dateField,source
+policy,"Archive storage fees, Kuwait",,,,,,,,KWD,archiveClass,bookedOn,"Archive fee schedule 2026, article 4 (per box, dinars with three decimals)"
+rate,original,رسوم الأرشيف,2026-01-01,2026-06-30,0.875,0.875,,,,,,Archive fee schedule 2026 article 4 table A
+rate,new-schedule,رسوم الأرشيف,2026-07-01,,0.875,1.003,,,,,,Archive fee schedule 2026 article 4 table A as amended 1 July 2026
+protected,Storage fee booked in March 2026,رسوم الأرشيف,,,,,2026-03-15,0.875,,,,Archive fee schedule 2026 article 4
+expected,Storage fee booked in August 2026,رسوم الأرشيف,,,,,2026-08-15,1.003,,,,Archive fee schedule 2026 article 4 as amended 1 July 2026

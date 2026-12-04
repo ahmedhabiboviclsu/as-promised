@@ -1,0 +1,27 @@
+{
+  "format": "loom-typed-1",
+  "name": "library-lending",
+  "primaryGoal": "feeCents",
+  "inputs": {
+    "kind": { "type": "enum", "values": ["book", "equipment"] },
+    "due": { "type": "date", "min": "2026-04-01", "max": "2026-04-01" },
+    "returned": { "type": "date", "min": "2026-04-01", "max": "2026-04-04" }
+  },
+  "steps": [
+    { "id": "L1", "source": "Count the whole days a loan is returned after its due date. A return on or before the due date is zero days late.",
+      "expr": { "op": "max", "args": [0, { "op": "daysBetween", "args": [{ "ref": "due" }, { "ref": "returned" }] }] } },
+    { "id": "L2", "source": "A book is charged $1.50 for each day it is late.",
+      "expr": { "op": "mul", "args": [{ "money": 150, "currency": "USD" }, { "ref": "L1" }] } },
+    { "id": "L3", "source": "An equipment loan is charged $1.50 for each day it is late.",
+      "expr": { "op": "mul", "args": [{ "money": 150, "currency": "USD" }, { "ref": "L1" }] } },
+    { "id": "L4", "source": "Books pay the book charge; equipment pays the equipment charge.",
+      "expr": { "op": "choose", "branches": [{ "when": { "op": "eq", "args": [{ "ref": "kind" }, "book"] }, "clause": "L2" }], "fallback": "L3" } }
+  ],
+  "outputs": { "daysLate": "L1", "feeCents": "L4" },
+  "precedents": [
+    { "id": "equipment-two-days",
+      "facts": { "kind": "equipment", "due": "2026-04-01", "returned": "2026-04-03" },
+      "expected": { "daysLate": 2, "feeCents": 300 },
+      "deciding": { "feeCents": "L3" } }
+  ]
+}

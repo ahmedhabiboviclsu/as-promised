@@ -1,0 +1,6 @@
+type,name,category,from,through,current,proposed,date,expected,currency,categoryField,dateField,source
+policy,Archive storage fees,,,,,,,,JPY,archiveClass,bookedOn,Archive fee schedule 2026 article 4 (storage per box in yen)
+rate,original,"合同, A",2026-01-01,2026-06-30,100,100,,,,,,Archive fee schedule 2026 article 4 table A
+rate,new-schedule,"合同, A",2026-07-01,,100,125,,,,,,Archive fee schedule 2026 article 4 table A as amended 1 July 2026
+protected,Storage fee booked in March 2026,"合同, A",,,,,2026-03-15,100,,,,Archive fee schedule 2026 article 4
+expected,Storage fee booked in August 2026,"合同, A",,,,,2026-08-15,125,,,,Archive fee schedule 2026 article 4 as amended 1 July 2026

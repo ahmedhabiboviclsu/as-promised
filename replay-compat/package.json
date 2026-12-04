@@ -1,0 +1,15 @@
+{
+  "name": "replay-compat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Byte-compatible case references, case packages and strict replay of historic and typed receipts. Offline.",
+  "engines": { "node": ">=22.12" },
+  "bin": {
+    "case-reference": "bin/case-reference.mjs",
+    "open-reference": "bin/open-reference.mjs",
+    "case-package": "bin/case-package.mjs",
+    "replay": "bin/replay.mjs"
+  },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

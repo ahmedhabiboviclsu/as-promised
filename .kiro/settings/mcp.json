@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "as-promised": {
+      "command": "node",
+      "args": [
+        "power/server/index.mjs"
+      ],
+      "autoApprove": [
+        "decide",
+        "explain"
+      ]
+    }
+  }
+}

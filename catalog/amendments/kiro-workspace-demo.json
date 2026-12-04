@@ -1,0 +1,198 @@
+{
+  "format": "catalog-amendment/1",
+  "slug": "kiro-workspace-demo",
+  "title": "Kiro workspace setting: allow documentation edits only",
+  "approvals": {
+    "recorded": false,
+    "approvedBy": null
+  },
+  "prior": {
+    "sha256": "ce3a9ee2168939a39f2c82f220fa935f6f756fffbba7ca295fe5a3e713c83feb",
+    "book": {
+      "name": "kiro-workspace-demo",
+      "inputs": {
+        "target": [
+          "documentation",
+          "workspace_settings"
+        ]
+      },
+      "derived": {},
+      "rules": [
+        {
+          "id": "K1",
+          "source": "The fictional project currently denies documentation edits.",
+          "when": {
+            "target": "documentation"
+          },
+          "then": {
+            "decide": "deny"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "K2",
+          "source": "Keep Kiro workspace settings protected from agent writes.",
+          "when": {
+            "target": "workspace_settings"
+          },
+          "then": {
+            "decide": "deny"
+          },
+          "overrides": [],
+          "status": "approved"
+        }
+      ],
+      "precedents": [
+        {
+          "id": "preserve",
+          "facts": {
+            "target": "workspace_settings"
+          },
+          "expected": "deny"
+        }
+      ]
+    }
+  },
+  "broad": {
+    "label": "Broad: every workspace edit is allowed",
+    "sha256": "8ed376d7c22896bded37f22d9d4fa3134e0619f4c8931059ca7af5039dfd4ae4",
+    "book": {
+      "name": "kiro-workspace-demo",
+      "inputs": {
+        "target": [
+          "documentation",
+          "workspace_settings"
+        ]
+      },
+      "derived": {},
+      "rules": [
+        {
+          "id": "K1",
+          "source": "The fictional project currently denies documentation edits.",
+          "when": {
+            "target": "documentation"
+          },
+          "then": {
+            "decide": "deny"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "K2",
+          "source": "Keep Kiro workspace settings protected from agent writes.",
+          "when": {
+            "target": "workspace_settings"
+          },
+          "then": {
+            "decide": "deny"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "K3",
+          "source": "Broad amendment: every edit to the Kiro workspace is allowed.",
+          "when": {},
+          "then": {
+            "decide": "allow"
+          },
+          "overrides": [
+            "K1",
+            "K2"
+          ],
+          "status": "approved"
+        }
+      ],
+      "precedents": [
+        {
+          "id": "preserve",
+          "facts": {
+            "target": "workspace_settings"
+          },
+          "expected": "deny"
+        }
+      ]
+    }
+  },
+  "scoped": {
+    "label": "Narrow: only documentation edits are allowed",
+    "sha256": "b688bfe0c8d4e6b2251a139366dc34c2bc1e5e3148d3ecfb5dc6faa5d4665bb3",
+    "book": {
+      "name": "kiro-workspace-demo",
+      "inputs": {
+        "target": [
+          "documentation",
+          "workspace_settings"
+        ]
+      },
+      "derived": {},
+      "rules": [
+        {
+          "id": "K1",
+          "source": "The fictional project currently denies documentation edits.",
+          "when": {
+            "target": "documentation"
+          },
+          "then": {
+            "decide": "deny"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "K2",
+          "source": "Keep Kiro workspace settings protected from agent writes.",
+          "when": {
+            "target": "workspace_settings"
+          },
+          "then": {
+            "decide": "deny"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "K3",
+          "source": "Narrow amendment: an edit to documentation is allowed; workspace settings stay denied.",
+          "when": {
+            "target": "documentation"
+          },
+          "then": {
+            "decide": "allow"
+          },
+          "overrides": [
+            "K1"
+          ],
+          "status": "approved"
+        }
+      ],
+      "precedents": [
+        {
+          "id": "preserve",
+          "facts": {
+            "target": "workspace_settings"
+          },
+          "expected": "deny"
+        }
+      ]
+    }
+  },
+  "scenario": {
+    "repair": {
+      "id": "documentation-edit",
+      "facts": {
+        "target": "documentation"
+      },
+      "expected": "allow"
+    },
+    "protect": {
+      "id": "preserve",
+      "facts": {
+        "target": "workspace_settings"
+      },
+      "expected": "deny"
+    }
+  }
+}

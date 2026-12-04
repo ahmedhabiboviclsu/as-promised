@@ -1,0 +1,13 @@
+[
+  { "id": "easter-stay",
+    "inputs": { "start": "2024-03-28", "end": "2024-04-05", "tier": "plus" },
+    "expect": { "outputs": { "nights": 8, "workdays": 4, "confirm": "2024-04-03", "startsWorking": true, "cancelBy": "2024-03-25" },
+      "deciding": { "nights": [], "workdays": [], "confirm": [], "startsWorking": [], "cancelBy": ["B-PLUS"] } } },
+  { "id": "weekend-start-basic",
+    "inputs": { "start": "2024-06-01", "end": "2024-06-01", "tier": "basic" },
+    "expect": { "outputs": { "nights": 0, "workdays": 0, "confirm": "2024-06-04", "startsWorking": false, "cancelBy": "2024-06-01" },
+      "deciding": { "nights": [], "workdays": [], "confirm": [], "startsWorking": [], "cancelBy": ["B-BASIC"] } } },
+  { "id": "end-before-start",
+    "inputs": { "start": "2024-04-05", "end": "2024-03-28", "tier": "basic" },
+    "expect": { "outputs": { "nights": -8, "workdays": -4, "confirm": "2024-04-09", "startsWorking": true, "cancelBy": "2024-04-05" } } }
+]

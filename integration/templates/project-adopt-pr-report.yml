@@ -1,0 +1,79 @@
+# Project adopt pull-request report. Read-only check. Template: it does nothing until the owner copies it to
+# .github/workflows/ in their own project. Nothing in this repository installs it.
+#
+# Safety design
+#   - Trigger is `pull_request`, not `pull_request_target`; the token is read-only.
+#   - Both revisions are fixed commit SHAs taken from the event.
+#   - Only the BASE revision is checked out. The reviewer code (the project-adopt module at __ADOPT_DIR__)
+#     therefore comes from the base branch, never from the pull request.
+#   - The PR head is fetched as git objects only. It is never checked out, built, installed or run. The
+#     reviewer reads files from it with read-only git plumbing (rev-parse, ls-tree, cat-file) and parses
+#     them as data.
+#   - The profile (which files are policy files) is part of the reviewer, so a pull request cannot change
+#     the rules it is reviewed by. See project-adopt-profile.json for the data it uses.
+#   - No comments, labels, artifacts or pushes. Output is the job summary and the exit status:
+#     0 pass, 1 findings (a protected promise broken, removed or weakened, quotes that no longer match
+#     their Markdown, ...), 2 usage error, 3 the review could not run. 1 to 3 fail the check.
+#
+# Before installing: the project-adopt module must already be committed on your base branch at __ADOPT_DIR__.
+# Pin the actions below to commit SHAs if your organisation requires it.
+name: project-adopt-pr-report
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-adopt-pr-report-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the base revision (trusted reviewer code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the PR head as data only
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+            fetch --no-tags --depth=1 --no-recurse-submodules origin "+refs/pull/${PR_NUMBER}/head:refs/project-adopt/pr-head"
+          actual="$(git rev-parse --verify refs/project-adopt/pr-head)"
+          if [ "$actual" != "$HEAD_SHA" ]; then
+            echo "PR head moved from $HEAD_SHA to $actual. Re-run on the new event." >&2
+            exit 1
+          fi
+
+      - name: Review policy files with the base reviewer
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          ADOPT_DIR: __ADOPT_DIR__
+          PROFILE: __PROFILE__
+        run: |
+          set -euo pipefail
+          if [ ! -f "$ADOPT_DIR/bin/pr-report.mjs" ]; then
+            echo "project-adopt reviewer not found at $ADOPT_DIR on the base revision." >&2
+            exit 3
+          fi
+          node "$ADOPT_DIR/bin/pr-report.mjs" "$PROFILE" "$BASE_SHA" "$HEAD_SHA" --repo . --summary "$GITHUB_STEP_SUMMARY"

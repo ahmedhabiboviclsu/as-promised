@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "promise-audit-fixture-save",
+      "description": "On agent save of a protected fixture, run the focused protected-promise test and append a JSONL record to .runtime/evidence/promise-audit.jsonl.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])test[\\\\/]fixtures[\\\\/]protected[\\\\/](later\\.policy|previous\\.review)\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/promise-audit-hook.mjs"
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}

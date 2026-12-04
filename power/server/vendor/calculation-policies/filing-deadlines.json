@@ -1,0 +1,28 @@
+{
+  "format": "loom-typed-1",
+  "name": "filing-deadlines",
+  "primaryGoal": "dueOn",
+  "inputs": {
+    "office": { "type": "enum", "values": ["north", "south"] },
+    "filed": { "type": "date", "min": "2026-12-22", "max": "2026-12-25" }
+  },
+  "calendars": {
+    "north": { "version": "2026-A", "source": "North office working calendar 2026-A: Saturday and Sunday are closed.", "weekend": [6, 7], "holidays": [] },
+    "south": { "version": "2026-A", "source": "South office working calendar 2026-A: Saturday and Sunday are closed.", "weekend": [6, 7], "holidays": [] }
+  },
+  "steps": [
+    { "id": "NorthDue", "source": "The north office answers a filing two working days later on the north calendar.",
+      "expr": { "op": "addWorkingDays", "calendar": "north", "args": [{ "ref": "filed" }, 2] } },
+    { "id": "SouthDue", "source": "The south office answers a filing two working days later on the south calendar.",
+      "expr": { "op": "addWorkingDays", "calendar": "south", "args": [{ "ref": "filed" }, 2] } },
+    { "id": "Deadline", "source": "The deadline is the due date of the office that received the filing.",
+      "expr": { "op": "choose", "branches": [{ "when": { "op": "eq", "args": [{ "ref": "office" }, "north"] }, "clause": "NorthDue" }], "fallback": "SouthDue" } }
+  ],
+  "outputs": { "dueOn": "Deadline" },
+  "precedents": [
+    { "id": "south-dec-23",
+      "facts": { "office": "south", "filed": "2026-12-23" },
+      "expected": { "dueOn": "2026-12-25" },
+      "deciding": { "dueOn": "SouthDue" } }
+  ]
+}

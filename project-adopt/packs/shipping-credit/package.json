@@ -1,0 +1,13 @@
+{
+  "name": "shipping-credit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shipping credit rulebook with a CLI and an offline consult page. Standalone, no dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node cli.mjs check",
+    "serve": "node cli.mjs serve"
+  }
+}

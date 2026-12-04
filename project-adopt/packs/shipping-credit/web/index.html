@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rulebook consult</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1 id="title" tabindex="-1">Rulebook consult</h1>
+  <p>Pick a rulebook, then answer what you know. Leave a fact on "unknown" and the page checks every way it could turn out. Nothing leaves this computer.</p>
+  <p><label for="rulebook">Rulebook</label> <select id="rulebook"></select> <button type="button" id="refresh">Look again</button></p>
+  <form id="form" aria-describedby="status"></form>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="result" data-status="" data-decision="" data-clauses=""></div>
+  <section aria-labelledby="clauses-h"><h2 id="clauses-h">Deciding clauses</h2><ul id="clauses"></ul></section>
+  <section aria-labelledby="promises-h"><h2 id="promises-h">Protected examples</h2><table id="promises"><thead><tr><th>Example</th><th>Expected</th><th>Rules give</th><th>Holds</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

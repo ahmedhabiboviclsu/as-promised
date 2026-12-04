@@ -1,0 +1,72 @@
+{
+  "format": "catalog-index/1",
+  "total": 146,
+  "policies": [
+    {
+      "slug": "airline-refunds",
+      "title": "Airline refunds (fictional carrier)",
+      "notice": "Fictional airline and bookings. No approval by a person is recorded.",
+      "sha256": "0f5f3605976ecf17941f818252657b1458b4e53d2149ecb945e110aed80c12cd",
+      "rulebook": "rulebooks/airline-refunds.json",
+      "policy": "policies/airline-refunds.md",
+      "rules": 11,
+      "assignments": 96,
+      "amendment": "amendments/airline-refunds.json",
+      "exhibit": {
+        "json": "exhibits/airline-refunds.json",
+        "html": "exhibits/airline-refunds.html"
+      }
+    },
+    {
+      "slug": "engineering",
+      "title": "Engineering actions guard",
+      "notice": "Illustrative guard policy. No approval by a person is recorded.",
+      "sha256": "ec0bf92181cd1ef0202efd561730734ef3d97c6a0ef87a669de7565eac474d40",
+      "rulebook": "rulebooks/engineering.json",
+      "policy": "policies/engineering.md",
+      "rules": 7,
+      "assignments": 7,
+      "amendment": null,
+      "exhibit": null
+    },
+    {
+      "slug": "kiro-workspace-demo",
+      "title": "Kiro workspace demo (baseline)",
+      "notice": "Simulation note: a fictional project simulation, not a real workspace policy. No approval by a person is recorded.",
+      "sha256": "ce3a9ee2168939a39f2c82f220fa935f6f756fffbba7ca295fe5a3e713c83feb",
+      "rulebook": "rulebooks/kiro-workspace-demo.json",
+      "policy": "policies/kiro-workspace-demo.md",
+      "rules": 2,
+      "assignments": 2,
+      "amendment": "amendments/kiro-workspace-demo.json",
+      "exhibit": {
+        "json": "exhibits/kiro-workspace-demo.json",
+        "html": "exhibits/kiro-workspace-demo.html"
+      }
+    },
+    {
+      "slug": "kiroween-prizes",
+      "title": "Kiroween prizes (bounded illustrative contest scenario)",
+      "notice": "Simulation note: a bounded illustrative contest scenario, not the real contest rules.",
+      "sha256": "556432319a46746cf8f71646f7a2c64672f2f3893f3f8a44aea8ab7ffdc593d9",
+      "rulebook": "rulebooks/kiroween-prizes.json",
+      "policy": "policies/kiroween-prizes.md",
+      "rules": 5,
+      "assignments": 16,
+      "amendment": null,
+      "exhibit": null
+    },
+    {
+      "slug": "png-1997",
+      "title": "PNG 1.0 IHDR colour type and bit depth combinations",
+      "notice": "Legacy table transcribed from RFC 2083 section 4.1.1.",
+      "sha256": "05aa3a759e09463cedb53939a85e7b6a2e74980b6df311a27148db6ae869cdf9",
+      "rulebook": "rulebooks/png-1997.json",
+      "policy": "policies/png-1997.md",
+      "rules": 25,
+      "assignments": 25,
+      "amendment": null,
+      "exhibit": null
+    }
+  ]
+}

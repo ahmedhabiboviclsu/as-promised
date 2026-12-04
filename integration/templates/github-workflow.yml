@@ -1,0 +1,103 @@
+# As Promised promise review. Read-only pull-request check. Template: it does nothing
+# until the owner copies it to .github/workflows/ in their own project.
+#
+# Safety design
+#   - Trigger is `pull_request`, not `pull_request_target`; the token is read-only.
+#   - Both revisions are fixed commit SHAs taken from the event.
+#   - Only the BASE revision is checked out. Reviewer code (the As Promised checkout at
+#     __LOOM_DIR__) therefore comes from the base branch, never from the PR.
+#   - The PR head is fetched as git objects only. It is never checked out, built,
+#     installed or run. The reviewer reads the policy file from it with
+#     read-only git plumbing (rev-parse, ls-tree, cat-file, show).
+#   - No comments, labels, artifacts or pushes. Output is the job summary and the
+#     exit status. Exit 0 pass, 1 an approved expectation is not honored,
+#     3 the review could not run (treated as a failure).
+#   - A second step lists changed files that the Kiro guard protects (approved rule
+#     books, expectations, guard files), using the guard's own classifier. It only
+#     reports unless the owner sets FAIL_ON_PROTECTED to true (setup --fail-on-protected).
+#
+# Before installing: As Promised must already be committed on your base branch at
+# __LOOM_DIR__, and your policy file at __POLICY_PATH__. Pin the actions below to
+# commit SHAs if your organisation requires it.
+name: loom-pr-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loom-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the base revision (trusted reviewer code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the PR head as data only
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+            fetch --no-tags --depth=1 --no-recurse-submodules origin "+refs/pull/${PR_NUMBER}/head:refs/loom/pr-head"
+          actual="$(git rev-parse --verify refs/loom/pr-head)"
+          if [ "$actual" != "$HEAD_SHA" ]; then
+            echo "PR head moved from $HEAD_SHA to $actual. Re-run on the new event." >&2
+            exit 1
+          fi
+
+      - name: Review promises with base reviewer code
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LOOM_DIR: __LOOM_DIR__
+          POLICY_PATH: __POLICY_PATH__
+        run: |
+          set -euo pipefail
+          if [ ! -f "$LOOM_DIR/integration/bin/pr-review.mjs" ]; then
+            echo "As Promised reviewer not found at $LOOM_DIR on the base revision." >&2
+            exit 1
+          fi
+          node "$LOOM_DIR/integration/bin/pr-review.mjs" \
+            --base "$BASE_SHA" --head "$HEAD_SHA" --repo . \
+            --policy "$POLICY_PATH" --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Report protected files changed by this PR
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LOOM_DIR: __LOOM_DIR__
+          POLICY_PATH: __POLICY_PATH__
+          FAIL_ON_PROTECTED: '__FAIL_ON_PROTECTED__'
+        run: |
+          set -euo pipefail
+          if [ ! -f "$LOOM_DIR/integration/bin/pr-files.mjs" ]; then
+            echo "As Promised reporter not found at $LOOM_DIR on the base revision." >&2
+            exit 1
+          fi
+          flag=""
+          if [ "$FAIL_ON_PROTECTED" = "true" ]; then flag="--fail-on-protected"; fi
+          node "$LOOM_DIR/integration/bin/pr-files.mjs" \
+            --base "$BASE_SHA" --head "$HEAD_SHA" --repo . \
+            --policy "$POLICY_PATH" --summary "$GITHUB_STEP_SUMMARY" $flag

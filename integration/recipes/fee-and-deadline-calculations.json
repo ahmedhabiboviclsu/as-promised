@@ -1,0 +1,45 @@
+{
+  "schema": "loom.recipe/1",
+  "id": "fee-and-deadline-calculations",
+  "title": "Exact fee rounding and filing deadlines",
+  "audience": "Finance, billing or lending owner",
+  "purpose": "Compute an amount or a date exactly, with the clause on the path that produced it.",
+  "prompt": "Use the loom power. Evaluate the half-cent fee example for 0.125 USD and the filing-deadline example for notice on 2025-03-03. Show the arithmetic steps.",
+  "adapt": "Give your own calc-policy/1 document as `policy` instead of `example`. Money is exact decimal, never floating point.",
+  "steps": [
+    {
+      "tool": "evaluate_calculation",
+      "arguments": {
+        "example": "half-cent",
+        "facts": {
+          "amount": "0.125"
+        }
+      },
+      "expect": [
+        {
+          "path": "result.display",
+          "equals": "0.06 USD"
+        },
+        {
+          "path": "result.deciding.0.id",
+          "equals": "rounding"
+        }
+      ]
+    },
+    {
+      "tool": "evaluate_calculation",
+      "arguments": {
+        "example": "deadline",
+        "facts": {
+          "notice": "2025-03-03"
+        }
+      },
+      "expect": [
+        {
+          "path": "result.display",
+          "equals": "2025-03-13"
+        }
+      ]
+    }
+  ]
+}

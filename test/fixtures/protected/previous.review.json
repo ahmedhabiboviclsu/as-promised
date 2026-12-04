@@ -1,0 +1,240 @@
+{
+  "verifier": "precedent-loom/review-1",
+  "kind": "amendment",
+  "base": {
+    "book": {
+      "name": "shipping-credit",
+      "inputs": {
+        "service": [
+          "standard",
+          "priority"
+        ],
+        "arrival": [
+          "on_time",
+          "late"
+        ],
+        "zone": [
+          "local",
+          "remote"
+        ]
+      },
+      "derived": {},
+      "rules": [
+        {
+          "id": "S1",
+          "source": "A shipment earns no service credit unless a listed exception applies.",
+          "when": {},
+          "then": {
+            "decide": "no_credit"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "S2",
+          "source": "A late priority shipment earns a service credit in either zone.",
+          "when": {
+            "service": "priority",
+            "arrival": "late"
+          },
+          "then": {
+            "decide": "service_credit"
+          },
+          "overrides": [
+            "S1"
+          ],
+          "status": "approved"
+        }
+      ],
+      "precedents": [
+        {
+          "id": "late-priority-remote",
+          "facts": {
+            "service": "priority",
+            "arrival": "late",
+            "zone": "remote"
+          },
+          "expected": "service_credit"
+        },
+        {
+          "id": "on-time-standard-local",
+          "facts": {
+            "service": "standard",
+            "arrival": "on_time",
+            "zone": "local"
+          },
+          "expected": "no_credit"
+        }
+      ]
+    },
+    "source": "# shipping-credit\n\nS1. A shipment earns no service credit unless a listed exception applies.\n\nS2. A late priority shipment earns a service credit in either zone.\n"
+  },
+  "baseId": "ae923b534a43a54019d36d75357c954f89f69d7f5069e4f0390d65981c983f70",
+  "candidate": {
+    "book": {
+      "name": "shipping-credit",
+      "inputs": {
+        "service": [
+          "standard",
+          "priority"
+        ],
+        "arrival": [
+          "on_time",
+          "late"
+        ],
+        "zone": [
+          "local",
+          "remote"
+        ]
+      },
+      "derived": {},
+      "rules": [
+        {
+          "id": "S1",
+          "source": "A shipment earns no service credit unless a listed exception applies.",
+          "when": {},
+          "then": {
+            "decide": "no_credit"
+          },
+          "overrides": [],
+          "status": "approved"
+        },
+        {
+          "id": "S2",
+          "source": "A late priority shipment earns a service credit in either zone.",
+          "when": {
+            "service": "priority",
+            "arrival": "late"
+          },
+          "then": {
+            "decide": "service_credit"
+          },
+          "overrides": [
+            "S1"
+          ],
+          "status": "approved"
+        },
+        {
+          "id": "Exception",
+          "source": "Late shipments earn a service credit in both delivery zones.",
+          "when": {
+            "arrival": "late"
+          },
+          "then": {
+            "decide": "service_credit"
+          },
+          "status": "approved",
+          "overrides": [
+            "S1"
+          ]
+        }
+      ],
+      "precedents": [
+        {
+          "id": "late-priority-remote",
+          "facts": {
+            "service": "priority",
+            "arrival": "late",
+            "zone": "remote"
+          },
+          "expected": "service_credit"
+        },
+        {
+          "id": "on-time-standard-local",
+          "facts": {
+            "service": "standard",
+            "arrival": "on_time",
+            "zone": "local"
+          },
+          "expected": "no_credit"
+        },
+        {
+          "id": "repair",
+          "facts": {
+            "service": "standard",
+            "arrival": "late",
+            "zone": "local"
+          },
+          "expected": "service_credit"
+        },
+        {
+          "id": "scope-1",
+          "facts": {
+            "service": "standard",
+            "arrival": "late",
+            "zone": "remote"
+          },
+          "expected": "service_credit"
+        }
+      ]
+    },
+    "source": "# shipping-credit\n\nS1. A shipment earns no service credit unless a listed exception applies.\n\nS2. A late priority shipment earns a service credit in either zone.\n\nException. Late shipments earn a service credit in both delivery zones.\n"
+  },
+  "candidateId": "75836c92988738a01009dcd1e4dd0b4e96119e9be422c667d2a111fd72725e92",
+  "selected": {
+    "service": "standard",
+    "arrival": "late",
+    "zone": "local"
+  },
+  "evidence": {
+    "passed": true,
+    "total": 8,
+    "changed": 2,
+    "explanationOnly": 2,
+    "failures": [],
+    "lost": [],
+    "sources": [],
+    "dead": [],
+    "structuralProblems": 0,
+    "before": {
+      "kind": "decision",
+      "outcome": "no_credit",
+      "deciding": [
+        "S1"
+      ],
+      "trace": [
+        {
+          "id": "S1",
+          "source": "A shipment earns no service credit unless a listed exception applies.",
+          "matched": {},
+          "effect": {
+            "decide": "no_credit"
+          },
+          "overriddenBy": []
+        }
+      ]
+    },
+    "after": {
+      "kind": "decision",
+      "outcome": "service_credit",
+      "deciding": [
+        "Exception"
+      ],
+      "trace": [
+        {
+          "id": "Exception",
+          "source": "Late shipments earn a service credit in both delivery zones.",
+          "matched": {
+            "arrival": "late"
+          },
+          "effect": {
+            "decide": "service_credit"
+          },
+          "overriddenBy": []
+        },
+        {
+          "id": "S1",
+          "source": "A shipment earns no service credit unless a listed exception applies.",
+          "matched": {},
+          "effect": {
+            "decide": "no_credit"
+          },
+          "overriddenBy": [
+            "Exception"
+          ]
+        }
+      ]
+    }
+  },
+  "fingerprint": "8fe3b4f8d0dbb377f37d743a5e5661ca272bdd9e28ca2ca44dd4c11c159733bb"
+}

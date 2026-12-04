@@ -1,0 +1,10 @@
+{
+  "name": "loom-typed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reader and evaluator for loom-typed-1 multi-output policies. Local and offline.",
+  "engines": { "node": ">=22.12" },
+  "bin": { "typed-eval": "cli.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

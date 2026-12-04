@@ -1,0 +1,15 @@
+{
+  "name": "as-promised-pages-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@noble/hashes": "2.4.0",
+    "browserfs": "1.4.3",
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2",
+    "path-browserify": "1.0.1"
+  }
+}

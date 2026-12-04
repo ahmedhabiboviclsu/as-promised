@@ -1,0 +1,47 @@
+{
+  "schema": "loom.recipe/1",
+  "id": "refund-desk-consult",
+  "title": "What does the refund policy decide for these facts?",
+  "audience": "Refund or returns desk policy owner",
+  "purpose": "Ask a finite policy for the outcome of one case and read the source clause that decides it.",
+  "prompt": "Use the loom power. List the finite policies, then consult the refund policy for a short delay on a basic fare. Quote the deciding clause.",
+  "adapt": "Replace `exhibit` with your own finite policy document in the `policy` argument. Facts that are not listed are reported as missing, not guessed.",
+  "steps": [
+    {
+      "tool": "list_policies",
+      "arguments": {
+        "kind": "finite"
+      },
+      "expect": [
+        {
+          "path": "fictional",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "tool": "consult_policy",
+      "arguments": {
+        "exhibit": "refund",
+        "facts": {
+          "delay": "short",
+          "fare": "basic"
+        }
+      },
+      "expect": [
+        {
+          "path": "status",
+          "equals": "decided"
+        },
+        {
+          "path": "result.outcome",
+          "equals": "no_refund"
+        },
+        {
+          "path": "winningSource.0.id",
+          "equals": "R1"
+        }
+      ]
+    }
+  ]
+}

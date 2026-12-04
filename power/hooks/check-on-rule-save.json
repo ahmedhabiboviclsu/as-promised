@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "loom-check-on-rule-save",
+      "description": "Read-only save verification. When a rule book (rulebooks/<name>.json, *.book.json, or a .json in catalog/, books/, rulebooks/ or .loom/books/) or its labeled source (policies/<name>.md, *.source.md) is saved, check that the book loads, that each rule's sentence still matches its labeled source paragraph, and that its saved promises still hold. Writes nothing. Exit 1 for a book that does not load, an approved rule that differs from its source, or an approved promise that the later policy reverses (the save is refused with the case, the expected and actual outcome, and the deciding rule). Other findings are reported to the owner and exit 0. A saved file outside the project, or one that is not a rule book or source, is named as ignored and exits 0.",
+      "trigger": "PostFileSave",
+      "matcher": "(\\.source\\.md$)|(\\.book\\.json$)|((^|[\\\\/])(catalog([\\\\/](rulebooks|books))?|workspace[\\\\/]catalog|books|rulebooks|\\.loom[\\\\/]books)[\\\\/][^\\\\/]+\\.json$)|((^|[\\\\/])policies[\\\\/][^\\\\/]+\\.md$)",
+      "action": {
+        "type": "command",
+        "command": "node -e \"const p=require('path'),f=require('fs'),c=require('child_process'),r=process.argv[1],e=process.env.LOOM_POWER_DIR,s=[];if(e)s.push(p.resolve(e));for(let d=process.cwd();;d=p.dirname(d)){s.push(p.join(d,'power'),p.join(d,'node_modules','as-promised','power'),p.join(d,'node_modules','precedent-loom','power'));if(p.dirname(d)===d)break}const ok=x=>{try{return JSON.parse(f.readFileSync(p.join(x,'plugin.json'),'utf8')).name==='loom-rebuild-review'&&f.existsSync(p.join(x,r))}catch{return false}};const h=s.find(ok);if(!h){console.error('loom: the loom-rebuild-review Power was not found from '+process.cwd()+'. Set LOOM_POWER_DIR to its folder, or run node <power>/scripts/install-kiro.mjs --target <project> --apply.');process.exit(1)}process.exit(c.spawnSync(process.execPath,[p.join(h,r),...process.argv.slice(2)],{stdio:'inherit'}).status??1)\" scripts/check-on-save.mjs"
+      },
+      "timeout": 30,
+      "enabled": true
+    }
+  ]
+}

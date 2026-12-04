@@ -1,0 +1,585 @@
+{
+  "generatedBy": "scripts/build.mjs",
+  "files": {
+    "data/calculations/booking.json": {
+      "from": "calculations/examples/booking.json",
+      "sha256": "6e497020b1a74717a2ed07fa0f8798dc8613361f5f13eb15f999a9e416bdc2f6"
+    },
+    "data/calculations/ceiling-voucher.json": {
+      "from": "calculations/examples/ceiling-voucher.json",
+      "sha256": "fbf442d71fa5c97c1ada676df1dee6661aa71f226924359b59a71fd57af0221c"
+    },
+    "data/calculations/deadline.json": {
+      "from": "calculations/examples/deadline.json",
+      "sha256": "38ffc1e5f0cecc407d25acee2a2d2e780108e04ba1f4723e6cb6ed29745ac77b"
+    },
+    "data/calculations/half-cent.json": {
+      "from": "calculations/examples/half-cent.json",
+      "sha256": "68513abfce75653baa391995b20891f0228d411c09266644d5a98734536264af"
+    },
+    "data/calculations/library.json": {
+      "from": "calculations/examples/library.json",
+      "sha256": "64d9dd4a9daaa275ca4b59e8ecd4957985d5613d037e5fbe0f96a3c3b88b5968"
+    },
+    "data/calculations/water-utility.json": {
+      "from": "calculations/examples/water-utility.json",
+      "sha256": "4491cb2a1d283b05579ff9f7322ee16175086f94247f312f16d410cc1034be17"
+    },
+    "data/exhibits/refund.json": {
+      "from": "finite/exhibits/refund.json",
+      "sha256": "a9f40c16870bb3daf32e9457d62dfb936c9c92a9b95840369809940b426bafd7"
+    },
+    "data/exhibits/shipping.json": {
+      "from": "finite/exhibits/shipping.json",
+      "sha256": "9071058be76a8ff10b982ed88747b7bb4d9b204f0b69801f362df4b69fb5aa6b"
+    },
+    "data/later.policy.json": {
+      "from": "samples/later.policy.json",
+      "sha256": "4d22601c630efc55e25b37ce9d13564504c44272ee649b60de0d6e0e40305c19"
+    },
+    "data/previous.review.json": {
+      "from": "samples/previous.review.json",
+      "sha256": "dc61502f5b2c52bfd128b8b7eebe4611e1b733b157d04c2ef41a95bfb3608d8f"
+    },
+    "vendor/bin/public-common.mjs": {
+      "from": "bin/public-common.mjs",
+      "sha256": "5be9ce62f653314a40533a88b4fc8bb13c792017948207e55f4bd461c2454110"
+    },
+    "vendor/bin/public-git.mjs": {
+      "from": "bin/public-git.mjs",
+      "sha256": "4e0385301a3870b0537f21bc218b36eb318242daa8a538aac6e933c49d4c087d"
+    },
+    "vendor/bin/public-replay.mjs": {
+      "from": "bin/public-replay.mjs",
+      "sha256": "2677f348570c094c989ccf811a636ede5288ae0ba9e2ed54e3a5a1cad7b73649"
+    },
+    "vendor/bin/public-workspace-review.mjs": {
+      "from": "bin/public-workspace-review.mjs",
+      "sha256": "b841eef6bbf2e3901656ac400648882b5cbb219ebca41d1aa07a7466296718f1"
+    },
+    "vendor/bin/public-workspace.mjs": {
+      "from": "bin/public-workspace.mjs",
+      "sha256": "7025bb2963bda5e100ec3d0ae82e3bf5b7b1c7993fcc9474aafef2d3aab757f5"
+    },
+    "vendor/calculation-policies/electricity-billing.json": {
+      "from": "calculation-policies/electricity-billing.json",
+      "sha256": "19e0fc9107520a47666a40a721de30d20430c969bad43717780c7e6d3881ac21"
+    },
+    "vendor/calculation-policies/electricity-billing.review.json": {
+      "from": "calculation-policies/electricity-billing.review.json",
+      "sha256": "39b4960f5b25bf03332c2e9c184d54e814b2f8df4e5c782b705c0dc43c3d28c8"
+    },
+    "vendor/calculation-policies/filing-deadlines.json": {
+      "from": "calculation-policies/filing-deadlines.json",
+      "sha256": "64a0ad155c154464ce47cfc6bc7f487478d8dd33ad12a26d870e54c25ee07b39"
+    },
+    "vendor/calculation-policies/filing-deadlines.review.json": {
+      "from": "calculation-policies/filing-deadlines.review.json",
+      "sha256": "e9596421165bacc1b16fd5bd3ee30615b14aad2dbc72adb3eccde4bea900310f"
+    },
+    "vendor/calculation-policies/freight-charges.json": {
+      "from": "calculation-policies/freight-charges.json",
+      "sha256": "f61be8fdc69ea723b882402c479d95bc1ee9e91784b9362b932a80b785e90459"
+    },
+    "vendor/calculation-policies/freight-charges.review.json": {
+      "from": "calculation-policies/freight-charges.review.json",
+      "sha256": "2257814d5508bad8459fa37b87122c2b58b566ed265f5a59edd4a98a6d7e50be"
+    },
+    "vendor/calculation-policies/invoice-payment.json": {
+      "from": "calculation-policies/invoice-payment.json",
+      "sha256": "6bd577534cd20eae227851a4e8414390d888c64ba4b362104043ddef5354b3df"
+    },
+    "vendor/calculation-policies/invoice-payment.review.json": {
+      "from": "calculation-policies/invoice-payment.review.json",
+      "sha256": "5c9f3386536a8ebf26cfb7e645bea54fb1fe11d3c3c2425a422c1eb274a30f5f"
+    },
+    "vendor/calculation-policies/library-lending.json": {
+      "from": "calculation-policies/library-lending.json",
+      "sha256": "3476ad5f23ecd1099c460311ef7270f3ee4f81354aebd72afde46905e4d733d0"
+    },
+    "vendor/calculation-policies/library-lending.review.json": {
+      "from": "calculation-policies/library-lending.review.json",
+      "sha256": "29180c85b95886df7a8e85a89cf6b5f5412fc69a0a2778697adc77b8ca8077b8"
+    },
+    "vendor/calculation-policies/travel-reimbursement.json": {
+      "from": "calculation-policies/travel-reimbursement.json",
+      "sha256": "886d220fd26a05af68dc5739db48b6bb0699b6f81783bb136c75271c100700b7"
+    },
+    "vendor/calculation-policies/travel-reimbursement.review.json": {
+      "from": "calculation-policies/travel-reimbursement.review.json",
+      "sha256": "4e2a7c9c6cd337845244a95505476106b700fab755d50dd6c744e52135dcab1f"
+    },
+    "vendor/calculations/src/amend.js": {
+      "from": "calculations/src/amend.js",
+      "sha256": "22061f8f02bf24da4fe3dd21f723e2e95417750518aadb95d744bf7952e19225"
+    },
+    "vendor/calculations/src/artifact-ui.js": {
+      "from": "calculations/src/artifact-ui.js",
+      "sha256": "5ed27408653447c61c4fddfadc1ba81d8d09382e3cb65c11e2df7e548423c018"
+    },
+    "vendor/calculations/src/artifact.js": {
+      "from": "calculations/src/artifact.js",
+      "sha256": "6f4ced2bd4e85522157624aef6403a05cd53581bc4770f6d79fcda8e599dd27f"
+    },
+    "vendor/calculations/src/authoring.js": {
+      "from": "calculations/src/authoring.js",
+      "sha256": "6ea6405407498a4a5d245656d6385b8091ff64628f0761c4943d92714a6be850"
+    },
+    "vendor/calculations/src/consult.js": {
+      "from": "calculations/src/consult.js",
+      "sha256": "716534155934090df9f9861c2face6bc36cf6635ebf86bbb017ab04d203bbc48"
+    },
+    "vendor/calculations/src/engine.js": {
+      "from": "calculations/src/engine.js",
+      "sha256": "fc77d90b300fdaf5c342aedc48b740899fa411c0c28d825f48d9f2f20120ec49"
+    },
+    "vendor/calculations/src/exact.js": {
+      "from": "calculations/src/exact.js",
+      "sha256": "a33825c3f378920527e4e1f5629917e35a69be59acddc1f4e7a08d3b3fe4acba"
+    },
+    "vendor/calculations/src/fingerprint.js": {
+      "from": "calculations/src/fingerprint.js",
+      "sha256": "10e81aa7329efd2e133d02fe04760ae689dda98378a88e9c5ce63403f0f74b29"
+    },
+    "vendor/calculations/src/index.js": {
+      "from": "calculations/src/index.js",
+      "sha256": "8b0f5e48275f26d717f6f6723fdbdc5750115ce9c5ba29ffe0a12f152547c218"
+    },
+    "vendor/calculations/src/share.js": {
+      "from": "calculations/src/share.js",
+      "sha256": "6743e88f467c0240e9058751272b526ce4cd369e684b8dfa51e23317c6b182b7"
+    },
+    "vendor/catalog/policies/airline-refunds.md": {
+      "from": "catalog/policies/airline-refunds.md",
+      "sha256": "edd7686b2f7c07c78e67a0b1e07bf7271adce67f3a1562972ff445ac9ed708a6"
+    },
+    "vendor/catalog/policies/engineering.md": {
+      "from": "catalog/policies/engineering.md",
+      "sha256": "d0cc755464d104daf4741938eb9d7da81dff1be1532059c9ad13ceb88475eff7"
+    },
+    "vendor/catalog/policies/kiro-workspace-demo.md": {
+      "from": "catalog/policies/kiro-workspace-demo.md",
+      "sha256": "bcbc2d4893c42914be9d835e092b15bc7aabdd19bd2cb8b08965e38f27ac8766"
+    },
+    "vendor/catalog/policies/kiroween-prizes.md": {
+      "from": "catalog/policies/kiroween-prizes.md",
+      "sha256": "e926d7ce6bc47534915dc418dcec459c65f5850bf26d41e5e8aa95f333ed3124"
+    },
+    "vendor/catalog/policies/png-1997.md": {
+      "from": "catalog/policies/png-1997.md",
+      "sha256": "8d80042d8587dc727d500530d874af1c71d97f06ba22816623c7064517d500a4"
+    },
+    "vendor/catalog/rulebooks/airline-refunds.json": {
+      "from": "catalog/rulebooks/airline-refunds.json",
+      "sha256": "f1660bd3560f902820c9bf8af25e6372bb3f09cef7bcb886d52f5e88988776e1"
+    },
+    "vendor/catalog/rulebooks/engineering.json": {
+      "from": "catalog/rulebooks/engineering.json",
+      "sha256": "590e143d7d1feb6d6729099fe634da14f9f90123806ad130488395ddc17e6df7"
+    },
+    "vendor/catalog/rulebooks/kiro-workspace-demo.json": {
+      "from": "catalog/rulebooks/kiro-workspace-demo.json",
+      "sha256": "0b063c4aa2a80d83947dbd0eedb3167fa97bd7de1b4669232ed7bfb2611efec4"
+    },
+    "vendor/catalog/rulebooks/kiroween-prizes.json": {
+      "from": "catalog/rulebooks/kiroween-prizes.json",
+      "sha256": "672ca84565e138895b71634333c2abaf41d2e52d1948612fa1e81f89a3cad93c"
+    },
+    "vendor/catalog/rulebooks/png-1997.json": {
+      "from": "catalog/rulebooks/png-1997.json",
+      "sha256": "3e04f14596f336f1e35ae92fa51e4eee9ba41f7d70ecb3b2b07a2d942b5ed497"
+    },
+    "vendor/catalog/src/core.mjs": {
+      "from": "catalog/src/core.mjs",
+      "sha256": "a92d31957f437fae65f6727c482b9c41851de71cb6d5585fef02066d3f313306"
+    },
+    "vendor/catalog/src/definitions.mjs": {
+      "from": "catalog/src/definitions.mjs",
+      "sha256": "66d78e7959e3ad371842a2a3bcb2e6f1ab125c181ca82b2b77703fd7ef2e94b8"
+    },
+    "vendor/catalog/src/exhibit.mjs": {
+      "from": "catalog/src/exhibit.mjs",
+      "sha256": "941e3e720a4da26b1cf10e5538e1abaee5aa6b944d4311dd972b1c08ae2418fb"
+    },
+    "vendor/catalog/src/historical.mjs": {
+      "from": "catalog/src/historical.mjs",
+      "sha256": "b06c3776f6b954fff15f7c0a1738ff46f6d80e33cddc30c32034ca69fe936ecb"
+    },
+    "vendor/catalog/src/released-data.mjs": {
+      "from": "catalog/src/released-data.mjs",
+      "sha256": "40416781748b19ae7e67862f03a19a836846daf9890addf4735e5b3413db7985"
+    },
+    "vendor/expenses/data/schedules.mjs": {
+      "from": "expenses/data/schedules.mjs",
+      "sha256": "f31042463ac1ec6f80b69a615bfd795474f2e83dc7fcef67bb81b65d1ce2072e"
+    },
+    "vendor/expenses/mcp.mjs": {
+      "from": "expenses/mcp.mjs",
+      "sha256": "44548ce2107dab15809a0b47a5c7b53199ea201dcb708fa0dfefda276bac802b"
+    },
+    "vendor/expenses/src/compare.mjs": {
+      "from": "expenses/src/compare.mjs",
+      "sha256": "04b9ec81d5159b83521d805958e83dd481ed71882c931aca67b9a7ec3175ef9b"
+    },
+    "vendor/expenses/src/errors.mjs": {
+      "from": "expenses/src/errors.mjs",
+      "sha256": "d0d86e1a0bb9a932265768f8a2e0281ab0ce608fff14af1ad6dfc59159b4b69e"
+    },
+    "vendor/expenses/src/hash.mjs": {
+      "from": "expenses/src/hash.mjs",
+      "sha256": "be2e3e1acf026771cc25d4a6c61da3174bd8dcf590a87970a77137fdfea0397d"
+    },
+    "vendor/expenses/src/index.mjs": {
+      "from": "expenses/src/index.mjs",
+      "sha256": "c81a7d795d259c8cd4904b45a4483e8bb3d406dbff6724070e7fd0d2f4f31619"
+    },
+    "vendor/expenses/src/portfolio.mjs": {
+      "from": "expenses/src/portfolio.mjs",
+      "sha256": "c76073dcd399f53a88bd66cb984836beb24b94afdc73eace889bb45878794b95"
+    },
+    "vendor/expenses/src/public-ledger.mjs": {
+      "from": "expenses/src/public-ledger.mjs",
+      "sha256": "660c469b4b61ad4e062df06de0d00fedc2f1cef13620793a8c270f1d916ae7c3"
+    },
+    "vendor/expenses/src/public.mjs": {
+      "from": "expenses/src/public.mjs",
+      "sha256": "4af42a0bce6ee0dac9c4e36bb00ca993c1ac20e09f4237424babd1d7449074c8"
+    },
+    "vendor/expenses/src/quote.mjs": {
+      "from": "expenses/src/quote.mjs",
+      "sha256": "fd107cfbd716ef04310914feee89974238fdaca34a9084f1a0d9841094d9425c"
+    },
+    "vendor/expenses/src/review.mjs": {
+      "from": "expenses/src/review.mjs",
+      "sha256": "2ee18c0a5a1844367f52344f85addd68aa199e615f801330d1aaf59f11924c81"
+    },
+    "vendor/expenses/src/schedule.mjs": {
+      "from": "expenses/src/schedule.mjs",
+      "sha256": "4ecde06ac0ee9ef7cbe7e9d963eec8b78a7f199d0acd68fe07c79d66170c2873"
+    },
+    "vendor/finite/analyze.mjs": {
+      "from": "finite/analyze.mjs",
+      "sha256": "598c6896c45bacbd5c84b416e1561f79b9c0cd638c266bc5a0684a7d6e529f82"
+    },
+    "vendor/finite/audit-bridge.mjs": {
+      "from": "finite/audit-bridge.mjs",
+      "sha256": "9c57cfd86469abf9152f516ddbaf3c4643c4606b6ff5b8bf8c0c49869875d7af"
+    },
+    "vendor/finite/changes.mjs": {
+      "from": "finite/changes.mjs",
+      "sha256": "c14384ce13a8569eafd9b163cf31315917a00eba81ca223e86d2d886e658ff9a"
+    },
+    "vendor/finite/consult.mjs": {
+      "from": "finite/consult.mjs",
+      "sha256": "c5d051c4763848bfb84223be8acd77ee5be4c13e5e1303527b253a7e09fa966e"
+    },
+    "vendor/finite/engine.mjs": {
+      "from": "finite/engine.mjs",
+      "sha256": "ebf954a42476c303b61a088d1dab51420fe33bca50c07b2f2b3f416e0fa65791"
+    },
+    "vendor/finite/errors.mjs": {
+      "from": "finite/errors.mjs",
+      "sha256": "226813597e60150ef93d3666c5a5c4a6289cae03f2caf4d5d6d361d2d15f345b"
+    },
+    "vendor/finite/handoff.mjs": {
+      "from": "finite/handoff.mjs",
+      "sha256": "069b0f58f55876d722c3561ae500b2ad767b6cb63f8719519c3e8af4d45f91f6"
+    },
+    "vendor/finite/hash.mjs": {
+      "from": "finite/hash.mjs",
+      "sha256": "51def7bdbeb5c60cf847434c3b3f11ffc8b9bac163fab5b6635016de9b961371"
+    },
+    "vendor/finite/index.mjs": {
+      "from": "finite/index.mjs",
+      "sha256": "572c066367950a4fa61c024b35e0fc7541a7ad92ad65e9333c57e04e57a1b5f9"
+    },
+    "vendor/finite/interview.mjs": {
+      "from": "finite/interview.mjs",
+      "sha256": "6f465b0e5bd7a0768e485718495132d9cef5db6c51c200757836b1cae84c1e28"
+    },
+    "vendor/finite/reference.mjs": {
+      "from": "finite/reference.mjs",
+      "sha256": "431c026d820739fab5e84050b5c71e7a823df5eeca54c5bf83f00cb4c0b6f58c"
+    },
+    "vendor/finite/scope-fast.mjs": {
+      "from": "finite/scope-fast.mjs",
+      "sha256": "e29fb93fb131556224a079d75001f2c75ad438511f54327593c27d6101eb2187"
+    },
+    "vendor/finite/table.mjs": {
+      "from": "finite/table.mjs",
+      "sha256": "9e775ad57edd96856a62d06dcfb54036273c113238f4f975f18ed2851a962d90"
+    },
+    "vendor/finite/teach.mjs": {
+      "from": "finite/teach.mjs",
+      "sha256": "dc548413b862b9c5550401bcb13c22fca3ccdb2315bc530fd39a31c55294d602"
+    },
+    "vendor/finite/validate.mjs": {
+      "from": "finite/validate.mjs",
+      "sha256": "737aeebaecb5969fe729004d07642f6fd9dfcba4f2a7a5b4b9c28bed3bb929eb"
+    },
+    "vendor/package.json": {
+      "generated": true,
+      "sha256": "a6f6a4b6b06fd8bbfc2fc20561a8fe3e46d62c2ab555a31f9b09f8c2fb7fe89b"
+    },
+    "vendor/replay-compat/src/cli.mjs": {
+      "from": "replay-compat/src/cli.mjs",
+      "sha256": "da6bf9a5a51d4709fdbc4b7e184030a683ed37e58bb66da6dcf1b672bf138373"
+    },
+    "vendor/replay-compat/src/engines.mjs": {
+      "from": "replay-compat/src/engines.mjs",
+      "sha256": "0c523f81e6ceda17cb930e91da88afc3a28db9d3c43c7a102d92845fca1ae771"
+    },
+    "vendor/replay-compat/src/evaluate.mjs": {
+      "from": "replay-compat/src/evaluate.mjs",
+      "sha256": "7f95a8e843f04539b2f2d91a4ca5b18868df766127aabb872963cb1461d69567"
+    },
+    "vendor/replay-compat/src/html.mjs": {
+      "from": "replay-compat/src/html.mjs",
+      "sha256": "3af504300269b8868e53ca8cb634be4009270f910d22c720d4d2486be10575d2"
+    },
+    "vendor/replay-compat/src/index.mjs": {
+      "from": "replay-compat/src/index.mjs",
+      "sha256": "9458cd8b124aa9da413cc5381bbdd330b7578e380ee4c56cd16b939692e5252f"
+    },
+    "vendor/replay-compat/src/io.mjs": {
+      "from": "replay-compat/src/io.mjs",
+      "sha256": "bb88dd491b245f1e2b057e4edd6e37b8e56cc3f720f9120ab7c3da3c4571e9dd"
+    },
+    "vendor/replay-compat/src/readable.mjs": {
+      "from": "replay-compat/src/readable.mjs",
+      "sha256": "19bc5337e8da0672c7b3ae142277314bb8574b5c83433b43d5803172f30d6122"
+    },
+    "vendor/replay-compat/src/replay.mjs": {
+      "from": "replay-compat/src/replay.mjs",
+      "sha256": "2d4f137f8cb8deeb97400fcc07879a7046602263635c06ba7d21f04345a31473"
+    },
+    "vendor/replay-compat/src/reporter.mjs": {
+      "from": "replay-compat/src/reporter.mjs",
+      "sha256": "ce278f06700319a94b0cd2b26208f97c20c1c85d3d34f85cabbd7fd7665035cd"
+    },
+    "vendor/replay-compat/src/typed-native.mjs": {
+      "from": "replay-compat/src/typed-native.mjs",
+      "sha256": "8214a1e377bf54249ed0d8afb7313e2b433508ea0add828ca5b1d58211b4e216"
+    },
+    "vendor/replay-compat/src/typed-public.mjs": {
+      "from": "replay-compat/src/typed-public.mjs",
+      "sha256": "1afd05bb9739679e0d653a83705a1761e8333ff0284d499528948c5e10dacba9"
+    },
+    "vendor/replay-compat/src/typed.mjs": {
+      "from": "replay-compat/src/typed.mjs",
+      "sha256": "1815971cfe1b9e9ae5c615a04c2122344f4d7f0e905ceb82b3b890e3b4b6c5ae"
+    },
+    "vendor/src/audit.mjs": {
+      "from": "src/audit.mjs",
+      "sha256": "f283b62817628e708f1769562f7510204ff152c23daa5ad7332c15b261bdb1b2"
+    },
+    "vendor/typed/analyze.mjs": {
+      "from": "typed/analyze.mjs",
+      "sha256": "406bace7d76b0549b0cd019022448dc412551d73569e1c90824d01eb33d291b7"
+    },
+    "vendor/typed/dates.mjs": {
+      "from": "typed/dates.mjs",
+      "sha256": "51635f1228b0e4ca35aa3121206909b2700ddc9efc8431f120ef8c76b23a28b6"
+    },
+    "vendor/typed/errors.mjs": {
+      "from": "typed/errors.mjs",
+      "sha256": "ff9f5f44d95ef5df6f1812a2f5ade6a99253a950e73686eca9da6263b7550bc3"
+    },
+    "vendor/typed/examples-public/archived-profile.mjs": {
+      "from": "typed/examples-public/archived-profile.mjs",
+      "sha256": "bbda55fa2017c3f36bbf48454918d7e45627940a42b6a7f4426788772128ca8b"
+    },
+    "vendor/typed/examples-public/archived.mjs": {
+      "from": "typed/examples-public/archived.mjs",
+      "sha256": "c622b3aa11bcd9d31b4003554914a5cb21fd582bd6f14ceb44408d40e50fa9c3"
+    },
+    "vendor/typed/examples-public/definitions.mjs": {
+      "from": "typed/examples-public/definitions.mjs",
+      "sha256": "cdf1ba5918386076f5a11eb5e13702ff67cc5899c03494738015e8e67e975ed2"
+    },
+    "vendor/typed/examples-public/index.mjs": {
+      "from": "typed/examples-public/index.mjs",
+      "sha256": "c289cb1864846ba48cf1c53f6632c674c777df3614bc1818ab9fd610df8d0793"
+    },
+    "vendor/typed/index.mjs": {
+      "from": "typed/index.mjs",
+      "sha256": "04501adfc651dfb9db08c5c37e63fd8b5b9583b7ba666aff37408e379749a948"
+    },
+    "vendor/typed/numeric.mjs": {
+      "from": "typed/numeric.mjs",
+      "sha256": "62364e59881b86b5557077d1701881ff3c895c5873c198c56bc62108ab095ad7"
+    },
+    "vendor/typed/public-case.mjs": {
+      "from": "typed/public-case.mjs",
+      "sha256": "722eedff2625c1c53607fe685b17b84c0bcdbc3e29e5488358a704d0f94b6b2c"
+    },
+    "vendor/typed/public-compile.mjs": {
+      "from": "typed/public-compile.mjs",
+      "sha256": "e103365d703d5260c8a2f9aaf7aa0c42cd3cdf50da4b4bba8e210fdc0cbc99f6"
+    },
+    "vendor/typed/public-domain.mjs": {
+      "from": "typed/public-domain.mjs",
+      "sha256": "f8528e6c66580949a4147e0f8f70531b721bf8f5e313e30ddba9983b58fae30f"
+    },
+    "vendor/typed/public-explore-anchors.mjs": {
+      "from": "typed/public-explore-anchors.mjs",
+      "sha256": "d85b7a0279d491cb10cd62bec979a06509f1f19a8612b5cb9b6556b5d83c2f6f"
+    },
+    "vendor/typed/public-explore-consult.mjs": {
+      "from": "typed/public-explore-consult.mjs",
+      "sha256": "0d18927ccb98fa737cc8fc29cbfc0c7d7fa51e83308926cf2745e421fb85d7d9"
+    },
+    "vendor/typed/public-explore-core.mjs": {
+      "from": "typed/public-explore-core.mjs",
+      "sha256": "53212729f12203bbc421c3f500a5e7d621e2d151c20ab7832e17d0437af04090"
+    },
+    "vendor/typed/public-explore-detail.mjs": {
+      "from": "typed/public-explore-detail.mjs",
+      "sha256": "b47dc7d3770ce5b86dcbb014bec22ed21d6238b2ad7098a4aa4a2d4f3b0cfca4"
+    },
+    "vendor/typed/public-explore-eval.mjs": {
+      "from": "typed/public-explore-eval.mjs",
+      "sha256": "5ad4009a9bb74d7ca20cad130b6ea3963b1da9fa3c697a2caac2a1d42202d8d5"
+    },
+    "vendor/typed/public-explore-ordered.mjs": {
+      "from": "typed/public-explore-ordered.mjs",
+      "sha256": "1a823131d09c8bc815fb50daf8525754bc64c35324845ff22602dd3c8e0ba488"
+    },
+    "vendor/typed/public-explore-prepare.mjs": {
+      "from": "typed/public-explore-prepare.mjs",
+      "sha256": "03f510de5c6231b91b5d1f3e86c1852de24df1cd8147e355b005161f36d8c318"
+    },
+    "vendor/typed/public-explore-probe.mjs": {
+      "from": "typed/public-explore-probe.mjs",
+      "sha256": "37d19f4da7eb9eee06da26bc75c5a2c28287d70d8be341fac3360b322972e96d"
+    },
+    "vendor/typed/public-review-diff.mjs": {
+      "from": "typed/public-review-diff.mjs",
+      "sha256": "81f4608935c3f40032cf2f01be870a35debf25b37ade0ce8c45d8d812ba1fb10"
+    },
+    "vendor/typed/public-review-domain.mjs": {
+      "from": "typed/public-review-domain.mjs",
+      "sha256": "0a8eeb3eeb033f1b3c8e78dfefb95d3cf517dc6d9020db4ccc0bf1d75ee5b402"
+    },
+    "vendor/typed/public-review-engine.mjs": {
+      "from": "typed/public-review-engine.mjs",
+      "sha256": "7112524e91b0057e3b6cdef18c8b762c748e73fc9ec1fdc0f5ef7b05c73decae"
+    },
+    "vendor/typed/public-review-hash.mjs": {
+      "from": "typed/public-review-hash.mjs",
+      "sha256": "9ad70152679b3ff925a46b28340929385b021d6d430375d03b704b2cd5cf2c9f"
+    },
+    "vendor/typed/public-review-model.mjs": {
+      "from": "typed/public-review-model.mjs",
+      "sha256": "ccbeab5b4e38aceed52628f5bc8b675dc38ddd9f411b62dfd9c23bf1c9bbcf12"
+    },
+    "vendor/typed/public-review-portable.mjs": {
+      "from": "typed/public-review-portable.mjs",
+      "sha256": "319a8e4133024c53a741ddceb46338630b44c775c17f2ca22434a520041d8c61"
+    },
+    "vendor/typed/public-review-promises.mjs": {
+      "from": "typed/public-review-promises.mjs",
+      "sha256": "9e81273b2a844c782fbe680643942a534fdb48644209ea6b7198275deba8241b"
+    },
+    "vendor/typed/public-review-receipt.mjs": {
+      "from": "typed/public-review-receipt.mjs",
+      "sha256": "13afc18c31f6b99799898c4a82069f4ee34282509bb2a609d0f010f1f489b3fb"
+    },
+    "vendor/typed/public-review-workflows.mjs": {
+      "from": "typed/public-review-workflows.mjs",
+      "sha256": "6d71d8d8bd35efd62f15dff4e49acdd24c7a570fccd5368f28662c26e6c85d1e"
+    },
+    "vendor/typed/public-review.mjs": {
+      "from": "typed/public-review.mjs",
+      "sha256": "45740e6e19fb35c320be1aed776576bf9354e44d76552bdb467a1a8aa89e8aa1"
+    },
+    "vendor/typed/public-runtime.mjs": {
+      "from": "typed/public-runtime.mjs",
+      "sha256": "c9f5772cd62adf067441c18964e6a01422c8a90a2164d6cf1ac2c770e31c44da"
+    },
+    "vendor/typed/public-schema.mjs": {
+      "from": "typed/public-schema.mjs",
+      "sha256": "e6739a8b46bb06290a778030d47cdbd16489982443dbee700da70f63d24144b3"
+    },
+    "vendor/typed/runtime.mjs": {
+      "from": "typed/runtime.mjs",
+      "sha256": "e0a5cb62a7f78a4cde83d86f4dff2f4a8653f3d9e33108a154ca69c4e71733ab"
+    },
+    "vendor/typed/types.mjs": {
+      "from": "typed/types.mjs",
+      "sha256": "980db04074d4faa7bb0c2dc02b468fa097fee9f99b645c04887866e492a07181"
+    },
+    "vendor/web/features/public-consult-api.mjs": {
+      "from": "web/features/public-consult-api.mjs",
+      "sha256": "f3e87535d3d77bc9e8deecd077836d32ee69144f6194839f8128f434e89eb8b6"
+    },
+    "vendor/web/public/js/features/public-consult-link.mjs": {
+      "from": "web/public/js/features/public-consult-link.mjs",
+      "sha256": "c2b8013f2c9dfed620e279ef3188a5d2a06edfb09cd9f8e18c1c0dba62422819"
+    },
+    "vendor/web/public/js/features/replay-compat-codec.mjs": {
+      "from": "web/public/js/features/replay-compat-codec.mjs",
+      "sha256": "bf685512ef334b7f211dc7a6e98a9fca8e98e0b779de24c3f3b2898ed103c1b8"
+    },
+    "vendor/web/public/js/features/replay-compat-engine.mjs": {
+      "from": "web/public/js/features/replay-compat-engine.mjs",
+      "sha256": "f832693dfd70583c5e1a3943a5393c3d7e971ee565e4494f55eb0dc6a1ad7d0a"
+    },
+    "vendor/web/public/js/features/replay-compat-expense.mjs": {
+      "from": "web/public/js/features/replay-compat-expense.mjs",
+      "sha256": "9625d8dfa09cd6041de8e8f6d0ea942a119ead02bd56f9dcd05ad0d17689bf65"
+    },
+    "vendor/web/public/js/features/replay-compat-verify.mjs": {
+      "from": "web/public/js/features/replay-compat-verify.mjs",
+      "sha256": "abaa0d855d820f9d866cb4b2554386cc8e8b0030b6b7d26cbe36f78db1d86d2d"
+    },
+    "vendor/web/public/js/lib/sha256.mjs": {
+      "from": "web/public/js/lib/sha256.mjs",
+      "sha256": "9813f3ef6df27326200e9df7ebfb079a2a4b442834539ec6ef31e1479455a690"
+    },
+    "vendor/workspace/src/book.mjs": {
+      "from": "workspace/src/book.mjs",
+      "sha256": "25f1e984630f0ae8c0d22655e69c0348a7b552c66843ba8d58cf4b88c04749ac"
+    },
+    "vendor/workspace/src/cache.mjs": {
+      "from": "workspace/src/cache.mjs",
+      "sha256": "86fe2e07a1373d703c1152ef99d009e708fa370872c8fd8dc0d650241bd3cfc0"
+    },
+    "vendor/workspace/src/engine.mjs": {
+      "from": "workspace/src/engine.mjs",
+      "sha256": "f6e6fa0967b9fb447202f55ee22346d30b2d4fb1d57ab85041111639740aca83"
+    },
+    "vendor/workspace/src/errors.mjs": {
+      "from": "workspace/src/errors.mjs",
+      "sha256": "8a95d33453abe48beb83286cfa670897a03c69c76bd3fa85897f71b6cd5f9fa4"
+    },
+    "vendor/workspace/src/fast-decide.mjs": {
+      "from": "workspace/src/fast-decide.mjs",
+      "sha256": "ace31f9a651c89d5b12dde4c5151e84093c556f3f654312fa602f8ce94619d46"
+    },
+    "vendor/workspace/src/fast-lite.mjs": {
+      "from": "workspace/src/fast-lite.mjs",
+      "sha256": "cb25ec610c721e136463734e0ffa7b664abfb1017f5365757997b602b5250fe1"
+    },
+    "vendor/workspace/src/json.mjs": {
+      "from": "workspace/src/json.mjs",
+      "sha256": "105af259ff131772bff32621d1a73f27eadee137f49025e3b63afc1e0b978a5a"
+    },
+    "vendor/workspace/src/prepare.mjs": {
+      "from": "workspace/src/prepare.mjs",
+      "sha256": "7696a5bdd53d0d7985ec2170034faa946ab5a6247daed0afcce3d720229c30f2"
+    },
+    "vendor/workspace/src/public-consult.mjs": {
+      "from": "workspace/src/public-consult.mjs",
+      "sha256": "12ba3e588aa4e7775b6f5db54aa861267d677d1537477f0a45b74ad9bb825e69"
+    },
+    "vendor/workspace/src/review.mjs": {
+      "from": "workspace/src/review.mjs",
+      "sha256": "44cb7dafd582be11a0b68856f1692d851700c11bce74703f5ed90416881ab4d9"
+    },
+    "vendor/workspace/src/workspace.mjs": {
+      "from": "workspace/src/workspace.mjs",
+      "sha256": "625accdebfbc1d588aeec1597ffdf53c8e2e18c9eade98e52c58e8728df150d3"
+    }
+  }
+}

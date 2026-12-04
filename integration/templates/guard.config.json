@@ -1,0 +1,18 @@
+{
+  "schema": "loom.guard-config/2",
+  "teamSettings": ["team/settings.json"],
+  "protectedExpectations": ["policy.json", "rulebooks/", "calculation-policies/", "policies/"],
+  "draftAreas": [".loom-drafts/"],
+  "controlFiles": [
+    "loom/guard/",
+    ".kiro/hooks/",
+    ".kiro/settings/mcp.json",
+    ".github/workflows/loom-pr-review.yml"
+  ],
+  "readOnlyTools": [
+    "read", "fs_read", "grep", "glob",
+    "@loom/",
+    "check_promises", "check_disputed_promise", "check_team_edits", "list_policies", "consult_policy",
+    "teach_exception", "preview_change", "replay_receipt", "evaluate_calculation", "compare_calculations"
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "format": "loom-typed-example-review-1",
+  "example": "invoice",
+  "title": "Invoice payment: service cap lowered to $80.00",
+  "description": "An invoice pays the sum of its service lines up to a cap, counts its service lines and flags hardware. The revision lowers the cap in I4 from $100.00 to $80.00. Only the mixed invoice pays less. The empty invoice is a protected promise.",
+  "before": {
+    "file": "calculation-policies/invoice-payment.json",
+    "fingerprint": "937a9a4c5c21554d180aa8cbc6e8211cd44ce3474be33737e6408e00bb777457"
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "invoice-payment",
+    "primaryGoal": "payableCents",
+    "inputs": {
+      "lines": {
+        "type": "list",
+        "maxItems": 32,
+        "items": {
+          "category": {
+            "type": "enum",
+            "values": [
+              "service",
+              "hardware"
+            ]
+          },
+          "amount": {
+            "type": "money",
+            "currency": "USD",
+            "min": 0
+          }
+        }
+      }
+    },
+    "steps": [
+      {
+        "id": "I1",
+        "source": "Add up the amounts of the service lines.",
+        "expr": {
+          "op": "sum",
+          "list": "lines",
+          "field": "amount",
+          "where": {
+            "field": "category",
+            "equals": "service"
+          }
+        }
+      },
+      {
+        "id": "I2",
+        "source": "Count the service lines.",
+        "expr": {
+          "op": "count",
+          "list": "lines",
+          "where": {
+            "field": "category",
+            "equals": "service"
+          }
+        }
+      },
+      {
+        "id": "I3",
+        "source": "Flag the invoice when any line is hardware.",
+        "expr": {
+          "op": "any",
+          "list": "lines",
+          "where": {
+            "field": "category",
+            "equals": "hardware"
+          }
+        }
+      },
+      {
+        "id": "I4",
+        "source": "Cap the combined service amount at $80.00 per invoice.",
+        "expr": {
+          "op": "min",
+          "args": [
+            {
+              "ref": "I1"
+            },
+            {
+              "money": 8000,
+              "currency": "USD"
+            }
+          ]
+        }
+      }
+    ],
+    "outputs": {
+      "payableCents": "I4",
+      "serviceCount": "I2",
+      "hasHardware": "I3"
+    },
+    "precedents": [
+      {
+        "id": "empty-invoice",
+        "facts": {
+          "lines": []
+        },
+        "expected": {
+          "payableCents": 0,
+          "serviceCount": 0,
+          "hasHardware": false
+        },
+        "deciding": {
+          "payableCents": "I4"
+        }
+      }
+    ]
+  },
+  "facts": {
+    "lines": [
+      {
+        "category": "service",
+        "amount": 6000
+      },
+      {
+        "category": "hardware",
+        "amount": 5000
+      },
+      {
+        "category": "service",
+        "amount": 5000
+      }
+    ]
+  },
+  "profile": {
+    "mode": "examples",
+    "cases": [
+      {
+        "id": "mixed-invoice",
+        "facts": {
+          "lines": [
+            {
+              "category": "service",
+              "amount": 6000
+            },
+            {
+              "category": "hardware",
+              "amount": 5000
+            },
+            {
+              "category": "service",
+              "amount": 5000
+            }
+          ]
+        },
+        "expected": {
+          "payableCents": 8000,
+          "serviceCount": 2,
+          "hasHardware": true
+        }
+      },
+      {
+        "id": "empty-invoice",
+        "facts": {
+          "lines": []
+        },
+        "expected": {
+          "payableCents": 0,
+          "serviceCount": 0,
+          "hasHardware": false
+        }
+      },
+      {
+        "id": "single-service",
+        "facts": {
+          "lines": [
+            {
+              "category": "service",
+              "amount": 500
+            }
+          ]
+        },
+        "expected": {
+          "payableCents": 500,
+          "serviceCount": 1,
+          "hasHardware": false
+        }
+      }
+    ]
+  }
+}

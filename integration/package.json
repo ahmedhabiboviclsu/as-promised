@@ -1,0 +1,12 @@
+{
+  "name": "loom-integration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional, opt-in templates for a team adopting As Promised: a local Kiro workflow guard, a read-only pull-request review, and a draft-only policy change workflow",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "setup:dry-run": "node bin/loom-integrate.mjs setup"
+  }
+}

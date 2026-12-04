@@ -1,0 +1,17 @@
+{
+  "name": "loom-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local workspace discovery, decision, explanation, review and approval for finite rule books, with read-only and draft-only MCP servers. Offline.",
+  "engines": { "node": ">=22.12" },
+  "main": "src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "bin": {
+    "loom-workspace": "bin/loom-workspace.mjs",
+    "loom-workspace-mcp": "bin/loom-workspace-mcp.mjs",
+    "loom-workspace-draft-mcp": "bin/loom-workspace-draft-mcp.mjs"
+  },
+  "files": ["bin/", "src/", "catalog/", "test/", "README.md"],
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

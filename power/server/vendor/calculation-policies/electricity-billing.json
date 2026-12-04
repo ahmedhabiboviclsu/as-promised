@@ -1,0 +1,25 @@
+{
+  "format": "loom-typed-1",
+  "name": "electricity-billing",
+  "primaryGoal": "chargeCents",
+  "inputs": {
+    "previousReading": { "type": "quantity", "unit": "kWh", "dimension": "energy", "scale": 1000, "min": 0 },
+    "currentReading": { "type": "quantity", "unit": "kWh", "dimension": "energy", "scale": 1000, "min": 0 }
+  },
+  "steps": [
+    { "id": "Consumption", "source": "Consumption is the current meter reading minus the previous meter reading, in thousandths of a kWh.",
+      "expr": { "op": "sub", "args": [{ "ref": "currentReading" }, { "ref": "previousReading" }] } },
+    { "id": "EnergyCharge", "source": "Charge 18 cents per kWh through 10 kWh, 24 cents per kWh for the next 20 kWh and 31 cents per kWh after that. Round the combined charge once, halves to even.",
+      "expr": { "op": "tierPrice", "arg": { "ref": "Consumption" }, "basis": { "dimension": "energy", "unit": "kWh", "scale": 1000 }, "currency": "USD", "rounding": "halfEven", "tiers": [
+        { "upTo": 10000, "price": 18, "per": 1000 },
+        { "upTo": 30000, "price": 24, "per": 1000 },
+        { "upTo": null, "price": 31, "per": 1000 }
+      ] } }
+  ],
+  "outputs": { "thousandthsKwh": "Consumption", "chargeCents": "EnergyCharge" },
+  "precedents": [
+    { "id": "reading-140250",
+      "facts": { "previousReading": 100000, "currentReading": 140250 },
+      "expected": { "thousandthsKwh": 40250, "chargeCents": 978 } }
+  ]
+}

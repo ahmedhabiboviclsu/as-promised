@@ -1,0 +1,3 @@
+# Signed fixtures and generated catalogs are verified against their exact bytes.
+# Preserve the committed line endings on every platform and in source archives.
+* -text

@@ -1,0 +1,8 @@
+{
+  "schema": "calc-policy/1",
+  "name": "filing-deadline",
+  "facts": { "notice": { "type": "date" } },
+  "clauses": { "window": { "source": "Rules §7: file within 10 calendar days of notice; a closed last day moves to the next working day" } },
+  "calendars": { "office": { "weekend": [6, 7], "source": "Office calendar 2024", "closed": [ { "date": "2024-12-25", "name": "Christmas Day", "source": "Office calendar 2024 holiday list" } ] } },
+  "result": { "op": "roll", "calendar": "office", "dir": "forward", "date": { "cite": "window", "op": "addDays", "date": { "fact": "notice" }, "n": 10 } }
+}

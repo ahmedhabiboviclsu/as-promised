@@ -1,0 +1,283 @@
+{
+  "format": "loom-typed-receipt-1",
+  "verifier": "precedent-loom/typed-review-1",
+  "before": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees, Kuwait",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "رسوم الأرشيف"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026, article 4 (per box, dinars with three decimals)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "current",
+        "valueType": {
+          "type": "money",
+          "currency": "KWD"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "رسوم الأرشيف",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 875,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "رسوم الأرشيف",
+            "from": "2026-07-01",
+            "value": 875,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 875
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees, Kuwait",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "رسوم الأرشيف"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026, article 4 (per box, dinars with three decimals)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "proposed",
+        "valueType": {
+          "type": "money",
+          "currency": "KWD"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "رسوم الأرشيف",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 875,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "رسوم الأرشيف",
+            "from": "2026-07-01",
+            "value": 1003,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 875
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 1003
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "profile": {
+    "mode": "examples",
+    "cases": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 875
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 1003
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "report": {
+    "passed": true,
+    "mode": "examples",
+    "total": 2,
+    "profileCases": 2,
+    "addedPrecedentCases": 0,
+    "changed": 1,
+    "explanationOnly": 1,
+    "unchanged": 0,
+    "changes": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "before": {
+          "rate": 875
+        },
+        "after": {
+          "rate": 875
+        },
+        "beforeDeciding": {
+          "rate": "AppliedRate"
+        },
+        "afterDeciding": {
+          "rate": "AppliedRate"
+        },
+        "changedOutputs": [],
+        "explanationChanged": true,
+        "adjudicated": true
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-08-15"
+        },
+        "before": {
+          "rate": 875
+        },
+        "after": {
+          "rate": 1003
+        },
+        "beforeDeciding": {
+          "rate": "AppliedRate"
+        },
+        "afterDeciding": {
+          "rate": "AppliedRate"
+        },
+        "changedOutputs": [
+          "rate"
+        ],
+        "explanationChanged": true,
+        "adjudicated": true
+      }
+    ],
+    "failures": [],
+    "sourceChanges": [],
+    "resourceChanges": [
+      {
+        "kind": "table",
+        "id": "rates",
+        "before": "current",
+        "after": "proposed",
+        "changedRows": [
+          "new-schedule"
+        ]
+      }
+    ]
+  },
+  "evidenceDigest": "273bbdd299a06a76365a6f464d02865de15124f846a385e63536f6751741d372",
+  "fingerprint": "52f1fe9053b7ba534a382c440ee16b319e5e5a006717b36e0c61d150887c4fe4"
+}

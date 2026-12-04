@@ -1,0 +1,96 @@
+{
+  "sha256": "556432319a46746cf8f71646f7a2c64672f2f3893f3f8a44aea8ab7ffdc593d9",
+  "book": {
+    "name": "kiroween-prizes",
+    "inputs": {
+      "requested": [
+        "overall",
+        "category",
+        "bonus",
+        "student_bonus"
+      ],
+      "holds_main": [
+        false,
+        true
+      ],
+      "all_students": [
+        false,
+        true
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "P1",
+        "source": "A project may receive one overall or category prize if it has not received either.",
+        "when": {
+          "holds_main": false
+        },
+        "then": {
+          "decide": "eligible"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "P2",
+        "source": "A project that already holds an overall or category prize cannot receive another.",
+        "when": {
+          "holds_main": true
+        },
+        "then": {
+          "decide": "ineligible"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "P3",
+        "source": "Bonus prizes may stack with a main prize or other bonuses.",
+        "when": {
+          "requested": "bonus"
+        },
+        "then": {
+          "decide": "eligible"
+        },
+        "overrides": [
+          "P1",
+          "P2"
+        ],
+        "status": "approved"
+      },
+      {
+        "id": "P4",
+        "source": "For the student bonus, every team member must be a student.",
+        "when": {
+          "requested": "student_bonus",
+          "all_students": false
+        },
+        "then": {
+          "decide": "ineligible"
+        },
+        "overrides": [
+          "P1",
+          "P2"
+        ],
+        "status": "approved"
+      },
+      {
+        "id": "P5",
+        "source": "An all-student team can qualify for the student bonus alongside a main prize.",
+        "when": {
+          "requested": "student_bonus",
+          "all_students": true
+        },
+        "then": {
+          "decide": "eligible"
+        },
+        "overrides": [
+          "P1",
+          "P2"
+        ],
+        "status": "approved"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "format": "finite-exhibit/1",
+  "title": "Airline refund: short delay with an on-time protected ticket",
+  "table": {
+    "format": "finite-table/1",
+    "name": "short-delay-refund",
+    "fields": {
+      "delay": {
+        "values": [
+          "on_time",
+          "short",
+          "long"
+        ],
+        "prompt": "How late was the flight?",
+        "reason": "The refund depends on the length of the delay."
+      },
+      "fare": {
+        "values": [
+          "basic",
+          "flexible"
+        ],
+        "prompt": "Which fare was bought?",
+        "reason": "Fare terms can differ."
+      }
+    },
+    "derived": {},
+    "outcomes": [
+      "no_refund",
+      "refund"
+    ],
+    "rows": [
+      {
+        "id": "R1",
+        "when": {},
+        "effect": {
+          "decide": "no_refund"
+        },
+        "source": "Fare terms: a refund is paid only after a long delay.",
+        "overrides": [],
+        "status": "approved",
+        "approvedBy": null,
+        "confirmed": {
+          "footprint": "55aec74f3f70b080beb2d139ea38dd88a3d6f164f72a9c9df77043185761188b",
+          "covers": 4,
+          "by": "exhibit-author (automated stamp, not an owner approval)"
+        }
+      },
+      {
+        "id": "R2",
+        "when": {
+          "delay": "long"
+        },
+        "effect": {
+          "decide": "refund"
+        },
+        "source": "A long delay is refunded on every fare.",
+        "overrides": [
+          {
+            "target": "R1",
+            "approvedBy": null
+          }
+        ],
+        "status": "approved",
+        "approvedBy": null,
+        "confirmed": {
+          "footprint": "0a153609bbd4b7f06bb55aee884864586b6a353440493ca1fc3e484c606796b4",
+          "covers": 2,
+          "by": "exhibit-author (automated stamp, not an owner approval)"
+        }
+      }
+    ],
+    "precedents": [
+      {
+        "id": "long-basic",
+        "facts": {
+          "delay": "long",
+          "fare": "basic"
+        },
+        "expected": "refund",
+        "approvedBy": null
+      }
+    ]
+  },
+  "scenario": {
+    "repair": {
+      "facts": {
+        "delay": "short",
+        "fare": "basic"
+      },
+      "expected": "refund"
+    },
+    "protect": {
+      "facts": {
+        "delay": "on_time",
+        "fare": "basic"
+      },
+      "expected": "no_refund"
+    }
+  }
+}

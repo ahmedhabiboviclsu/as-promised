@@ -1,0 +1,22 @@
+{
+  "schema": "calc-policy/1",
+  "name": "booking-refund",
+  "facts": {
+    "price": { "type": "money", "cur": "USD", "min": 0 },
+    "hoursBooked": { "type": "qty", "unit": "h", "min": 0 },
+    "hoursUnused": { "type": "qty", "unit": "h", "min": 0 },
+    "community": { "type": "bool" }
+  },
+  "clauses": {
+    "community-exception": { "source": "Booking Terms §3.1", "text": "Community bookings are refunded in full when cancelled." },
+    "unused-proration": { "source": "Booking Terms §2.4", "text": "Private bookings are refunded for unused hours, pro rata." }
+  },
+  "result": {
+    "op": "cases",
+    "cases": [ { "cite": "community-exception", "when": { "fact": "community" }, "then": { "fact": "price" } } ],
+    "else": {
+      "cite": "unused-proration", "op": "round", "mode": "half_up",
+      "of": { "op": "mul", "args": [ { "fact": "price" }, { "op": "div", "args": [ { "fact": "hoursUnused" }, { "fact": "hoursBooked" } ] } ] }
+    }
+  }
+}

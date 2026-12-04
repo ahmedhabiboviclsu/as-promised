@@ -1,0 +1,57 @@
+{
+  "format": "precedent-loom:kiroween-resurrection:2026:v1",
+  "snapshot": {
+    "mode": "github",
+    "repository": "example-owner/loopback-demo",
+    "revision": "1a2b3c4d5e6f70819a2b3c4d5e6f708192a3b4c5",
+    "collectedAt": "2026-01-05T10:20:30.000Z",
+    "issues": [
+      "warning: GitHub reports the detected license for the default branch, not for this revision."
+    ],
+    "observations": {
+      "publicRepo": {
+        "status": "found",
+        "detail": "Readable without sign-in; GitHub reports visibility public."
+      },
+      "licenseFile": {
+        "status": "found",
+        "detail": "LICENSE (1070 bytes). Presence only; the license text was not judged."
+      },
+      "githubLicense": {
+        "status": "missing",
+        "detail": "GitHub reports no detected license for the default branch."
+      },
+      "kiroTree": {
+        "status": "found",
+        "detail": "9 committed file(s) under .kiro/. Present: specs, steering, hooks."
+      },
+      "readme": {
+        "status": "found",
+        "detail": "README.md (1450 bytes)."
+      },
+      "ignoreReview": {
+        "status": "found",
+        "detail": "No root .gitignore. Only the root file was reviewed (not nested files, .git/info/exclude or global ignore settings)."
+      }
+    }
+  },
+  "answers": {
+    "app": "http://localhost:3000/",
+    "youtube": "https://youtu.be/dQw4w9WgXcQ",
+    "seconds": 170,
+    "durationSource": "entrant",
+    "kiroEvidence": "Specs, steering and hooks are committed under .kiro/. The video shows them at 0:50.",
+    "notes": "",
+    "confirmations": {
+      "appTest": "yes",
+      "videoPublic": "yes",
+      "videoContent": "yes",
+      "kiroUse": "yes",
+      "material": "yes",
+      "ignored": "yes",
+      "original": "yes",
+      "devpost": "yes"
+    }
+  },
+  "sha256": "2c91bf3b8cbfc3de5b59e4a0f886f2a527e3596a2a355cebf7615f6cfdd0d287"
+}

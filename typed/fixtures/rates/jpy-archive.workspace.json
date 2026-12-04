@@ -1,0 +1,213 @@
+{
+  "title": "Archive storage fees",
+  "before": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "合同, A"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026 article 4 (storage per box in yen)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "current",
+        "valueType": {
+          "type": "money",
+          "currency": "JPY"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "合同, A",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 100,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "合同, A",
+            "from": "2026-07-01",
+            "value": 100,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 100
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "合同, A"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026 article 4 (storage per box in yen)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "proposed",
+        "valueType": {
+          "type": "money",
+          "currency": "JPY"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "合同, A",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 100,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "合同, A",
+            "from": "2026-07-01",
+            "value": 125,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 100
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 125
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "profile": {
+    "mode": "examples",
+    "cases": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 100
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 125
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "facts": {
+    "archiveClass": "合同, A",
+    "bookedOn": "2026-08-15"
+  }
+}

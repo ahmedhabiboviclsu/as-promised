@@ -1,0 +1,20 @@
+{
+  "schema": "loom.policy-change/1",
+  "title": "Opened items are never credited",
+  "rules": [
+    {
+      "id": "R4",
+      "source": "An opened item returned within the window is not refunded.",
+      "when": {
+        "condition": "opened",
+        "window": "within"
+      },
+      "then": {
+        "decide": "no_refund"
+      },
+      "overrides": [
+        "R2"
+      ]
+    }
+  ]
+}

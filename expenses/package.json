@@ -1,0 +1,15 @@
+{
+  "name": "expenses",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disruption-reimbursement desk: pure quote/compare library, CLI and MCP handlers. No dependencies.",
+  "engines": { "node": ">=22" },
+  "bin": {
+    "quote": "bin/quote.mjs",
+    "compare-expenses": "bin/compare-expenses.mjs",
+    "native-quote": "bin/native-quote.mjs",
+    "native-compare-expenses": "bin/native-compare-expenses.mjs"
+  },
+  "scripts": { "test": "node --test --test-concurrency=1 test/*.test.mjs" }
+}

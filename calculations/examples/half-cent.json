@@ -1,0 +1,7 @@
+{
+  "schema": "calc-policy/1",
+  "name": "half-cent",
+  "facts": { "amount": { "type": "money", "cur": "USD" } },
+  "clauses": { "rounding": { "source": "Fees §9: halves round away from zero" } },
+  "result": { "cite": "rounding", "op": "round", "mode": "half_up", "of": { "op": "mul", "args": [ { "fact": "amount" }, 0.5 ] } }
+}

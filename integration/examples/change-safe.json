@@ -1,0 +1,20 @@
+{
+  "schema": "loom.policy-change/1",
+  "title": "Unopened items outside the window earn store credit",
+  "rules": [
+    {
+      "id": "R3",
+      "source": "An unopened item returned outside the window earns store credit.",
+      "when": {
+        "condition": "unopened",
+        "window": "outside"
+      },
+      "then": {
+        "decide": "store_credit"
+      },
+      "overrides": [
+        "R0"
+      ]
+    }
+  ]
+}

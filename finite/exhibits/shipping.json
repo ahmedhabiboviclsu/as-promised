@@ -1,0 +1,123 @@
+{
+  "format": "finite-exhibit/1",
+  "title": "Shipping credit: teach the late local exception",
+  "table": {
+    "format": "finite-table/1",
+    "name": "shipping-credit",
+    "fields": {
+      "service": {
+        "values": [
+          "standard",
+          "priority"
+        ],
+        "prompt": "Which service was used?",
+        "reason": "Priority shipments have their own credit exception.",
+        "source": "S2. A late priority shipment earns a service credit in either zone."
+      },
+      "arrival": {
+        "values": [
+          "on_time",
+          "late"
+        ],
+        "prompt": "Did the shipment arrive on time?",
+        "reason": "Only a late shipment can earn a credit.",
+        "source": "S1. A shipment earns no service credit unless a listed exception applies."
+      },
+      "zone": {
+        "values": [
+          "local",
+          "remote"
+        ],
+        "prompt": "Was the destination local or remote?",
+        "reason": "Some exceptions apply by delivery zone."
+      }
+    },
+    "derived": {},
+    "outcomes": [
+      "no_credit",
+      "service_credit"
+    ],
+    "rows": [
+      {
+        "id": "S1",
+        "when": {},
+        "effect": {
+          "decide": "no_credit"
+        },
+        "source": "A shipment earns no service credit unless a listed exception applies.",
+        "overrides": [],
+        "status": "approved",
+        "approvedBy": null,
+        "confirmed": {
+          "footprint": "c4f67f1d158be1248b1c95c16f18efa5e7694e0576de391ff47d54a30ecee5f7",
+          "covers": 6,
+          "by": "exhibit-author (automated stamp, not an owner approval)"
+        }
+      },
+      {
+        "id": "S2",
+        "when": {
+          "service": "priority",
+          "arrival": "late"
+        },
+        "effect": {
+          "decide": "service_credit"
+        },
+        "source": "A late priority shipment earns a service credit in either zone.",
+        "overrides": [
+          {
+            "target": "S1",
+            "approvedBy": null
+          }
+        ],
+        "status": "approved",
+        "approvedBy": null,
+        "confirmed": {
+          "footprint": "9136318688c574a012ca767abf8c8698196d10f8f543ae982f13ff2fc7c29de8",
+          "covers": 2,
+          "by": "exhibit-author (automated stamp, not an owner approval)"
+        }
+      }
+    ],
+    "precedents": [
+      {
+        "id": "late-priority-remote",
+        "facts": {
+          "service": "priority",
+          "arrival": "late",
+          "zone": "remote"
+        },
+        "expected": "service_credit",
+        "approvedBy": null
+      },
+      {
+        "id": "on-time-standard-local",
+        "facts": {
+          "service": "standard",
+          "arrival": "on_time",
+          "zone": "local"
+        },
+        "expected": "no_credit",
+        "approvedBy": null
+      }
+    ]
+  },
+  "scenario": {
+    "repair": {
+      "facts": {
+        "service": "standard",
+        "arrival": "late",
+        "zone": "local"
+      },
+      "expected": "service_credit"
+    },
+    "protect": {
+      "facts": {
+        "service": "standard",
+        "arrival": "on_time",
+        "zone": "local"
+      },
+      "expected": "no_credit"
+    }
+  }
+}

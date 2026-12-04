@@ -1,0 +1,98 @@
+{
+  "schema": "guided-rulebook/1",
+  "title": "Airline refunds, outside the 24-hour window",
+  "note": "Synthetic fallback. The guided desk uses it only when the real catalog files (catalog/src/released-data.mjs, catalog/rulebooks/airline-refunds.json) or the workspace engine do not exist in the project. Every fact and rule here is invented for this module. The two exception rules are proposals, not approvals.",
+  "book": {
+    "name": "airline-refunds",
+    "inputs": {
+      "fare": ["basic", "standard", "flex", "award"],
+      "disruption": ["on_time", "delay_under_3h", "cancelled"],
+      "usage": ["unused", "partly_used"],
+      "window": ["outside_24h"]
+    },
+    "rules": [
+      {
+        "id": "R1",
+        "status": "approved",
+        "when": { "window": "outside_24h" },
+        "then": { "decide": "no_refund" },
+        "source": "Outside the 24-hour window a ticket is not refundable unless a rule below says otherwise."
+      },
+      {
+        "id": "R2",
+        "status": "approved",
+        "when": { "disruption": "cancelled", "usage": "unused" },
+        "then": { "decide": "full_refund" },
+        "overrides": ["R1"],
+        "source": "A cancelled flight with an unused ticket is refunded in full."
+      },
+      {
+        "id": "R3",
+        "status": "approved",
+        "when": { "disruption": "cancelled", "usage": "partly_used" },
+        "then": { "decide": "unused_part_refunded" },
+        "overrides": ["R1"],
+        "source": "A cancelled flight with a partly used ticket refunds the unused part only."
+      },
+      {
+        "id": "R4",
+        "status": "approved",
+        "when": { "fare": "award", "disruption": "on_time", "usage": "unused" },
+        "then": { "decide": "points_returned" },
+        "overrides": ["R1"],
+        "source": "An unused award ticket on an on-time flight has its points returned."
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "LA-204",
+      "label": "Basic fare, flight cancelled, ticket unused",
+      "facts": { "fare": "basic", "disruption": "cancelled", "usage": "unused", "window": "outside_24h" },
+      "expected": "full_refund"
+    },
+    {
+      "id": "LA-317",
+      "label": "Basic fare, flight on time, ticket unused",
+      "facts": { "fare": "basic", "disruption": "on_time", "usage": "unused", "window": "outside_24h" },
+      "expected": "no_refund"
+    },
+    {
+      "id": "LA-482",
+      "label": "Standard fare, delayed under 3 hours, ticket unused",
+      "facts": { "fare": "standard", "disruption": "delay_under_3h", "usage": "unused", "window": "outside_24h" },
+      "expected": "full_refund"
+    },
+    {
+      "id": "LA-516",
+      "label": "Award ticket, flight on time, ticket unused",
+      "facts": { "fare": "award", "disruption": "on_time", "usage": "unused", "window": "outside_24h" },
+      "expected": "points_returned"
+    },
+    {
+      "id": "LA-629",
+      "label": "Flex fare, flight cancelled, ticket partly used",
+      "facts": { "fare": "flex", "disruption": "cancelled", "usage": "partly_used", "window": "outside_24h" },
+      "expected": "unused_part_refunded"
+    }
+  ],
+  "target": "LA-482",
+  "exceptions": {
+    "broad": {
+      "id": "R5",
+      "status": "approved",
+      "when": { "usage": "unused" },
+      "then": { "decide": "full_refund" },
+      "overrides": ["R1"],
+      "source": "Unused tickets are refunded in full."
+    },
+    "scoped": {
+      "id": "R5",
+      "status": "approved",
+      "when": { "fare": "standard", "disruption": "delay_under_3h", "usage": "unused" },
+      "then": { "decide": "full_refund" },
+      "overrides": ["R1"],
+      "source": "A standard fare delayed under 3 hours, with an unused ticket outside the 24-hour window, is refunded in full."
+    }
+  }
+}

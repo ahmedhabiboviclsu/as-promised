@@ -1,0 +1,237 @@
+{
+  "format": "local-review-observations/1",
+  "day": "2026-12-03",
+  "evidence": "Selected electronic observations from the external test runner and Kiro CLI. These are recorded measurements, not signatures or human approvals.",
+  "platform": {
+    "node": "v24.15.0",
+    "cpu": "AMD Ryzen 5 3600 6-Core Processor              ",
+    "platform": "win32"
+  },
+  "tests": [
+    "pass     root (promise checker): 55/55 tests in 7 file(s)",
+    "pass     finite: 49/49 tests in 5 file(s)",
+    "pass     calculations: 41/41 tests in 2 file(s)",
+    "pass     interchange: 46/46 tests in 7 file(s)",
+    "pass     integration: 41/41 tests in 5 file(s)",
+    "pass     web: 110/110 tests in 13 file(s)",
+    "pass     power: 47/47 tests in 2 file(s)",
+    "389 tests in 7 of 7 required suite(s). OK"
+  ],
+  "hook": [
+    {
+      "utc": "2026-12-03T15:20:53.522Z",
+      "trigger": "PostFileSave",
+      "result": "pass",
+      "exit": 0,
+      "sha256": "245b9c97780f7bbddcfd74957ce1ad8b211477af4894ef1872cae6bc22d8746f"
+    },
+    {
+      "utc": "2026-12-03T15:20:58.668Z",
+      "trigger": "PostFileSave",
+      "result": "fail",
+      "exit": 1,
+      "sha256": "6516f773015df810d3c8a3407f58fb6bcae89a50824af77d3baa73e7720a354c",
+      "diagnostic": "AssertionError [ERR_ASSERTION]: repair {\"service\":\"standard\",\"arrival\":\"late\",\"zone\":\"local\"} expected service_credit, got no_credit (reversed) from HarmlessRename: Late local shipments earn a credit. The existing priority exception still applies in both zones."
+    },
+    {
+      "utc": "2026-12-03T15:21:06.171Z",
+      "trigger": "PostFileSave",
+      "result": "pass",
+      "exit": 0,
+      "sha256": "778e8f8257633db643a4a1858a40dd9f31c3a8705781ccc56176edd973ec031a"
+    }
+  ],
+  "power": {
+    "version": "0.2.0",
+    "previousTools": [
+      "@loom-rebuild-review/loom/check_disputed_promise",
+      "@loom-rebuild-review/loom/check_team_edits"
+    ],
+    "currentTools": [
+      "@loom-rebuild-review/loom/list_policies",
+      "@loom-rebuild-review/loom/check_disputed_promise",
+      "@loom-rebuild-review/loom/evaluate_calculation",
+      "@loom-rebuild-review/loom/evaluate_calculation"
+    ],
+    "observedAmountsUSD": [
+      "20.00",
+      "30.00"
+    ],
+    "deciding": [
+      "unused-proration",
+      "community-exception"
+    ],
+    "guardDiagnostic": [
+      "loom guard blocked this edit.",
+      "block policy.json [protected_expectation] G2: A file that holds approved expected outcomes is protected; only the policy owner changes it."
+    ],
+    "teamSettingBefore": "09:00",
+    "teamSettingAfter": "09:30",
+    "protectedExpectedAfter": "service_credit",
+    "localMcpBench": {
+      "firstMs": 98.95089999999993,
+      "firstSamples": 7,
+      "repeatedMs": 0.5291500000000724,
+      "repeatedSamples": 280,
+      "includes": "Stdio transport and result checks; cold includes startup, initialize and tool listing."
+    }
+  },
+  "pairedChecker": {
+    "method": "Cold ms from process spawn to complete checked JSON. Warm microseconds per four-promise audit over two alternating prepared policies, reused review inputs, 1,000 calls per fresh worker. Ten paired rounds.",
+    "snapshots": {
+      "baseline": "de22499dbb3cca4679fbf49bf08f3c21be39c7d8a7fa567f45230adf5858c1a8",
+      "candidate": "4c9af606e9a63308db99ed91965fd894fafe7d2473171164e790ecded720a5c0"
+    },
+    "coldMs": {
+      "before": 51.255649999999946,
+      "after": 50.982099999999946,
+      "medianPairedSaving": 0.43885000000011587,
+      "fasterPairs": 5,
+      "pairs": 10
+    },
+    "warmMicroseconds": {
+      "before": 24.546850000000006,
+      "after": 8.461399999999998,
+      "medianPairedSaving": 16.20945,
+      "fasterPairs": 10,
+      "pairs": 10
+    },
+    "pairs": [
+      {
+        "workload": "reversed",
+        "before": {
+          "coldMs": 51.39850000000001,
+          "warmUs": 29.724200000000003
+        },
+        "after": {
+          "coldMs": 49.98869999999988,
+          "warmUs": 7.9208
+        }
+      },
+      {
+        "workload": "renamed",
+        "after": {
+          "coldMs": 57.02279999999996,
+          "warmUs": 9.153100000000002
+        },
+        "before": {
+          "coldMs": 64.88889999999992,
+          "warmUs": 26.6237
+        }
+      },
+      {
+        "workload": "reversed",
+        "after": {
+          "coldMs": 57.9708999999998,
+          "warmUs": 8.559299999999993
+        },
+        "before": {
+          "coldMs": 73.63310000000001,
+          "warmUs": 24.455600000000008
+        }
+      },
+      {
+        "workload": "renamed",
+        "before": {
+          "coldMs": 51.11279999999988,
+          "warmUs": 24.6381
+        },
+        "after": {
+          "coldMs": 52.94710000000032,
+          "warmUs": 8.363500000000002
+        }
+      },
+      {
+        "workload": "reversed",
+        "before": {
+          "coldMs": 50.114500000000135,
+          "warmUs": 21.8303
+        },
+        "after": {
+          "coldMs": 50.646600000000035,
+          "warmUs": 10.771199999999993
+        }
+      },
+      {
+        "workload": "renamed",
+        "after": {
+          "coldMs": 50.66899999999987,
+          "warmUs": 7.9569000000000045
+        },
+        "before": {
+          "coldMs": 52.25649999999996,
+          "warmUs": 24.7885
+        }
+      },
+      {
+        "workload": "reversed",
+        "after": {
+          "coldMs": 57.5299,
+          "warmUs": 9.717500000000001
+        },
+        "before": {
+          "coldMs": 48.9376000000002,
+          "warmUs": 25.948699999999995
+        }
+      },
+      {
+        "workload": "renamed",
+        "before": {
+          "coldMs": 50.117499999999836,
+          "warmUs": 24.344499999999996
+        },
+        "after": {
+          "coldMs": 51.29520000000002,
+          "warmUs": 8.327200000000005
+        }
+      },
+      {
+        "workload": "reversed",
+        "before": {
+          "coldMs": 48.94439999999986,
+          "warmUs": 24.2554
+        },
+        "after": {
+          "coldMs": 50.185599999999795,
+          "warmUs": 8.067699999999995
+        }
+      },
+      {
+        "workload": "renamed",
+        "after": {
+          "coldMs": 49.79910000000018,
+          "warmUs": 8.633400000000002
+        },
+        "before": {
+          "coldMs": 51.822200000000066,
+          "warmUs": 24.398100000000007
+        }
+      }
+    ]
+  },
+  "checks": {
+    "unseenCasesPerInterface": 20,
+    "interfaces": [
+      "CLI",
+      "library"
+    ],
+    "matrix": {
+      "total": 25,
+      "allowed": 15
+    },
+    "browserWidths": [
+      390,
+      1280
+    ],
+    "freshOfflineCalculatorUSD": "10.00",
+    "packageInstall": "offline tarball into an empty directory, starter generated and run",
+    "githubPinnedRead": "octocat/Hello-World at 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "githubWorkflow": "template only; no hosted workflow run"
+  },
+  "demo": {
+    "seconds": 101.04,
+    "chapters": 7,
+    "captions": 27,
+    "published": false
+  }
+}

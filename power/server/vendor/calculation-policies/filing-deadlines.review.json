@@ -1,0 +1,169 @@
+{
+  "format": "loom-typed-example-review-1",
+  "example": "calendar",
+  "title": "Filing deadlines: north office adds a 25 December holiday",
+  "description": "Each office answers a filing two working days later on its own calendar. Both start on calendar 2026-A (Saturday and Sunday closed). Only the north office moves to 2026-B, which adds 25 December 2026 as a holiday. The south filing of 23 December stays due on 25 December and is protected.",
+  "before": {
+    "file": "calculation-policies/filing-deadlines.json",
+    "fingerprint": "f24e9451881582c6acce8e3834638f5aa08ef97e206f0be89972c75373c0375e"
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "filing-deadlines",
+    "primaryGoal": "dueOn",
+    "inputs": {
+      "office": {
+        "type": "enum",
+        "values": [
+          "north",
+          "south"
+        ]
+      },
+      "filed": {
+        "type": "date",
+        "min": "2026-12-22",
+        "max": "2026-12-25"
+      }
+    },
+    "calendars": {
+      "north": {
+        "version": "2026-B",
+        "source": "North office working calendar 2026-B: Saturday and Sunday are closed, and 25 December 2026 is a holiday.",
+        "weekend": [
+          6,
+          7
+        ],
+        "holidays": [
+          "2026-12-25"
+        ]
+      },
+      "south": {
+        "version": "2026-A",
+        "source": "South office working calendar 2026-A: Saturday and Sunday are closed.",
+        "weekend": [
+          6,
+          7
+        ],
+        "holidays": []
+      }
+    },
+    "steps": [
+      {
+        "id": "NorthDue",
+        "source": "The north office answers a filing two working days later on the north calendar.",
+        "expr": {
+          "op": "addWorkingDays",
+          "calendar": "north",
+          "args": [
+            {
+              "ref": "filed"
+            },
+            2
+          ]
+        }
+      },
+      {
+        "id": "SouthDue",
+        "source": "The south office answers a filing two working days later on the south calendar.",
+        "expr": {
+          "op": "addWorkingDays",
+          "calendar": "south",
+          "args": [
+            {
+              "ref": "filed"
+            },
+            2
+          ]
+        }
+      },
+      {
+        "id": "Deadline",
+        "source": "The deadline is the due date of the office that received the filing.",
+        "expr": {
+          "op": "choose",
+          "branches": [
+            {
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "office"
+                  },
+                  "north"
+                ]
+              },
+              "clause": "NorthDue"
+            }
+          ],
+          "fallback": "SouthDue"
+        }
+      }
+    ],
+    "outputs": {
+      "dueOn": "Deadline"
+    },
+    "precedents": [
+      {
+        "id": "south-dec-23",
+        "facts": {
+          "office": "south",
+          "filed": "2026-12-23"
+        },
+        "expected": {
+          "dueOn": "2026-12-25"
+        },
+        "deciding": {
+          "dueOn": "SouthDue"
+        }
+      }
+    ]
+  },
+  "facts": {
+    "office": "north",
+    "filed": "2026-12-23"
+  },
+  "profile": {
+    "mode": "exhaustive",
+    "cases": [
+      {
+        "id": "north-dec-23",
+        "facts": {
+          "office": "north",
+          "filed": "2026-12-23"
+        },
+        "expected": {
+          "dueOn": "2026-12-28"
+        },
+        "deciding": {
+          "dueOn": "NorthDue"
+        }
+      },
+      {
+        "id": "north-dec-24",
+        "facts": {
+          "office": "north",
+          "filed": "2026-12-24"
+        },
+        "expected": {
+          "dueOn": "2026-12-29"
+        },
+        "deciding": {
+          "dueOn": "NorthDue"
+        }
+      },
+      {
+        "id": "south-dec-23",
+        "facts": {
+          "office": "south",
+          "filed": "2026-12-23"
+        },
+        "expected": {
+          "dueOn": "2026-12-25"
+        },
+        "deciding": {
+          "dueOn": "SouthDue"
+        }
+      }
+    ]
+  }
+}

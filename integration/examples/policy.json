@@ -1,0 +1,85 @@
+{
+  "book": {
+    "name": "returns-desk",
+    "inputs": {
+      "condition": [
+        "unopened",
+        "opened"
+      ],
+      "window": [
+        "within",
+        "outside"
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "R0",
+        "source": "A returned item is not refunded unless a listed exception applies.",
+        "when": {},
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "R1",
+        "source": "An unopened item returned within the window is refunded.",
+        "when": {
+          "condition": "unopened",
+          "window": "within"
+        },
+        "then": {
+          "decide": "refund"
+        },
+        "overrides": [
+          "R0"
+        ],
+        "status": "approved"
+      },
+      {
+        "id": "R2",
+        "source": "An opened item returned within the window earns store credit.",
+        "when": {
+          "condition": "opened",
+          "window": "within"
+        },
+        "then": {
+          "decide": "store_credit"
+        },
+        "overrides": [
+          "R0"
+        ],
+        "status": "approved"
+      }
+    ],
+    "precedents": [
+      {
+        "id": "unopened-within",
+        "facts": {
+          "condition": "unopened",
+          "window": "within"
+        },
+        "expected": "refund"
+      },
+      {
+        "id": "opened-within",
+        "facts": {
+          "condition": "opened",
+          "window": "within"
+        },
+        "expected": "store_credit"
+      },
+      {
+        "id": "opened-outside",
+        "facts": {
+          "condition": "opened",
+          "window": "outside"
+        },
+        "expected": "no_refund"
+      }
+    ]
+  },
+  "source": "# returns-desk\n\nR0. A returned item is not refunded unless a listed exception applies.\n\nR1. An unopened item returned within the window is refunded.\n\nR2. An opened item returned within the window earns store credit.\n"
+}

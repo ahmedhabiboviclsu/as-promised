@@ -1,0 +1,48 @@
+{
+  "sha256": "ce3a9ee2168939a39f2c82f220fa935f6f756fffbba7ca295fe5a3e713c83feb",
+  "book": {
+    "name": "kiro-workspace-demo",
+    "inputs": {
+      "target": [
+        "documentation",
+        "workspace_settings"
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "K1",
+        "source": "The fictional project currently denies documentation edits.",
+        "when": {
+          "target": "documentation"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "K2",
+        "source": "Keep Kiro workspace settings protected from agent writes.",
+        "when": {
+          "target": "workspace_settings"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": [],
+        "status": "approved"
+      }
+    ],
+    "precedents": [
+      {
+        "id": "preserve",
+        "facts": {
+          "target": "workspace_settings"
+        },
+        "expected": "deny"
+      }
+    ]
+  }
+}

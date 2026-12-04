@@ -1,0 +1,19 @@
+{
+  "format": "loom-typed-1",
+  "name": "booking",
+  "inputs": {
+    "start": { "type": "date" },
+    "end": { "type": "date" },
+    "tier": { "type": "enum", "values": ["basic", "plus"] }
+  },
+  "calendars": { "office": { "weekend": ["sat", "sun"], "holidays": ["2024-03-29", "2024-04-01"] } },
+  "steps": [
+    { "id": "nights", "source": "Calendar nights", "expr": { "op": "daysBetween", "from": { "ref": "start" }, "to": { "ref": "end" } } },
+    { "id": "workdays", "source": "Working days in stay", "expr": { "op": "workingDaysBetween", "calendar": "office", "from": { "ref": "start" }, "to": { "ref": "end" } } },
+    { "id": "confirm", "source": "Confirmation in 2 working days", "expr": { "op": "addWorkingDays", "calendar": "office", "date": { "ref": "start" }, "days": 2 } },
+    { "id": "startsWorking", "source": "Start day is a working day", "expr": { "op": "isWorkingDay", "calendar": "office", "date": { "ref": "start" } } },
+    { "id": "grace", "source": "Plus gets 3 days grace", "expr": { "op": "choose", "cases": [{ "when": { "op": "eq", "args": [{ "ref": "tier" }, "plus"] }, "clause": "B-PLUS", "then": 3 }], "fallback": { "clause": "B-BASIC", "then": 0 } } },
+    { "id": "cancelBy", "source": "Cancel before start minus grace", "expr": { "op": "addDays", "date": { "ref": "start" }, "days": { "op": "sub", "args": [0, { "ref": "grace" }] } } }
+  ],
+  "outputs": { "nights": "nights", "workdays": "workdays", "confirm": "confirm", "startsWorking": "startsWorking", "cancelBy": "cancelBy" }
+}

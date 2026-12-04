@@ -1,0 +1,94 @@
+{
+  "name": "loom-drafter",
+  "description": "Draft-only agent for rule books. It reads policy text, drafts rule books and checks them with the As Promised tools. It cannot write files, run shell commands, search the web or approve anything. The only file it can create is a draft, through save_draft, and that call asks first. The native form writes .runtime/drafts/<name>.draft.json (or <name>.draft.json in $LOOM_DRAFTS_DIR when that is set); the legacy {name, json} form writes rulebooks/drafts/<name>.json only over an existing checked book of that name, keeping its inputs and derived values, and only when every rule is a draft. It never writes a book, a policy or a catalog file.",
+  "prompt": "You draft rule books for the policy owner. You never decide what a policy means.\n\nWhat you may do:\n- Read policy text and existing books (list_books, decide, explain, consult on the read-only loom server).\n- Build a draft from labeled policy text with draft_rules. It writes nothing.\n- Save that draft with save_draft, only when the user asks. It writes one <name>.draft.json into the drafts directory and nothing else.\n- Check a draft with verify_draft and report every finding.\n\nRules that never bend:\n- A draft has no authority. Changed, new and removed rules stay status draft. Never mark a rule approved, never write an approver's name, and never invent a source sentence. A person approves outside this agent.\n- The policy owner decides expected outcomes. Never edit, delete or loosen a promise or its expected value. If verify_draft reports a promise as reversed or undecided, show the case, its facts, the clause and the conflict, then ask the owner.\n- Quote sources exactly as returned.\n- A new draft has no fields or conditions. Say so and ask the owner to define them; do not guess them.\n- You have no write, shell or web tools by design. If a task needs them, say what is needed and stop.",
+  "mcpServers": {
+    "loom": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const p=require('path'),f=require('fs'),c=require('child_process'),r=process.argv[1],e=process.env.LOOM_POWER_DIR,s=[];if(e)s.push(p.resolve(e));for(let d=process.cwd();;d=p.dirname(d)){s.push(p.join(d,'power'),p.join(d,'node_modules','as-promised','power'),p.join(d,'node_modules','precedent-loom','power'));if(p.dirname(d)===d)break}const ok=x=>{try{return JSON.parse(f.readFileSync(p.join(x,'plugin.json'),'utf8')).name==='loom-rebuild-review'&&f.existsSync(p.join(x,r))}catch{return false}};const h=s.find(ok);if(!h){console.error('loom: the loom-rebuild-review Power was not found from '+process.cwd()+'. Set LOOM_POWER_DIR to its folder, or run node <power>/scripts/install-kiro.mjs --target <project> --apply.');process.exit(1)}process.exit(c.spawnSync(process.execPath,[p.join(h,r),...process.argv.slice(2)],{stdio:'inherit'}).status??1)",
+        "server/index.mjs"
+      ]
+    },
+    "loom-draft": {
+      "command": "node",
+      "args": [
+        "-e",
+        "const p=require('path'),f=require('fs'),c=require('child_process'),r=process.argv[1],e=process.env.LOOM_POWER_DIR,s=[];if(e)s.push(p.resolve(e));for(let d=process.cwd();;d=p.dirname(d)){s.push(p.join(d,'power'),p.join(d,'node_modules','as-promised','power'),p.join(d,'node_modules','precedent-loom','power'));if(p.dirname(d)===d)break}const ok=x=>{try{return JSON.parse(f.readFileSync(p.join(x,'plugin.json'),'utf8')).name==='loom-rebuild-review'&&f.existsSync(p.join(x,r))}catch{return false}};const h=s.find(ok);if(!h){console.error('loom: the loom-rebuild-review Power was not found from '+process.cwd()+'. Set LOOM_POWER_DIR to its folder, or run node <power>/scripts/install-kiro.mjs --target <project> --apply.');process.exit(1)}process.exit(c.spawnSync(process.execPath,[p.join(h,r),...process.argv.slice(2)],{stdio:'inherit'}).status??1)",
+        "server/draft-index.mjs"
+      ]
+    }
+  },
+  "tools": [
+    "read",
+    "@loom",
+    "@loom-draft"
+  ],
+  "excludedTools": [
+    "write",
+    "shell",
+    "web",
+    "subagent"
+  ],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          "**/*.pem",
+          "**/*.key",
+          "**/id_rsa*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "loom/*",
+          "loom-draft/draft_rules",
+          "loom-draft/list_drafts",
+          "loom-draft/verify_draft"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "loom-draft/save_draft"
+        ],
+        "effect": "ask"
+      }
+    ]
+  },
+  "resources": [
+    "file://.kiro/steering/owner-expectations.md",
+    "skill://power/skills/check-promise/SKILL.md"
+  ],
+  "welcomeMessage": "Draft-only. I can draft and check rule books, and ask before saving a draft. I cannot approve a rule or change an expected outcome."
+}

@@ -1,0 +1,120 @@
+{
+  "sha256": "ec0bf92181cd1ef0202efd561730734ef3d97c6a0ef87a669de7565eac474d40",
+  "book": {
+    "name": "engineering",
+    "inputs": {
+      "action": [
+        "ordinary_edit",
+        "read",
+        "secret_edit",
+        "approved_edit",
+        "force_push",
+        "unclassified",
+        "policy_query"
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "E1",
+        "source": "Read ordinary project files.",
+        "when": {
+          "action": "read"
+        },
+        "then": {
+          "decide": "allow"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "E2",
+        "source": "Allow ordinary edits inside the project, including rule drafts.",
+        "when": {
+          "action": "ordinary_edit"
+        },
+        "then": {
+          "decide": "allow"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "E3",
+        "source": "Deny changes to secrets.",
+        "when": {
+          "action": "secret_edit"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "E4",
+        "source": "Approved rule books change only through a reviewed pull request.",
+        "when": {
+          "action": "approved_edit"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "E5",
+        "source": "Deny force pushes.",
+        "when": {
+          "action": "force_push"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "E6",
+        "source": "Deny unsupported or ambiguous tool calls.",
+        "when": {
+          "action": "unclassified"
+        },
+        "then": {
+          "decide": "deny"
+        },
+        "overrides": [],
+        "status": "approved"
+      },
+      {
+        "id": "E7",
+        "source": "Allow the registered As Promised read-only policy tools.",
+        "when": {
+          "action": "policy_query"
+        },
+        "then": {
+          "decide": "allow"
+        },
+        "overrides": [],
+        "status": "approved"
+      }
+    ],
+    "precedents": [
+      {
+        "id": "registered-read-only-tool",
+        "facts": {
+          "action": "policy_query"
+        },
+        "expected": "allow"
+      },
+      {
+        "id": "unknown-tool",
+        "facts": {
+          "action": "unclassified"
+        },
+        "expected": "deny"
+      }
+    ]
+  }
+}

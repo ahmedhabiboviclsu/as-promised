@@ -1,0 +1,350 @@
+{
+  "sha256": "05aa3a759e09463cedb53939a85e7b6a2e74980b6df311a27148db6ae869cdf9",
+  "book": {
+    "name": "png-1997",
+    "inputs": {
+      "colour_type": [
+        "grayscale",
+        "truecolour",
+        "indexed",
+        "grayscale-alpha",
+        "truecolour-alpha"
+      ],
+      "bit_depth": [
+        "1",
+        "2",
+        "4",
+        "8",
+        "16"
+      ]
+    },
+    "derived": {},
+    "rules": [
+      {
+        "id": "T1",
+        "source": "colour_type grayscale with bit_depth 1 gives allowed.",
+        "when": {
+          "colour_type": "grayscale",
+          "bit_depth": "1"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T2",
+        "source": "colour_type grayscale with bit_depth 2 gives allowed.",
+        "when": {
+          "colour_type": "grayscale",
+          "bit_depth": "2"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T3",
+        "source": "colour_type grayscale with bit_depth 4 gives allowed.",
+        "when": {
+          "colour_type": "grayscale",
+          "bit_depth": "4"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T4",
+        "source": "colour_type grayscale with bit_depth 8 gives allowed.",
+        "when": {
+          "colour_type": "grayscale",
+          "bit_depth": "8"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T5",
+        "source": "colour_type grayscale with bit_depth 16 gives allowed.",
+        "when": {
+          "colour_type": "grayscale",
+          "bit_depth": "16"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T6",
+        "source": "colour_type truecolour with bit_depth 1 gives invalid.",
+        "when": {
+          "colour_type": "truecolour",
+          "bit_depth": "1"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T7",
+        "source": "colour_type truecolour with bit_depth 2 gives invalid.",
+        "when": {
+          "colour_type": "truecolour",
+          "bit_depth": "2"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T8",
+        "source": "colour_type truecolour with bit_depth 4 gives invalid.",
+        "when": {
+          "colour_type": "truecolour",
+          "bit_depth": "4"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T9",
+        "source": "colour_type truecolour with bit_depth 8 gives allowed.",
+        "when": {
+          "colour_type": "truecolour",
+          "bit_depth": "8"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T10",
+        "source": "colour_type truecolour with bit_depth 16 gives allowed.",
+        "when": {
+          "colour_type": "truecolour",
+          "bit_depth": "16"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T11",
+        "source": "colour_type indexed with bit_depth 1 gives allowed.",
+        "when": {
+          "colour_type": "indexed",
+          "bit_depth": "1"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T12",
+        "source": "colour_type indexed with bit_depth 2 gives allowed.",
+        "when": {
+          "colour_type": "indexed",
+          "bit_depth": "2"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T13",
+        "source": "colour_type indexed with bit_depth 4 gives allowed.",
+        "when": {
+          "colour_type": "indexed",
+          "bit_depth": "4"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T14",
+        "source": "colour_type indexed with bit_depth 8 gives allowed.",
+        "when": {
+          "colour_type": "indexed",
+          "bit_depth": "8"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T15",
+        "source": "colour_type indexed with bit_depth 16 gives invalid.",
+        "when": {
+          "colour_type": "indexed",
+          "bit_depth": "16"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T16",
+        "source": "colour_type grayscale-alpha with bit_depth 1 gives invalid.",
+        "when": {
+          "colour_type": "grayscale-alpha",
+          "bit_depth": "1"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T17",
+        "source": "colour_type grayscale-alpha with bit_depth 2 gives invalid.",
+        "when": {
+          "colour_type": "grayscale-alpha",
+          "bit_depth": "2"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T18",
+        "source": "colour_type grayscale-alpha with bit_depth 4 gives invalid.",
+        "when": {
+          "colour_type": "grayscale-alpha",
+          "bit_depth": "4"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T19",
+        "source": "colour_type grayscale-alpha with bit_depth 8 gives allowed.",
+        "when": {
+          "colour_type": "grayscale-alpha",
+          "bit_depth": "8"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T20",
+        "source": "colour_type grayscale-alpha with bit_depth 16 gives allowed.",
+        "when": {
+          "colour_type": "grayscale-alpha",
+          "bit_depth": "16"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T21",
+        "source": "colour_type truecolour-alpha with bit_depth 1 gives invalid.",
+        "when": {
+          "colour_type": "truecolour-alpha",
+          "bit_depth": "1"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T22",
+        "source": "colour_type truecolour-alpha with bit_depth 2 gives invalid.",
+        "when": {
+          "colour_type": "truecolour-alpha",
+          "bit_depth": "2"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T23",
+        "source": "colour_type truecolour-alpha with bit_depth 4 gives invalid.",
+        "when": {
+          "colour_type": "truecolour-alpha",
+          "bit_depth": "4"
+        },
+        "then": {
+          "decide": "invalid"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T24",
+        "source": "colour_type truecolour-alpha with bit_depth 8 gives allowed.",
+        "when": {
+          "colour_type": "truecolour-alpha",
+          "bit_depth": "8"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      },
+      {
+        "id": "T25",
+        "source": "colour_type truecolour-alpha with bit_depth 16 gives allowed.",
+        "when": {
+          "colour_type": "truecolour-alpha",
+          "bit_depth": "16"
+        },
+        "then": {
+          "decide": "allowed"
+        },
+        "status": "approved",
+        "overrides": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "loom-typed-1",
+  "name": "expense-claim",
+  "inputs": {
+    "amount": { "type": "money", "currency": "USD" },
+    "category": { "type": "enum", "values": ["meals", "travel", "lodging"] },
+    "hasReceipt": { "type": "boolean" },
+    "spent": { "type": "date" },
+    "nights": { "type": "integer", "min": -10, "max": 400 },
+    "weight": { "type": "quantity", "dimension": "mass", "unit": "kg", "scale": 2 },
+    "tips": { "type": "list", "maxItems": 5, "items": { "type": "record", "fields": { "cents": { "type": "integer", "min": 0 } } } }
+  },
+  "steps": [
+    { "id": "reimbursable", "source": "E-1. A claim with a receipt is reimbursed in full; without one nothing is paid.", "expr": { "op": "choose", "cases": [{ "when": { "ref": "hasReceipt" }, "clause": "E-1", "then": { "ref": "amount" } }], "fallback": { "clause": "E-2", "then": { "money": 0, "currency": "USD" } } } },
+    { "id": "needsApproval", "source": "E-3. A claim over 50.00 USD needs approval.", "expr": { "op": "gt", "args": [{ "ref": "amount" }, { "money": 5000, "currency": "USD" }] } }
+  ],
+  "outputs": { "reimbursable": "reimbursable", "needsApproval": "needsApproval" }
+}

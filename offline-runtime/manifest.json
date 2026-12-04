@@ -1,0 +1,91 @@
+{
+  "format": "loom-offline-runtime-manifest-1",
+  "command": "node offline-runtime/build.mjs",
+  "builder": {
+    "path": "offline-runtime/build.mjs",
+    "sha256": "220aa98bc2fc34afd33a5d50c19bfbc207915af36fd228f8f31fd213d5a06702"
+  },
+  "bun": "1.4.4",
+  "targets": [
+    {
+      "id": "worksheet",
+      "entry": "offline-runtime/worksheet.entry.mjs",
+      "output": "typed/generated/worksheet-runtime.js",
+      "outputBytes": 115362,
+      "outputSha256": "9f31827cec8e3b4f02daeaa658c1ec106d099bde55d8746f6d985bbba67c8093",
+      "modules": 24,
+      "escaped": 0,
+      "inputs": {
+        "offline-runtime/worksheet.entry.mjs": "5e2ba169ad1374462fc44dab9c1d2fd84e438e0e992e057873b854805c42001b",
+        "typed/dates.mjs": "51635f1228b0e4ca35aa3121206909b2700ddc9efc8431f120ef8c76b23a28b6",
+        "typed/errors.mjs": "ff9f5f44d95ef5df6f1812a2f5ade6a99253a950e73686eca9da6263b7550bc3",
+        "typed/numeric.mjs": "62364e59881b86b5557077d1701881ff3c895c5873c198c56bc62108ab095ad7",
+        "typed/public-author-browser.mjs": "bcd29b4c1db337ce1014d4143a2d4e37d08a34491556e83c58b541ddb6c39fd4",
+        "typed/public-author-core.mjs": "006ee4487d7c050fbcc38510d65f9a1d7bdd1997adfe37db8136470acb16c7d5",
+        "typed/public-author-rates.mjs": "61446d9ee9af79a483cb7ba0c93cdaf74fc1f6d013abefa0cf408688db71b8a1",
+        "typed/public-author-templates.mjs": "df3f6109b9fc64ac9c1d6561c41307415ce56e3142dcf5f2cecf24898217f3e4",
+        "typed/public-author.mjs": "b1bebf8131bda63191b5757873b922b2bc4ceaaa8fb2b5d1ea2d82d031763678",
+        "typed/public-compile.mjs": "e103365d703d5260c8a2f9aaf7aa0c42cd3cdf50da4b4bba8e210fdc0cbc99f6",
+        "typed/public-domain.mjs": "f8528e6c66580949a4147e0f8f70531b721bf8f5e313e30ddba9983b58fae30f",
+        "typed/public-explore-core.mjs": "53212729f12203bbc421c3f500a5e7d621e2d151c20ab7832e17d0437af04090",
+        "typed/public-review-diff.mjs": "81f4608935c3f40032cf2f01be870a35debf25b37ade0ce8c45d8d812ba1fb10",
+        "typed/public-review-domain.mjs": "0a8eeb3eeb033f1b3c8e78dfefb95d3cf517dc6d9020db4ccc0bf1d75ee5b402",
+        "typed/public-review-engine.mjs": "7112524e91b0057e3b6cdef18c8b762c748e73fc9ec1fdc0f5ef7b05c73decae",
+        "typed/public-review-hash.mjs": "9ad70152679b3ff925a46b28340929385b021d6d430375d03b704b2cd5cf2c9f",
+        "typed/public-review-model.mjs": "ccbeab5b4e38aceed52628f5bc8b675dc38ddd9f411b62dfd9c23bf1c9bbcf12",
+        "typed/public-review-portable.mjs": "5ad15b2b08581ca5e28c82580e4a506f35e6b5738cbfaa7db6478f718384f726",
+        "typed/public-review-promises.mjs": "c481c8b1c89f0764e6bdd637a169e977c8a3b6cee3e75b71ae8fba716660dcdd",
+        "typed/public-review-receipt.mjs": "bb36a442fd62aaad61fb951a57e8a5e1e0c570e55cc7b0e75a2b77381d5f6c36",
+        "typed/public-review-workflows.mjs": "6d71d8d8bd35efd62f15dff4e49acdd24c7a570fccd5368f28662c26e6c85d1e",
+        "typed/public-review.mjs": "e93cbba16587140ee08e2c1c1f2e369aa7cc6e4f1cd31f303a37c0dddea73e08",
+        "typed/public-runtime.mjs": "c9f5772cd62adf067441c18964e6a01422c8a90a2164d6cf1ac2c770e31c44da",
+        "typed/public-schema.mjs": "e6739a8b46bb06290a778030d47cdbd16489982443dbee700da70f63d24144b3"
+      }
+    },
+    {
+      "id": "worksheet-ui",
+      "entry": "offline-runtime/worksheet-ui.js",
+      "output": "typed/generated/worksheet-ui.js",
+      "outputBytes": 10153,
+      "outputSha256": "ad7234637f5c2f4bc98d4ac891fe5ec23bebcb50b48d7422d69fb605c1330a63",
+      "modules": 1,
+      "escaped": 0,
+      "inputs": {
+        "offline-runtime/worksheet-ui.js": "7786c5095b8342a7e2ce6fbf173fcc1975e69c7c513a9fffb22478d7aceb3f16"
+      }
+    },
+    {
+      "id": "consultation",
+      "entry": "public-calculation/offline-app.mjs",
+      "output": "public-calculation/generated/consultation-runtime.js",
+      "outputBytes": 98934,
+      "outputSha256": "41107b5cb7f57ca473d9150d1d4e8ccf5b206d4e7a04faea200b2ae7a1724ae3",
+      "modules": 22,
+      "escaped": 0,
+      "inputs": {
+        "public-calculation/case-code.mjs": "8d4e3331d3e12f06c30eb7d950b0d5d2c20bd15401b35fd8a9c632e40b862e8b",
+        "public-calculation/controls.mjs": "4cd8c35ec882065eef18de4d34b85ba4d962d14596c8fc6053a3bbf337269bfc",
+        "public-calculation/model.mjs": "b74b3572da46ce1c75bef0d89f358363da98018dbf5a9d17f32883e03e92385f",
+        "public-calculation/offline-app.mjs": "ac19b8c6877b08cba992f53bb40174349cec703ff9c0e1427eee598396ec04fb",
+        "public-calculation/policy-info.mjs": "c07fb2d196bb11be6347c73a7b0fb6da2bc97a81123c266646336de997c72ef1",
+        "public-calculation/share.mjs": "6a7b283280b7dd31cbe930a31bd5c844cef4baecaab07b5dd67d136f64f416ab",
+        "typed/dates.mjs": "51635f1228b0e4ca35aa3121206909b2700ddc9efc8431f120ef8c76b23a28b6",
+        "typed/errors.mjs": "ff9f5f44d95ef5df6f1812a2f5ade6a99253a950e73686eca9da6263b7550bc3",
+        "typed/numeric.mjs": "62364e59881b86b5557077d1701881ff3c895c5873c198c56bc62108ab095ad7",
+        "typed/public-case.mjs": "722eedff2625c1c53607fe685b17b84c0bcdbc3e29e5488358a704d0f94b6b2c",
+        "typed/public-compile.mjs": "e103365d703d5260c8a2f9aaf7aa0c42cd3cdf50da4b4bba8e210fdc0cbc99f6",
+        "typed/public-domain.mjs": "f8528e6c66580949a4147e0f8f70531b721bf8f5e313e30ddba9983b58fae30f",
+        "typed/public-explore-anchors.mjs": "d85b7a0279d491cb10cd62bec979a06509f1f19a8612b5cb9b6556b5d83c2f6f",
+        "typed/public-explore-consult.mjs": "0d18927ccb98fa737cc8fc29cbfc0c7d7fa51e83308926cf2745e421fb85d7d9",
+        "typed/public-explore-core.mjs": "53212729f12203bbc421c3f500a5e7d621e2d151c20ab7832e17d0437af04090",
+        "typed/public-explore-detail.mjs": "b47dc7d3770ce5b86dcbb014bec22ed21d6238b2ad7098a4aa4a2d4f3b0cfca4",
+        "typed/public-explore-eval.mjs": "5ad4009a9bb74d7ca20cad130b6ea3963b1da9fa3c697a2caac2a1d42202d8d5",
+        "typed/public-explore-prepare.mjs": "03f510de5c6231b91b5d1f3e86c1852de24df1cd8147e355b005161f36d8c318",
+        "typed/public-explore-probe.mjs": "340eb17e516ee9641c5c225e421fbc43749880b7b5b12b8c5d1f068c13ce295d",
+        "typed/public-review-hash.mjs": "9ad70152679b3ff925a46b28340929385b021d6d430375d03b704b2cd5cf2c9f",
+        "typed/public-runtime.mjs": "c9f5772cd62adf067441c18964e6a01422c8a90a2164d6cf1ac2c770e31c44da",
+        "typed/public-schema.mjs": "e6739a8b46bb06290a778030d47cdbd16489982443dbee700da70f63d24144b3"
+      }
+    }
+  ]
+}

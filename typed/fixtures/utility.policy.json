@@ -1,0 +1,22 @@
+{
+  "format": "loom-typed-1",
+  "name": "utility",
+  "inputs": {
+    "litres": { "type": "quantity", "dimension": "volume", "unit": "L", "scale": 1 },
+    "connections": { "type": "integer", "min": 1 },
+    "rebateBps": { "type": "integer", "min": 0, "max": 10000 }
+  },
+  "steps": [
+    { "id": "cubic", "source": "Convert litres to cubic metres, 3 places", "expr": { "op": "convertQuantity", "quantity": { "ref": "litres" }, "unit": "m3", "scale": 3, "numerator": 1, "denominator": 1000, "rounding": "halfEven" } },
+    { "id": "usage", "source": "Whole cubic metres billed, rounded up", "expr": { "op": "convertQuantity", "quantity": { "ref": "litres" }, "unit": "m3", "scale": 0, "numerator": 1, "denominator": 1000, "rounding": "ceil" } },
+    { "id": "charge", "source": "Graduated water price per whole m3", "expr": { "op": "tierPrice", "quantity": { "ref": "usage" }, "currency": "USD", "rounding": "halfUp", "tiers": [
+      { "upTo": 10, "price": 250 }, { "upTo": 30, "price": 400 }, { "price": 750 }
+    ] } },
+    { "id": "perConn", "source": "Split across connections, floor to a nickel", "expr": { "op": "scaleByRatio", "amount": { "ref": "charge" }, "numerator": 1, "denominator": { "ref": "connections" }, "rounding": "floor", "increment": 5 } },
+    { "id": "avg", "source": "Average per connection, half-up", "expr": { "op": "divide", "numerator": { "ref": "charge" }, "denominator": { "ref": "connections" }, "rounding": "halfUp" } },
+    { "id": "rebate", "source": "Rebate", "expr": { "op": "rateBps", "amount": { "ref": "charge" }, "bps": { "ref": "rebateBps" }, "rounding": "halfEven" } },
+    { "id": "net", "source": "Net charge", "expr": { "op": "max", "args": [{ "op": "sub", "args": [{ "ref": "charge" }, { "ref": "rebate" }] }, { "op": "money", "minor": 0, "currency": "USD" }] } }
+  ],
+  "outputs": { "cubic": "cubic", "net": "net", "perConn": "perConn", "avg": "avg" }
+}
+

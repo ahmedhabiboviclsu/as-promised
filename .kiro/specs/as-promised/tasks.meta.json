@@ -1,0 +1,22 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.5 Verify the fields that separate `reversed`, `conflict`, `undecided` and `missing-input`": [
+      {
+        "executionId": "eb75818e-30a3-4e69-aa0c-dd29a8a8135d",
+        "chatSessionId": "sess_c9fe29df-96aa-48f5-a9f5-7c1ea8dd1c57",
+        "timestamp": 1796313000633
+      },
+      {
+        "executionId": "eb75818e-30a3-4e69-aa0c-dd29a8a8135d",
+        "chatSessionId": "sess_c9fe29df-96aa-48f5-a9f5-7c1ea8dd1c57",
+        "timestamp": 1796313027614
+      },
+      {
+        "executionId": "34c31a8a-6c9b-4390-92f6-46edee7ffac6",
+        "chatSessionId": "sess_c9fe29df-96aa-48f5-a9f5-7c1ea8dd1c57",
+        "timestamp": 1796313149279
+      }
+    ]
+  }
+}

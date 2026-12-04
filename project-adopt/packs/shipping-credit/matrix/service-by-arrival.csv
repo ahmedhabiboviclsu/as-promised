@@ -1,0 +1,3 @@
+service\arrival,on_time,late,source
+standard,no_credit,no_credit,A shipment earns no service credit unless a listed exception applies.
+priority,no_credit,service_credit,A late priority shipment earns a service credit in either zone.

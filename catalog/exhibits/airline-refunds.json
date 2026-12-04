@@ -1,0 +1,892 @@
+{
+  "format": "catalog-exhibit/1",
+  "slug": "airline-refunds",
+  "title": "Airline refunds: short delay on an unused standard fare",
+  "notice": "Fictional airline and bookings. No approval by a person is recorded.",
+  "approvals": {
+    "recorded": false,
+    "approvedBy": null,
+    "note": "No person has approved this amendment. Both candidates are proposals for the policy owner to decide."
+  },
+  "scenario": {
+    "repair": {
+      "id": "fix",
+      "facts": {
+        "fare": "standard",
+        "ticket_state": "unused",
+        "cancelled_within_24h": false,
+        "disruption": "delay_under_3h"
+      },
+      "expected": "full_refund"
+    },
+    "protect": {
+      "id": "preserve",
+      "facts": {
+        "fare": "standard",
+        "ticket_state": "unused",
+        "cancelled_within_24h": false,
+        "disruption": "none"
+      },
+      "expected": "travel_credit"
+    }
+  },
+  "bookings": [
+    {
+      "id": "LA-204",
+      "route": "Chicago to Boston",
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "prior": {
+        "outcome": "full_refund",
+        "deciding": [
+          "R6"
+        ]
+      },
+      "proposed": {
+        "outcome": "full_refund",
+        "deciding": [
+          "R6"
+        ]
+      },
+      "broad": {
+        "outcome": "full_refund",
+        "deciding": [
+          "R6"
+        ]
+      }
+    },
+    {
+      "id": "LA-317",
+      "route": "Seattle to Denver",
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "prior": {
+        "outcome": "no_refund",
+        "deciding": [
+          "R1"
+        ]
+      },
+      "proposed": {
+        "outcome": "no_refund",
+        "deciding": [
+          "R1"
+        ]
+      },
+      "broad": {
+        "outcome": "no_refund",
+        "deciding": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "LA-482",
+      "route": "Austin to Chicago",
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "prior": {
+        "outcome": "travel_credit",
+        "deciding": [
+          "R2"
+        ]
+      },
+      "proposed": {
+        "outcome": "full_refund",
+        "deciding": [
+          "R8"
+        ]
+      },
+      "broad": {
+        "outcome": "full_refund",
+        "deciding": [
+          "R8"
+        ]
+      }
+    },
+    {
+      "id": "LA-516",
+      "route": "Denver to Seattle",
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "prior": {
+        "outcome": "points_returned",
+        "deciding": [
+          "R4"
+        ]
+      },
+      "proposed": {
+        "outcome": "points_returned",
+        "deciding": [
+          "R4"
+        ]
+      },
+      "broad": {
+        "outcome": "points_returned",
+        "deciding": [
+          "R4"
+        ]
+      }
+    },
+    {
+      "id": "LA-629",
+      "route": "Boston to Austin",
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "prior": {
+        "outcome": "partial_refund",
+        "deciding": [
+          "R9"
+        ]
+      },
+      "proposed": {
+        "outcome": "partial_refund",
+        "deciding": [
+          "R9"
+        ]
+      },
+      "broad": {
+        "outcome": "partial_refund",
+        "deciding": [
+          "R9"
+        ]
+      }
+    }
+  ],
+  "prior": {
+    "label": "Prior (unamended)",
+    "sha256": "476a74b70b1d6ad414c9d47ef24d97399e0000121b4fbe4cced21d1846062e12",
+    "rules": [
+      {
+        "id": "R1",
+        "source": "Basic fares are non-refundable.",
+        "when": {
+          "fare": "basic"
+        },
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R2",
+        "source": "Standard fares are refunded as travel credit if the ticket is unused.",
+        "when": {
+          "fare": "standard",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "travel_credit"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R3",
+        "source": "Flex fares are refunded in full if the ticket is unused.",
+        "when": {
+          "fare": "flex",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R4",
+        "source": "Award tickets have their points returned if the ticket is unused.",
+        "when": {
+          "fare": "award",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "points_returned"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R5",
+        "source": "Any booking cancelled within 24 hours of purchase is refunded in full.",
+        "when": {
+          "cancelled_within_24h": true
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "R6",
+        "source": "If we cancel your flight, you get a full refund on any fare.",
+        "when": {
+          "disruption": "cancelled"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R10"
+        ]
+      },
+      {
+        "id": "R7",
+        "source": "If your flight is delayed three hours or more and you choose not to travel, you get a full refund.",
+        "when": {
+          "disruption": "delay_3h_plus"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "R8",
+        "source": "A delay of under three hours does not change the terms of your fare.",
+        "when": {
+          "disruption": "delay_under_3h"
+        },
+        "then": {
+          "derive": {
+            "fare_terms": "unchanged"
+          }
+        },
+        "overrides": []
+      },
+      {
+        "id": "R9",
+        "source": "If we cancel a flight on a partly used ticket, we refund the unused part.",
+        "when": {
+          "disruption": "cancelled",
+          "ticket_state": "partly_used"
+        },
+        "then": {
+          "decide": "partial_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "id": "R10",
+        "source": "Customers who do not show up for their flight forfeit the fare.",
+        "when": {
+          "ticket_state": "no_show"
+        },
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      {
+        "id": "R11",
+        "source": "Refer any request without a specified refund to a human reviewer.",
+        "when": {},
+        "then": {
+          "decide": "escalate"
+        },
+        "overrides": []
+      }
+    ],
+    "repairMet": false,
+    "repairOutcome": "travel_credit",
+    "repairDeciding": [
+      "R2"
+    ],
+    "protectedCases": [
+      {
+        "id": "preserve",
+        "facts": {
+          "fare": "standard",
+          "ticket_state": "unused",
+          "cancelled_within_24h": false,
+          "disruption": "none"
+        },
+        "expected": "travel_credit",
+        "outcome": "travel_credit",
+        "kind": "decided",
+        "deciding": [
+          "R2"
+        ],
+        "upheld": true
+      }
+    ],
+    "reversedProtected": [],
+    "outcomeChanges": 0,
+    "changes": []
+  },
+  "proposed": {
+    "label": "Scoped: only an unused standard short-delay ticket is fully refunded",
+    "sha256": "0f5f3605976ecf17941f818252657b1458b4e53d2149ecb945e110aed80c12cd",
+    "rules": [
+      {
+        "id": "R1",
+        "source": "Basic fares are non-refundable.",
+        "when": {
+          "fare": "basic"
+        },
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R2",
+        "source": "Standard fares are refunded as travel credit if the ticket is unused.",
+        "when": {
+          "fare": "standard",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "travel_credit"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R3",
+        "source": "Flex fares are refunded in full if the ticket is unused.",
+        "when": {
+          "fare": "flex",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R4",
+        "source": "Award tickets have their points returned if the ticket is unused.",
+        "when": {
+          "fare": "award",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "points_returned"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R5",
+        "source": "Any booking cancelled within 24 hours of purchase is refunded in full.",
+        "when": {
+          "cancelled_within_24h": true
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "R6",
+        "source": "If we cancel your flight, you get a full refund on any fare.",
+        "when": {
+          "disruption": "cancelled"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R10"
+        ]
+      },
+      {
+        "id": "R7",
+        "source": "If your flight is delayed three hours or more and you choose not to travel, you get a full refund.",
+        "when": {
+          "disruption": "delay_3h_plus"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "R8",
+        "source": "For delays under three hours, unused standard tickets receive a full refund; all other tickets retain their fare terms.",
+        "when": {
+          "fare": "standard",
+          "ticket_state": "unused",
+          "disruption": "delay_under_3h"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R2",
+          "R11"
+        ]
+      },
+      {
+        "id": "R9",
+        "source": "If we cancel a flight on a partly used ticket, we refund the unused part.",
+        "when": {
+          "disruption": "cancelled",
+          "ticket_state": "partly_used"
+        },
+        "then": {
+          "decide": "partial_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "id": "R10",
+        "source": "Customers who do not show up for their flight forfeit the fare.",
+        "when": {
+          "ticket_state": "no_show"
+        },
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      {
+        "id": "R11",
+        "source": "Refer any request without a specified refund to a human reviewer.",
+        "when": {},
+        "then": {
+          "decide": "escalate"
+        },
+        "overrides": []
+      }
+    ],
+    "repairMet": true,
+    "repairOutcome": "full_refund",
+    "repairDeciding": [
+      "R8"
+    ],
+    "protectedCases": [
+      {
+        "id": "preserve",
+        "facts": {
+          "fare": "standard",
+          "ticket_state": "unused",
+          "cancelled_within_24h": false,
+          "disruption": "none"
+        },
+        "expected": "travel_credit",
+        "outcome": "travel_credit",
+        "kind": "decided",
+        "deciding": [
+          "R2"
+        ],
+        "upheld": true
+      }
+    ],
+    "reversedProtected": [],
+    "outcomeChanges": 1,
+    "changes": [
+      {
+        "n": 31,
+        "facts": {
+          "fare": "standard",
+          "disruption": "delay_under_3h",
+          "cancelled_within_24h": false,
+          "ticket_state": "unused"
+        },
+        "prior": {
+          "outcome": "travel_credit",
+          "deciding": [
+            "R2"
+          ]
+        },
+        "now": {
+          "outcome": "full_refund",
+          "deciding": [
+            "R8"
+          ]
+        }
+      }
+    ],
+    "ruleDiff": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "R8"
+      ]
+    }
+  },
+  "broad": {
+    "label": "Broad: every unused short-delay ticket is fully refunded",
+    "sha256": "f7ef23667723ebf70ad695cdc0df4b92dee01de3f346c6f326e3a0e7cd3fca9d",
+    "rules": [
+      {
+        "id": "R1",
+        "source": "Basic fares are non-refundable.",
+        "when": {
+          "fare": "basic"
+        },
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R2",
+        "source": "Standard fares are refunded as travel credit if the ticket is unused.",
+        "when": {
+          "fare": "standard",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "travel_credit"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R3",
+        "source": "Flex fares are refunded in full if the ticket is unused.",
+        "when": {
+          "fare": "flex",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R4",
+        "source": "Award tickets have their points returned if the ticket is unused.",
+        "when": {
+          "fare": "award",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "points_returned"
+        },
+        "overrides": [
+          "R11"
+        ]
+      },
+      {
+        "id": "R5",
+        "source": "Any booking cancelled within 24 hours of purchase is refunded in full.",
+        "when": {
+          "cancelled_within_24h": true
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "R6",
+        "source": "If we cancel your flight, you get a full refund on any fare.",
+        "when": {
+          "disruption": "cancelled"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R10"
+        ]
+      },
+      {
+        "id": "R7",
+        "source": "If your flight is delayed three hours or more and you choose not to travel, you get a full refund.",
+        "when": {
+          "disruption": "delay_3h_plus"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "R8",
+        "source": "For delays under three hours, every unused ticket receives a full refund.",
+        "when": {
+          "disruption": "delay_under_3h",
+          "ticket_state": "unused"
+        },
+        "then": {
+          "decide": "full_refund"
+        },
+        "overrides": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R11"
+        ]
+      },
+      {
+        "id": "R9",
+        "source": "If we cancel a flight on a partly used ticket, we refund the unused part.",
+        "when": {
+          "disruption": "cancelled",
+          "ticket_state": "partly_used"
+        },
+        "then": {
+          "decide": "partial_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "id": "R10",
+        "source": "Customers who do not show up for their flight forfeit the fare.",
+        "when": {
+          "ticket_state": "no_show"
+        },
+        "then": {
+          "decide": "no_refund"
+        },
+        "overrides": [
+          "R11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R7"
+        ]
+      },
+      {
+        "id": "R11",
+        "source": "Refer any request without a specified refund to a human reviewer.",
+        "when": {},
+        "then": {
+          "decide": "escalate"
+        },
+        "overrides": []
+      }
+    ],
+    "repairMet": true,
+    "repairOutcome": "full_refund",
+    "repairDeciding": [
+      "R8"
+    ],
+    "protectedCases": [
+      {
+        "id": "preserve",
+        "facts": {
+          "fare": "standard",
+          "ticket_state": "unused",
+          "cancelled_within_24h": false,
+          "disruption": "none"
+        },
+        "expected": "travel_credit",
+        "outcome": "travel_credit",
+        "kind": "decided",
+        "deciding": [
+          "R2"
+        ],
+        "upheld": true
+      }
+    ],
+    "reversedProtected": [],
+    "outcomeChanges": 3,
+    "changes": [
+      {
+        "n": 7,
+        "facts": {
+          "fare": "basic",
+          "disruption": "delay_under_3h",
+          "cancelled_within_24h": false,
+          "ticket_state": "unused"
+        },
+        "prior": {
+          "outcome": "no_refund",
+          "deciding": [
+            "R1"
+          ]
+        },
+        "now": {
+          "outcome": "full_refund",
+          "deciding": [
+            "R8"
+          ]
+        }
+      },
+      {
+        "n": 31,
+        "facts": {
+          "fare": "standard",
+          "disruption": "delay_under_3h",
+          "cancelled_within_24h": false,
+          "ticket_state": "unused"
+        },
+        "prior": {
+          "outcome": "travel_credit",
+          "deciding": [
+            "R2"
+          ]
+        },
+        "now": {
+          "outcome": "full_refund",
+          "deciding": [
+            "R8"
+          ]
+        }
+      },
+      {
+        "n": 79,
+        "facts": {
+          "fare": "award",
+          "disruption": "delay_under_3h",
+          "cancelled_within_24h": false,
+          "ticket_state": "unused"
+        },
+        "prior": {
+          "outcome": "points_returned",
+          "deciding": [
+            "R4"
+          ]
+        },
+        "now": {
+          "outcome": "full_refund",
+          "deciding": [
+            "R8"
+          ]
+        }
+      }
+    ],
+    "ruleDiff": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "R8"
+      ]
+    }
+  },
+  "summary": {
+    "assignments": 96,
+    "proposedOutcomeChanges": 1,
+    "broadOutcomeChanges": 3,
+    "proposedRepairsDisputedCase": true,
+    "broadRepairsDisputedCase": true,
+    "proposedReversedProtected": [],
+    "broadReversedProtected": []
+  }
+}

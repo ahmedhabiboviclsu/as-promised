@@ -1,0 +1,48 @@
+{
+  "format": "loom-typed-1",
+  "name": "returns",
+  "primaryGoal": "refund",
+  "questions": { "category": "What kind of item is it?" },
+  "fieldLabels": { "price": "Order price" },
+  "precedents": [{ "id": "P-1", "note": "kept as metadata" }],
+  "inputs": {
+    "price": { "type": "money", "currency": "USD" },
+    "category": { "type": "enum", "values": ["standard", "perishable", "custom"] },
+    "purchased": { "type": "date" },
+    "returned": { "type": "date" },
+    "lines": { "type": "list", "maxItems": 4, "items": { "type": "record", "fields": {
+      "qty": { "type": "integer", "min": 0 },
+      "unit": { "type": "money", "currency": "USD" },
+      "damaged": { "type": "boolean" }
+    } } }
+  },
+  "tables": {
+    "windowDays": { "version": "w1", "type": "integer", "rows": [
+      { "key": "standard", "from": "2024-01-01", "to": "2024-06-30", "value": 30 },
+      { "key": "standard", "from": "2024-07-01", "value": 14, "version": "w2" },
+      { "key": "perishable", "value": 3 },
+      { "key": "custom", "value": 0 }
+    ] }
+  },
+  "calendars": {
+    "shipping": { "versions": [
+      { "from": "2024-01-01", "version": "c2024", "weekend": ["sat", "sun"], "holidays": ["2024-12-25"] },
+      { "from": "2025-01-01", "version": "c2025", "weekend": ["fri", "sat"], "holidays": [] }
+    ] }
+  },
+  "steps": [
+    { "id": "window", "source": "Return window by category and purchase date", "expr": { "op": "lookup", "table": "windowDays", "key": { "ref": "category" }, "date": { "ref": "purchased" } } },
+    { "id": "deadline", "source": "Window counts working days", "expr": { "op": "addWorkingDays", "calendar": "shipping", "date": { "ref": "purchased" }, "days": { "ref": "window" } } },
+    { "id": "late", "source": "Late if returned after deadline", "expr": { "op": "gt", "args": [{ "ref": "returned" }, { "ref": "deadline" }] } },
+    { "id": "damagedValue", "source": "Damaged lines value", "expr": { "op": "sum", "list": "lines", "where": { "op": "item", "field": "damaged" }, "value": { "op": "mul", "args": [{ "op": "item", "field": "qty" }, { "op": "item", "field": "unit" }] } } },
+    { "id": "base", "source": "Refundable base", "expr": { "op": "choose", "cases": [
+      { "when": { "ref": "late" }, "clause": "R-LATE", "then": { "op": "money", "minor": 0, "currency": "USD" } },
+      { "when": { "op": "eq", "args": [{ "ref": "category" }, "custom"] }, "clause": "R-CUSTOM", "then": { "op": "money", "minor": 0, "currency": "USD" } },
+      { "when": { "op": "gt", "args": [{ "ref": "damagedValue" }, { "op": "money", "minor": 0, "currency": "USD" }] }, "clause": "R-DAMAGED", "then": { "ref": "price" } }
+    ], "fallback": { "clause": "R-FULL", "then": { "ref": "price" } } } },
+    { "id": "restock", "source": "15% restocking fee, half-up to a whole cent", "expr": { "op": "rateBps", "amount": { "ref": "base" }, "bps": 1500, "rounding": "halfUp" } },
+    { "id": "refund", "source": "Refund after fee unless damaged", "expr": { "op": "if", "cond": { "op": "any", "list": "lines", "where": { "op": "item", "field": "damaged" } }, "then": { "ref": "base" }, "else": { "op": "sub", "args": [{ "ref": "base" }, { "ref": "restock" }] } } },
+    { "id": "eligible", "source": "Eligible when refund is positive", "expr": { "op": "gt", "args": [{ "ref": "refund" }, { "op": "money", "minor": 0, "currency": "USD" }] } }
+  ],
+  "outputs": { "refund": "refund", "deadline": "deadline", "eligible": "eligible" }
+}

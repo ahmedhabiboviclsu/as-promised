@@ -1,0 +1,87 @@
+# Policy review for this repository. Read-only pull-request check.
+#
+# What it reviews: rulebooks in catalog/rulebooks/ with their Markdown sources in catalog/policies/, and calculation
+# policies in calculation-policies/ with their review files. Only files of those kinds are reviewed as policy. Other
+# changed files are listed in the report and otherwise ignored. A promise from the base revision that the pull request
+# no longer honors fails the job.
+#
+# Safety design
+#   - Trigger is pull_request, not pull_request_target. The token is read-only (contents: read).
+#   - Both revisions are full commit SHAs taken from the event.
+#   - Only the BASE revision is checked out. The reviewer (project-adopt/bin/pr-report.mjs) and its profile therefore
+#     come from the base branch, never from the pull request.
+#   - The pull request head is fetched as git objects only. It is never checked out, installed or run. The reviewer
+#     reads it with read-only git plumbing (rev-parse, ls-tree, cat-file) and parses it as data.
+#   - No install step: the reviewer has no dependencies. No comments, labels, artifacts or pushes.
+#
+# Output: the report is appended to the job summary, followed by the reviewer's exit code.
+#   0 pass, 1 findings, 2 usage error, 3 the review could not run. Any code other than 0 fails the job.
+#
+# Action references use version tags. Pin them to commit SHAs if the organisation requires it.
+name: policy-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: policy-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the base revision (trusted reviewer code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Confirm the policy folders exist on the base revision
+        run: |
+          set -euo pipefail
+          for folder in catalog/rulebooks catalog/policies calculation-policies; do
+            if [ ! -d "$folder" ]; then
+              echo "Policy folder $folder is missing on the base revision. The review would have nothing to check." >&2
+              exit 3
+            fi
+          done
+
+      - name: Fetch the pull request head as data only
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+            fetch --no-tags --depth=1 --no-recurse-submodules origin "+refs/pull/${PR_NUMBER}/head:refs/policy-review/pr-head"
+          actual="$(git rev-parse --verify refs/policy-review/pr-head)"
+          if [ "$actual" != "$HEAD_SHA" ]; then
+            echo "PR head moved from $HEAD_SHA to $actual. Re-run on the new event." >&2
+            exit 1
+          fi
+
+      - name: Review policy files with the base reviewer
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set +e
+          node project-adopt/bin/pr-report.mjs legacy "$BASE_SHA" "$HEAD_SHA" --repo . --summary "$GITHUB_STEP_SUMMARY"
+          code=$?
+          printf '\nReviewer exit code: %s\n' "$code" >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

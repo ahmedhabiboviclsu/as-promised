@@ -1,0 +1,57 @@
+{
+  "format": "precedent-loom:kiroween-resurrection:2026:v1",
+  "snapshot": {
+    "mode": "github",
+    "repository": "example-owner/precedent-loom-demo",
+    "revision": "3f5b8c2d9a1e4f6071a2b3c4d5e6f708192a3b4c",
+    "collectedAt": "2026-01-05T10:20:30.000Z",
+    "issues": [
+      "warning: GitHub reports the detected license for the default branch, not for this revision."
+    ],
+    "observations": {
+      "publicRepo": {
+        "status": "found",
+        "detail": "Readable without sign-in; GitHub reports visibility public."
+      },
+      "licenseFile": {
+        "status": "found",
+        "detail": "LICENSE (1070 bytes). Presence only; the license text was not judged."
+      },
+      "githubLicense": {
+        "status": "found",
+        "detail": "MIT (MIT License). GitHub reports this for the default branch, not for the revision above."
+      },
+      "kiroTree": {
+        "status": "found",
+        "detail": "14 committed file(s) under .kiro/. Present: specs, steering, hooks."
+      },
+      "readme": {
+        "status": "found",
+        "detail": "README.md (2210 bytes)."
+      },
+      "ignoreReview": {
+        "status": "unknown",
+        "detail": "A .kiro/.gitignore is committed and was not reviewed by this tool. Read it by hand."
+      }
+    }
+  },
+  "answers": {
+    "app": "https://precedent-loom-demo.example.org/",
+    "youtube": "https://youtu.be/dQw4w9WgXcQ",
+    "seconds": 181,
+    "durationSource": "selected file",
+    "kiroEvidence": "Specs, steering and hooks are committed under .kiro/. The video shows them at 1:05.",
+    "notes": "Demo recorded on 2026-01-04.",
+    "confirmations": {
+      "appTest": "yes",
+      "videoPublic": "yes",
+      "videoContent": "yes",
+      "kiroUse": "yes",
+      "material": "yes",
+      "ignored": "yes",
+      "original": "yes",
+      "devpost": "yes"
+    }
+  },
+  "sha256": "2515773e66a630caff75e42a6eb47f8febb421e28b312f1d2e845c30edef4676"
+}

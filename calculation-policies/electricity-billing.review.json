@@ -1,0 +1,163 @@
+{
+  "format": "loom-typed-example-review-1",
+  "example": "energy",
+  "title": "Electricity billing: three bands, one rounding",
+  "description": "Consumption is the current reading minus the previous reading, in thousandths of a kWh. The bands (18, 24 and 31 cents per kWh) are priced together and rounded once, halves to even. The after policy is identical to before.",
+  "before": {
+    "file": "calculation-policies/electricity-billing.json",
+    "fingerprint": "d46f4e43855043bf9e6273d9ee53cc9222c1a0e05023af71e9e68f83df825e67"
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "electricity-billing",
+    "primaryGoal": "chargeCents",
+    "inputs": {
+      "previousReading": {
+        "type": "quantity",
+        "unit": "kWh",
+        "dimension": "energy",
+        "scale": 1000,
+        "min": 0
+      },
+      "currentReading": {
+        "type": "quantity",
+        "unit": "kWh",
+        "dimension": "energy",
+        "scale": 1000,
+        "min": 0
+      }
+    },
+    "steps": [
+      {
+        "id": "Consumption",
+        "source": "Consumption is the current meter reading minus the previous meter reading, in thousandths of a kWh.",
+        "expr": {
+          "op": "sub",
+          "args": [
+            {
+              "ref": "currentReading"
+            },
+            {
+              "ref": "previousReading"
+            }
+          ]
+        }
+      },
+      {
+        "id": "EnergyCharge",
+        "source": "Charge 18 cents per kWh through 10 kWh, 24 cents per kWh for the next 20 kWh and 31 cents per kWh after that. Round the combined charge once, halves to even.",
+        "expr": {
+          "op": "tierPrice",
+          "arg": {
+            "ref": "Consumption"
+          },
+          "basis": {
+            "dimension": "energy",
+            "unit": "kWh",
+            "scale": 1000
+          },
+          "currency": "USD",
+          "rounding": "halfEven",
+          "tiers": [
+            {
+              "upTo": 10000,
+              "price": 18,
+              "per": 1000
+            },
+            {
+              "upTo": 30000,
+              "price": 24,
+              "per": 1000
+            },
+            {
+              "upTo": null,
+              "price": 31,
+              "per": 1000
+            }
+          ]
+        }
+      }
+    ],
+    "outputs": {
+      "thousandthsKwh": "Consumption",
+      "chargeCents": "EnergyCharge"
+    },
+    "precedents": [
+      {
+        "id": "reading-140250",
+        "facts": {
+          "previousReading": 100000,
+          "currentReading": 140250
+        },
+        "expected": {
+          "thousandthsKwh": 40250,
+          "chargeCents": 978
+        }
+      }
+    ]
+  },
+  "facts": {
+    "previousReading": 100000,
+    "currentReading": 140250
+  },
+  "profile": {
+    "mode": "examples",
+    "cases": [
+      {
+        "id": "reading-100000",
+        "facts": {
+          "previousReading": 100000,
+          "currentReading": 100000
+        },
+        "expected": {
+          "thousandthsKwh": 0,
+          "chargeCents": 0
+        }
+      },
+      {
+        "id": "reading-110000",
+        "facts": {
+          "previousReading": 100000,
+          "currentReading": 110000
+        },
+        "expected": {
+          "thousandthsKwh": 10000,
+          "chargeCents": 180
+        }
+      },
+      {
+        "id": "reading-130000",
+        "facts": {
+          "previousReading": 100000,
+          "currentReading": 130000
+        },
+        "expected": {
+          "thousandthsKwh": 30000,
+          "chargeCents": 660
+        }
+      },
+      {
+        "id": "reading-140250",
+        "facts": {
+          "previousReading": 100000,
+          "currentReading": 140250
+        },
+        "expected": {
+          "thousandthsKwh": 40250,
+          "chargeCents": 978
+        }
+      },
+      {
+        "id": "reading-130500",
+        "facts": {
+          "previousReading": 100000,
+          "currentReading": 130500
+        },
+        "expected": {
+          "thousandthsKwh": 30500,
+          "chargeCents": 676
+        }
+      }
+    ]
+  }
+}

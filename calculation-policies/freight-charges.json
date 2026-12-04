@@ -1,0 +1,23 @@
+{
+  "format": "loom-typed-1",
+  "name": "freight-charges",
+  "primaryGoal": "chargeCents",
+  "inputs": {
+    "shipmentGrams": { "type": "quantity", "unit": "g", "dimension": "mass", "scale": 1, "min": 0 }
+  },
+  "steps": [
+    { "id": "BillableWeight", "source": "Bill the shipment weight in tenths of a kilogram, rounded up.",
+      "expr": { "op": "convertQuantity", "arg": { "ref": "shipmentGrams" }, "from": { "dimension": "mass", "unit": "g", "scale": 1 }, "to": { "dimension": "mass", "unit": "kg", "scale": 10 }, "numerator": 1, "denominator": 1000, "rounding": "ceil" } },
+    { "id": "FreightCharge", "source": "Charge 200 cents per kg for the first 10 kg and 125 cents per kg after that. Round the combined charge once, halves up.",
+      "expr": { "op": "tierPrice", "arg": { "ref": "BillableWeight" }, "basis": { "dimension": "mass", "unit": "kg", "scale": 10 }, "currency": "USD", "rounding": "halfUp", "tiers": [
+        { "upTo": 100, "price": 200, "per": 10 },
+        { "upTo": null, "price": 125, "per": 10 }
+      ] } }
+  ],
+  "outputs": { "billableTenthsKg": "BillableWeight", "chargeCents": "FreightCharge" },
+  "precedents": [
+    { "id": "grams-10001",
+      "facts": { "shipmentGrams": 10001 },
+      "expected": { "billableTenthsKg": 101, "chargeCents": 2013 } }
+  ]
+}

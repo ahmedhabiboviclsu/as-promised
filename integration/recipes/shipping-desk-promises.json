@@ -1,0 +1,51 @@
+{
+  "schema": "loom.recipe/1",
+  "id": "shipping-desk-promises",
+  "title": "Did the later shipping policy keep the earlier promises?",
+  "audience": "Shipping or service-desk policy owner",
+  "purpose": "Check every case the owner approved earlier against a later policy revision, then look closely at one disputed case.",
+  "prompt": "Use the loom power. Run check_promises on my previous review and later policy, then run check_disputed_promise for the late standard remote shipment. Tell me which clause caused any reversal. Do not edit any file.",
+  "adapt": "Pass your own documents as the `previous`, `later` and `promises` arguments. With no arguments the tools run the bundled fictional sample, which is what `loom-integrate verify --mcp` uses.",
+  "steps": [
+    {
+      "tool": "check_promises",
+      "arguments": {},
+      "expect": [
+        {
+          "path": "summary.total",
+          "equals": 4
+        },
+        {
+          "path": "summary.upheld",
+          "equals": 3
+        },
+        {
+          "path": "summary.reversed",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "tool": "check_disputed_promise",
+      "arguments": {},
+      "expect": [
+        {
+          "path": "status",
+          "equals": "reversed"
+        },
+        {
+          "path": "case.expected",
+          "equals": "service_credit"
+        },
+        {
+          "path": "case.actual",
+          "equals": "no_credit"
+        },
+        {
+          "path": "winningSource.0.id",
+          "equals": "S1"
+        }
+      ]
+    }
+  ]
+}

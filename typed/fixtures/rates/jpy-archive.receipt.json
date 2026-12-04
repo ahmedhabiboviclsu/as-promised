@@ -1,0 +1,283 @@
+{
+  "format": "loom-typed-receipt-1",
+  "verifier": "precedent-loom/typed-review-1",
+  "before": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "合同, A"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026 article 4 (storage per box in yen)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "current",
+        "valueType": {
+          "type": "money",
+          "currency": "JPY"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "合同, A",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 100,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "合同, A",
+            "from": "2026-07-01",
+            "value": 100,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 100
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "合同, A"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026 article 4 (storage per box in yen)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "proposed",
+        "valueType": {
+          "type": "money",
+          "currency": "JPY"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "合同, A",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 100,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "合同, A",
+            "from": "2026-07-01",
+            "value": 125,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 100
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 125
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "profile": {
+    "mode": "examples",
+    "cases": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 100
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 125
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "report": {
+    "passed": true,
+    "mode": "examples",
+    "total": 2,
+    "profileCases": 2,
+    "addedPrecedentCases": 0,
+    "changed": 1,
+    "explanationOnly": 1,
+    "unchanged": 0,
+    "changes": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-03-15"
+        },
+        "before": {
+          "rate": 100
+        },
+        "after": {
+          "rate": 100
+        },
+        "beforeDeciding": {
+          "rate": "AppliedRate"
+        },
+        "afterDeciding": {
+          "rate": "AppliedRate"
+        },
+        "changedOutputs": [],
+        "explanationChanged": true,
+        "adjudicated": true
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "合同, A",
+          "bookedOn": "2026-08-15"
+        },
+        "before": {
+          "rate": 100
+        },
+        "after": {
+          "rate": 125
+        },
+        "beforeDeciding": {
+          "rate": "AppliedRate"
+        },
+        "afterDeciding": {
+          "rate": "AppliedRate"
+        },
+        "changedOutputs": [
+          "rate"
+        ],
+        "explanationChanged": true,
+        "adjudicated": true
+      }
+    ],
+    "failures": [],
+    "sourceChanges": [],
+    "resourceChanges": [
+      {
+        "kind": "table",
+        "id": "rates",
+        "before": "current",
+        "after": "proposed",
+        "changedRows": [
+          "new-schedule"
+        ]
+      }
+    ]
+  },
+  "evidenceDigest": "017e8d1987a04f0d2409c6acd189ed175b89da17adff3083fd68a7b35bcb00ee",
+  "fingerprint": "6cdc4f5d85a3527e91fe1b7d0d1dd30abb005427376d052081866c8ec75db288"
+}

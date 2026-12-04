@@ -1,0 +1,11 @@
+{
+  "name": "catalog-loom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Built-in reviewed finite policy catalog: rulebooks, policy text, amendment exhibits and a generic catalog helper. Local and offline.",
+  "engines": { "node": ">=22.12" },
+  "bin": { "catalog": "cli.mjs" },
+  "exports": { ".": "./src/index.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs", "build": "node cli.mjs build --write" }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "loom-typed-1",
+  "name": "invoice-payment",
+  "primaryGoal": "payableCents",
+  "inputs": {
+    "lines": { "type": "list", "maxItems": 32, "items": {
+      "category": { "type": "enum", "values": ["service", "hardware"] },
+      "amount": { "type": "money", "currency": "USD", "min": 0 }
+    } }
+  },
+  "steps": [
+    { "id": "I1", "source": "Add up the amounts of the service lines.",
+      "expr": { "op": "sum", "list": "lines", "field": "amount", "where": { "field": "category", "equals": "service" } } },
+    { "id": "I2", "source": "Count the service lines.",
+      "expr": { "op": "count", "list": "lines", "where": { "field": "category", "equals": "service" } } },
+    { "id": "I3", "source": "Flag the invoice when any line is hardware.",
+      "expr": { "op": "any", "list": "lines", "where": { "field": "category", "equals": "hardware" } } },
+    { "id": "I4", "source": "Cap the combined service amount at $100.00 per invoice.",
+      "expr": { "op": "min", "args": [{ "ref": "I1" }, { "money": 10000, "currency": "USD" }] } }
+  ],
+  "outputs": { "payableCents": "I4", "serviceCount": "I2", "hasHardware": "I3" },
+  "precedents": [
+    { "id": "empty-invoice",
+      "facts": { "lines": [] },
+      "expected": { "payableCents": 0, "serviceCount": 0, "hasHardware": false },
+      "deciding": { "payableCents": "I4" } }
+  ]
+}

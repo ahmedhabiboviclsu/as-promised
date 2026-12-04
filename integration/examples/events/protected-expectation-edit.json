@@ -1,0 +1,11 @@
+{
+  "hook_event_name": "PreToolUse",
+  "session_id": "synthetic-1",
+  "tool_name": "fs_write",
+  "tool_input": {
+    "command": "str_replace",
+    "path": "policy.json",
+    "old_str": "\"expected\": \"refund\"",
+    "new_str": "\"expected\": \"no_refund\""
+  }
+}

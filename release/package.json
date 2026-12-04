@@ -1,0 +1,11 @@
+﻿{
+  "name": "as-promised-release",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "bin": { "release-preflight": "bin/release-preflight.mjs" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=120000",
+    "test:unit": "node --test test/core.test.mjs test/github.test.mjs test/local.test.mjs test/cli.test.mjs test/modules.test.mjs test/public-receipt.test.mjs"
+  }
+}

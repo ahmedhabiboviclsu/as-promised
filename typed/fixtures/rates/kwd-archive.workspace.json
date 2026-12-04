@@ -1,0 +1,213 @@
+{
+  "title": "Archive storage fees, Kuwait",
+  "before": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees, Kuwait",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "رسوم الأرشيف"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026, article 4 (per box, dinars with three decimals)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "current",
+        "valueType": {
+          "type": "money",
+          "currency": "KWD"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "رسوم الأرشيف",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 875,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "رسوم الأرشيف",
+            "from": "2026-07-01",
+            "value": 875,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 875
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "Archive storage fees, Kuwait",
+    "primaryGoal": "rate",
+    "inputs": {
+      "archiveClass": {
+        "type": "enum",
+        "values": [
+          "رسوم الأرشيف"
+        ]
+      },
+      "bookedOn": {
+        "type": "date"
+      }
+    },
+    "steps": [
+      {
+        "id": "AppliedRate",
+        "source": "Archive fee schedule 2026, article 4 (per box, dinars with three decimals)",
+        "expr": {
+          "op": "lookup",
+          "table": "rates",
+          "key": {
+            "ref": "archiveClass"
+          },
+          "on": {
+            "ref": "bookedOn"
+          }
+        }
+      }
+    ],
+    "outputs": {
+      "rate": "AppliedRate"
+    },
+    "tables": {
+      "rates": {
+        "version": "proposed",
+        "valueType": {
+          "type": "money",
+          "currency": "KWD"
+        },
+        "rows": [
+          {
+            "id": "original",
+            "key": "رسوم الأرشيف",
+            "from": "2026-01-01",
+            "through": "2026-06-30",
+            "value": 875,
+            "source": "Archive fee schedule 2026 article 4 table A"
+          },
+          {
+            "id": "new-schedule",
+            "key": "رسوم الأرشيف",
+            "from": "2026-07-01",
+            "value": 1003,
+            "source": "Archive fee schedule 2026 article 4 table A as amended 1 July 2026"
+          }
+        ]
+      }
+    },
+    "fieldLabels": {
+      "archiveClass": "archiveClass",
+      "bookedOn": "bookedOn",
+      "rate": "Rate"
+    },
+    "precedents": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 875
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 1003
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "profile": {
+    "mode": "examples",
+    "cases": [
+      {
+        "id": "Storage fee booked in March 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-03-15"
+        },
+        "expected": {
+          "rate": 875
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      },
+      {
+        "id": "Storage fee booked in August 2026",
+        "facts": {
+          "archiveClass": "رسوم الأرشيف",
+          "bookedOn": "2026-08-15"
+        },
+        "expected": {
+          "rate": 1003
+        },
+        "deciding": {
+          "rate": "AppliedRate"
+        }
+      }
+    ]
+  },
+  "facts": {
+    "archiveClass": "رسوم الأرشيف",
+    "bookedOn": "2026-08-15"
+  }
+}

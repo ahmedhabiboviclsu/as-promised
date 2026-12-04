@@ -1,0 +1,16 @@
+{
+  "name": "loom-rebuild-review",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Read-only As Promised Kiro Power (no runtime dependencies).",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "self-check": "node server/index.mjs --self-check",
+    "handshake": "node scripts/handshake.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

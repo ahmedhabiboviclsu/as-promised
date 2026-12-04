@@ -1,0 +1,17 @@
+{
+  "format": "loom-typed-1",
+  "name": "gate-entry",
+  "inputs": {
+    "visiting": { "type": "boolean" },
+    "sponsored": { "type": "boolean" }
+  },
+  "steps": [
+    { "id": "Entry", "source": "A resident may always enter. A visitor may enter when a resident sponsors them.", "expr": { "op": "or", "args": [{ "op": "not", "args": [{ "ref": "visiting" }] }, { "ref": "sponsored" }] } },
+    { "id": "Resident", "source": "Only a person who is not visiting is eligible for the resident rate.", "expr": { "op": "not", "args": [{ "ref": "visiting" }] } }
+  ],
+  "outputs": { "eligible": "Resident", "canEnter": "Entry" },
+  "questions": {
+    "visiting": { "prompt": "Is the person visiting rather than living here?", "reason": "Residents and visitors follow different entry rules.", "clause": "Entry" },
+    "sponsored": { "prompt": "Does a resident sponsor the visitor?", "reason": "A sponsor lets a visitor in." }
+  }
+}

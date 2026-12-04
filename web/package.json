@@ -1,0 +1,11 @@
+{
+  "name": "as-promised-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "node server.mjs",
+    "qa": "node server.mjs --qa",
+    "test": "node --test"
+  }
+}

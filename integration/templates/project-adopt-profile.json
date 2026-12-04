@@ -1,0 +1,16 @@
+{
+  "schema": "project-adopt.profile/1",
+  "note": "Documentation of the built-in legacy profile. The reviewer reads the profile from its own code on the base revision, never from a pull request, so editing this file changes nothing by itself.",
+  "name": "legacy",
+  "title": "Legacy layout: checked finite rulebooks with companion Markdown, and calculation policies with review files",
+  "rulebook": {
+    "dir": "rulebooks",
+    "sourceDir": "policies",
+    "sourceExt": ".md"
+  },
+  "calculation": {
+    "dir": "calculation-policies",
+    "reviewSuffix": ".review.json",
+    "ratesSuffix": ".rates.csv"
+  }
+}

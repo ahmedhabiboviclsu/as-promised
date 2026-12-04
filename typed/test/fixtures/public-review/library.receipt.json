@@ -1,0 +1,457 @@
+{
+  "format": "loom-typed-receipt-1",
+  "verifier": "precedent-loom/typed-review-1",
+  "before": {
+    "format": "loom-typed-1",
+    "name": "library-lending",
+    "primaryGoal": "feeCents",
+    "inputs": {
+      "kind": {
+        "type": "enum",
+        "values": [
+          "book",
+          "equipment"
+        ]
+      },
+      "due": {
+        "type": "date",
+        "min": "2026-04-01",
+        "max": "2026-04-01"
+      },
+      "returned": {
+        "type": "date",
+        "min": "2026-04-01",
+        "max": "2026-04-04"
+      }
+    },
+    "steps": [
+      {
+        "id": "L1",
+        "source": "Count the whole days a loan is returned after its due date. A return on or before the due date is zero days late.",
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "daysBetween",
+              "args": [
+                {
+                  "ref": "due"
+                },
+                {
+                  "ref": "returned"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "L2",
+        "source": "A book is charged $1.50 for each day it is late.",
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "money": 150,
+              "currency": "USD"
+            },
+            {
+              "ref": "L1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "L3",
+        "source": "An equipment loan is charged $1.50 for each day it is late.",
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "money": 150,
+              "currency": "USD"
+            },
+            {
+              "ref": "L1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "L4",
+        "source": "Books pay the book charge; equipment pays the equipment charge.",
+        "expr": {
+          "op": "choose",
+          "branches": [
+            {
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "kind"
+                  },
+                  "book"
+                ]
+              },
+              "clause": "L2"
+            }
+          ],
+          "fallback": "L3"
+        }
+      }
+    ],
+    "outputs": {
+      "daysLate": "L1",
+      "feeCents": "L4"
+    },
+    "precedents": [
+      {
+        "id": "equipment-two-days",
+        "facts": {
+          "kind": "equipment",
+          "due": "2026-04-01",
+          "returned": "2026-04-03"
+        },
+        "expected": {
+          "daysLate": 2,
+          "feeCents": 300
+        },
+        "deciding": {
+          "feeCents": "L3"
+        }
+      }
+    ]
+  },
+  "after": {
+    "format": "loom-typed-1",
+    "name": "library-lending",
+    "primaryGoal": "feeCents",
+    "inputs": {
+      "kind": {
+        "type": "enum",
+        "values": [
+          "book",
+          "equipment"
+        ]
+      },
+      "due": {
+        "type": "date",
+        "min": "2026-04-01",
+        "max": "2026-04-01"
+      },
+      "returned": {
+        "type": "date",
+        "min": "2026-04-01",
+        "max": "2026-04-04"
+      }
+    },
+    "steps": [
+      {
+        "id": "L1",
+        "source": "Count the whole days a loan is returned after its due date. A return on or before the due date is zero days late.",
+        "expr": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "daysBetween",
+              "args": [
+                {
+                  "ref": "due"
+                },
+                {
+                  "ref": "returned"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "L2",
+        "source": "A book is charged $1.50 for each day it is late after its first two days.",
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "money": 150,
+              "currency": "USD"
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "L1"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "L3",
+        "source": "An equipment loan is charged $1.50 for each day it is late.",
+        "expr": {
+          "op": "mul",
+          "args": [
+            {
+              "money": 150,
+              "currency": "USD"
+            },
+            {
+              "ref": "L1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "L4",
+        "source": "Books pay the book charge; equipment pays the equipment charge.",
+        "expr": {
+          "op": "choose",
+          "branches": [
+            {
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "kind"
+                  },
+                  "book"
+                ]
+              },
+              "clause": "L2"
+            }
+          ],
+          "fallback": "L3"
+        }
+      }
+    ],
+    "outputs": {
+      "daysLate": "L1",
+      "feeCents": "L4"
+    },
+    "precedents": [
+      {
+        "id": "equipment-two-days",
+        "facts": {
+          "kind": "equipment",
+          "due": "2026-04-01",
+          "returned": "2026-04-03"
+        },
+        "expected": {
+          "daysLate": 2,
+          "feeCents": 300
+        },
+        "deciding": {
+          "feeCents": "L3"
+        }
+      }
+    ]
+  },
+  "profile": {
+    "mode": "exhaustive",
+    "cases": [
+      {
+        "id": "book-day-1",
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-02"
+        },
+        "expected": {
+          "feeCents": 0
+        },
+        "deciding": {
+          "feeCents": "L2"
+        }
+      },
+      {
+        "id": "book-day-2",
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-03"
+        },
+        "expected": {
+          "feeCents": 0
+        },
+        "deciding": {
+          "feeCents": "L2"
+        }
+      },
+      {
+        "id": "book-day-3",
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-04"
+        },
+        "expected": {
+          "feeCents": 150
+        },
+        "deciding": {
+          "feeCents": "L2"
+        }
+      },
+      {
+        "id": "equipment-two-days",
+        "facts": {
+          "kind": "equipment",
+          "due": "2026-04-01",
+          "returned": "2026-04-03"
+        },
+        "expected": {
+          "feeCents": 300
+        },
+        "deciding": {
+          "feeCents": "L3"
+        }
+      }
+    ]
+  },
+  "report": {
+    "passed": true,
+    "mode": "exhaustive",
+    "total": 8,
+    "profileCases": 4,
+    "addedPrecedentCases": 0,
+    "changed": 3,
+    "explanationOnly": 1,
+    "unchanged": 4,
+    "changes": [
+      {
+        "id": null,
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-01"
+        },
+        "before": {
+          "daysLate": 0,
+          "feeCents": 0
+        },
+        "after": {
+          "daysLate": 0,
+          "feeCents": 0
+        },
+        "beforeDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "afterDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "changedOutputs": [],
+        "explanationChanged": true,
+        "adjudicated": true
+      },
+      {
+        "id": "book-day-1",
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-02"
+        },
+        "before": {
+          "daysLate": 1,
+          "feeCents": 150
+        },
+        "after": {
+          "daysLate": 1,
+          "feeCents": 0
+        },
+        "beforeDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "afterDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "changedOutputs": [
+          "feeCents"
+        ],
+        "explanationChanged": true,
+        "adjudicated": true
+      },
+      {
+        "id": "book-day-2",
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-03"
+        },
+        "before": {
+          "daysLate": 2,
+          "feeCents": 300
+        },
+        "after": {
+          "daysLate": 2,
+          "feeCents": 0
+        },
+        "beforeDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "afterDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "changedOutputs": [
+          "feeCents"
+        ],
+        "explanationChanged": true,
+        "adjudicated": true
+      },
+      {
+        "id": "book-day-3",
+        "facts": {
+          "kind": "book",
+          "due": "2026-04-01",
+          "returned": "2026-04-04"
+        },
+        "before": {
+          "daysLate": 3,
+          "feeCents": 450
+        },
+        "after": {
+          "daysLate": 3,
+          "feeCents": 150
+        },
+        "beforeDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "afterDeciding": {
+          "daysLate": "L1",
+          "feeCents": "L2"
+        },
+        "changedOutputs": [
+          "feeCents"
+        ],
+        "explanationChanged": true,
+        "adjudicated": true
+      }
+    ],
+    "failures": [],
+    "sourceChanges": [
+      {
+        "id": "L2",
+        "before": "A book is charged $1.50 for each day it is late.",
+        "after": "A book is charged $1.50 for each day it is late after its first two days."
+      }
+    ]
+  },
+  "evidenceDigest": "f0e62954dfb70a060e64637fa7973fc38d66b38e04a1172fe0909c267ffc8b4a",
+  "fingerprint": "abc98ea124ac4b06a0e5eb3a0b4ed4ec0ebe2cc1991199213691739844b39008"
+}

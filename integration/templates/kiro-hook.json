@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "loom-workflow-guard",
+      "description": "Local opt-in guard. Before a write tool runs, classify the target file and block edits to protected expectation or guard files. It adds to Kiro's own permission controls and never replaces them.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "node loom/guard/guard-hook.mjs"
+      },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

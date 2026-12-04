@@ -1,0 +1,6 @@
+type,name,category,from,through,current,proposed,date,expected,currency,categoryField,dateField,source
+policy,Archive storage fees (EUR),,,,,,,,EUR,archiveClass,bookedOn,"Archive fee schedule 2026, article 4 (per box, euro and cent)"
+rate,original,"Archivé ""B""",2026-01-01,2026-06-30,4.20,4.20,,,,,,Archive fee schedule 2026 article 4 table B
+rate,new-schedule,"Archivé ""B""",2026-07-01,,4.20,4.29,,,,,,"Archive fee schedule 2026 article 4 table B, as amended 1 July 2026"
+protected,Storage fee booked in March 2026,"Archivé ""B""",,,,,2026-03-15,4.20,,,,Archive fee schedule 2026 article 4
+expected,Storage fee booked in August 2026,"Archivé ""B""",,,,,2026-08-15,4.29,,,,"Archive fee schedule 2026 article 4, as amended 1 July 2026"

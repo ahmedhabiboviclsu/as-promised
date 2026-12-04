@@ -1,0 +1,24 @@
+{
+  "name": "project-adopt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Adopt As Promised in a project: a standalone starter pack (init-pack) and a read-only pull-request report for changed rulebooks and calculation policies (pr-report)",
+  "engines": { "node": ">=22.12" },
+  "bin": {
+    "project-adopt": "bin/project-adopt.mjs",
+    "init-pack": "bin/init-pack.mjs",
+    "pr-report": "bin/pr-report.mjs"
+  },
+  "exports": {
+    "./cli": "./src/cli.mjs",
+    "./report": "./src/report.mjs",
+    "./pack": "./src/pack.mjs",
+    "./sources": "./src/sources.mjs",
+    "./open": "./src/open.mjs",
+    "./profiles": "./src/profiles.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

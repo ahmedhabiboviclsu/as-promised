@@ -1,0 +1,2116 @@
+{
+  "format": "catalog-assignments/1",
+  "total": 146,
+  "assignments": [
+    {
+      "slug": "airline-refunds",
+      "n": 1,
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R1"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 2,
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R1"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 3,
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 4,
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 5,
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 6,
+      "facts": {
+        "fare": "basic",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 7,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R1"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 8,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R1"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 9,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 10,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 11,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 12,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 13,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 14,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 15,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 16,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 17,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 18,
+      "facts": {
+        "fare": "basic",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 19,
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 20,
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 21,
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 22,
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 23,
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 24,
+      "facts": {
+        "fare": "basic",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 25,
+      "facts": {
+        "fare": "standard",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "travel_credit",
+      "deciding": [
+        "R2"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 26,
+      "facts": {
+        "fare": "standard",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "escalate",
+      "deciding": [
+        "R11"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 27,
+      "facts": {
+        "fare": "standard",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 28,
+      "facts": {
+        "fare": "standard",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 29,
+      "facts": {
+        "fare": "standard",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 30,
+      "facts": {
+        "fare": "standard",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 31,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R8"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 32,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "escalate",
+      "deciding": [
+        "R11"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 33,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 34,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R8"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 35,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 36,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 37,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 38,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 39,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 40,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 41,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 42,
+      "facts": {
+        "fare": "standard",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 43,
+      "facts": {
+        "fare": "standard",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 44,
+      "facts": {
+        "fare": "standard",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 45,
+      "facts": {
+        "fare": "standard",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 46,
+      "facts": {
+        "fare": "standard",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 47,
+      "facts": {
+        "fare": "standard",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 48,
+      "facts": {
+        "fare": "standard",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 49,
+      "facts": {
+        "fare": "flex",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R3"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 50,
+      "facts": {
+        "fare": "flex",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "escalate",
+      "deciding": [
+        "R11"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 51,
+      "facts": {
+        "fare": "flex",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 52,
+      "facts": {
+        "fare": "flex",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 53,
+      "facts": {
+        "fare": "flex",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 54,
+      "facts": {
+        "fare": "flex",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 55,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R3"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 56,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "escalate",
+      "deciding": [
+        "R11"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 57,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 58,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 59,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 60,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 61,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 62,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 63,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 64,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 65,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 66,
+      "facts": {
+        "fare": "flex",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 67,
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 68,
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 69,
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 70,
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 71,
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 72,
+      "facts": {
+        "fare": "flex",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 73,
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "points_returned",
+      "deciding": [
+        "R4"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 74,
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "escalate",
+      "deciding": [
+        "R11"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 75,
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 76,
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 77,
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 78,
+      "facts": {
+        "fare": "award",
+        "disruption": "none",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 79,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "points_returned",
+      "deciding": [
+        "R4"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 80,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "escalate",
+      "deciding": [
+        "R11"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 81,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 82,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 83,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 84,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_under_3h",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 85,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 86,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 87,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 88,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 89,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 90,
+      "facts": {
+        "fare": "award",
+        "disruption": "delay_3h_plus",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "no_refund",
+      "deciding": [
+        "R10"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 91,
+      "facts": {
+        "fare": "award",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 92,
+      "facts": {
+        "fare": "award",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 93,
+      "facts": {
+        "fare": "award",
+        "disruption": "cancelled",
+        "cancelled_within_24h": false,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 94,
+      "facts": {
+        "fare": "award",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "unused"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 95,
+      "facts": {
+        "fare": "award",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "partly_used"
+      },
+      "kind": "decided",
+      "outcome": "partial_refund",
+      "deciding": [
+        "R9"
+      ]
+    },
+    {
+      "slug": "airline-refunds",
+      "n": 96,
+      "facts": {
+        "fare": "award",
+        "disruption": "cancelled",
+        "cancelled_within_24h": true,
+        "ticket_state": "no_show"
+      },
+      "kind": "decided",
+      "outcome": "full_refund",
+      "deciding": [
+        "R6"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 1,
+      "facts": {
+        "action": "ordinary_edit"
+      },
+      "kind": "decided",
+      "outcome": "allow",
+      "deciding": [
+        "E2"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 2,
+      "facts": {
+        "action": "read"
+      },
+      "kind": "decided",
+      "outcome": "allow",
+      "deciding": [
+        "E1"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 3,
+      "facts": {
+        "action": "secret_edit"
+      },
+      "kind": "decided",
+      "outcome": "deny",
+      "deciding": [
+        "E3"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 4,
+      "facts": {
+        "action": "approved_edit"
+      },
+      "kind": "decided",
+      "outcome": "deny",
+      "deciding": [
+        "E4"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 5,
+      "facts": {
+        "action": "force_push"
+      },
+      "kind": "decided",
+      "outcome": "deny",
+      "deciding": [
+        "E5"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 6,
+      "facts": {
+        "action": "unclassified"
+      },
+      "kind": "decided",
+      "outcome": "deny",
+      "deciding": [
+        "E6"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "n": 7,
+      "facts": {
+        "action": "policy_query"
+      },
+      "kind": "decided",
+      "outcome": "allow",
+      "deciding": [
+        "E7"
+      ]
+    },
+    {
+      "slug": "kiro-workspace-demo",
+      "n": 1,
+      "facts": {
+        "target": "documentation"
+      },
+      "kind": "decided",
+      "outcome": "deny",
+      "deciding": [
+        "K1"
+      ]
+    },
+    {
+      "slug": "kiro-workspace-demo",
+      "n": 2,
+      "facts": {
+        "target": "workspace_settings"
+      },
+      "kind": "decided",
+      "outcome": "deny",
+      "deciding": [
+        "K2"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 1,
+      "facts": {
+        "requested": "overall",
+        "holds_main": false,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P1"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 2,
+      "facts": {
+        "requested": "overall",
+        "holds_main": false,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P1"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 3,
+      "facts": {
+        "requested": "overall",
+        "holds_main": true,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "ineligible",
+      "deciding": [
+        "P2"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 4,
+      "facts": {
+        "requested": "overall",
+        "holds_main": true,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "ineligible",
+      "deciding": [
+        "P2"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 5,
+      "facts": {
+        "requested": "category",
+        "holds_main": false,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P1"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 6,
+      "facts": {
+        "requested": "category",
+        "holds_main": false,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P1"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 7,
+      "facts": {
+        "requested": "category",
+        "holds_main": true,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "ineligible",
+      "deciding": [
+        "P2"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 8,
+      "facts": {
+        "requested": "category",
+        "holds_main": true,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "ineligible",
+      "deciding": [
+        "P2"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 9,
+      "facts": {
+        "requested": "bonus",
+        "holds_main": false,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P3"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 10,
+      "facts": {
+        "requested": "bonus",
+        "holds_main": false,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P3"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 11,
+      "facts": {
+        "requested": "bonus",
+        "holds_main": true,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P3"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 12,
+      "facts": {
+        "requested": "bonus",
+        "holds_main": true,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P3"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 13,
+      "facts": {
+        "requested": "student_bonus",
+        "holds_main": false,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "ineligible",
+      "deciding": [
+        "P4"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 14,
+      "facts": {
+        "requested": "student_bonus",
+        "holds_main": false,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P5"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 15,
+      "facts": {
+        "requested": "student_bonus",
+        "holds_main": true,
+        "all_students": false
+      },
+      "kind": "decided",
+      "outcome": "ineligible",
+      "deciding": [
+        "P4"
+      ]
+    },
+    {
+      "slug": "kiroween-prizes",
+      "n": 16,
+      "facts": {
+        "requested": "student_bonus",
+        "holds_main": true,
+        "all_students": true
+      },
+      "kind": "decided",
+      "outcome": "eligible",
+      "deciding": [
+        "P5"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 1,
+      "facts": {
+        "colour_type": "grayscale",
+        "bit_depth": "1"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T1"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 2,
+      "facts": {
+        "colour_type": "grayscale",
+        "bit_depth": "2"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T2"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 3,
+      "facts": {
+        "colour_type": "grayscale",
+        "bit_depth": "4"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T3"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 4,
+      "facts": {
+        "colour_type": "grayscale",
+        "bit_depth": "8"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T4"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 5,
+      "facts": {
+        "colour_type": "grayscale",
+        "bit_depth": "16"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T5"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 6,
+      "facts": {
+        "colour_type": "truecolour",
+        "bit_depth": "1"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T6"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 7,
+      "facts": {
+        "colour_type": "truecolour",
+        "bit_depth": "2"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T7"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 8,
+      "facts": {
+        "colour_type": "truecolour",
+        "bit_depth": "4"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T8"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 9,
+      "facts": {
+        "colour_type": "truecolour",
+        "bit_depth": "8"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T9"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 10,
+      "facts": {
+        "colour_type": "truecolour",
+        "bit_depth": "16"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T10"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 11,
+      "facts": {
+        "colour_type": "indexed",
+        "bit_depth": "1"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T11"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 12,
+      "facts": {
+        "colour_type": "indexed",
+        "bit_depth": "2"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T12"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 13,
+      "facts": {
+        "colour_type": "indexed",
+        "bit_depth": "4"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T13"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 14,
+      "facts": {
+        "colour_type": "indexed",
+        "bit_depth": "8"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T14"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 15,
+      "facts": {
+        "colour_type": "indexed",
+        "bit_depth": "16"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T15"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 16,
+      "facts": {
+        "colour_type": "grayscale-alpha",
+        "bit_depth": "1"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T16"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 17,
+      "facts": {
+        "colour_type": "grayscale-alpha",
+        "bit_depth": "2"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T17"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 18,
+      "facts": {
+        "colour_type": "grayscale-alpha",
+        "bit_depth": "4"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T18"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 19,
+      "facts": {
+        "colour_type": "grayscale-alpha",
+        "bit_depth": "8"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T19"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 20,
+      "facts": {
+        "colour_type": "grayscale-alpha",
+        "bit_depth": "16"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T20"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 21,
+      "facts": {
+        "colour_type": "truecolour-alpha",
+        "bit_depth": "1"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T21"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 22,
+      "facts": {
+        "colour_type": "truecolour-alpha",
+        "bit_depth": "2"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T22"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 23,
+      "facts": {
+        "colour_type": "truecolour-alpha",
+        "bit_depth": "4"
+      },
+      "kind": "decided",
+      "outcome": "invalid",
+      "deciding": [
+        "T23"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 24,
+      "facts": {
+        "colour_type": "truecolour-alpha",
+        "bit_depth": "8"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T24"
+      ]
+    },
+    {
+      "slug": "png-1997",
+      "n": 25,
+      "facts": {
+        "colour_type": "truecolour-alpha",
+        "bit_depth": "16"
+      },
+      "kind": "decided",
+      "outcome": "allowed",
+      "deciding": [
+        "T25"
+      ]
+    }
+  ]
+}
